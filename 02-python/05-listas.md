@@ -2,7 +2,7 @@
 
 # Listas
 
-Neste guia, os teus programas passam a guardar muitos valores com um só nome, numa lista. Depois percorrem a lista para contar, somar, procurar e saltar valores. O que é novo é a forma de escrever os ciclos, o `break`, o `continue` e o `len`.
+Neste guia, os teus programas passam a guardar muitos valores com um só nome, numa lista. Depois percorrem a lista para contar, somar, procurar e saltar valores. No fim, guardam uma tabela numa lista de listas. O que é novo é a forma de escrever os ciclos, o `break`, o `continue` e o `len`.
 
 Usa os arrays da algoritmia e o `for` do tema 04. Rever: [Criar um array](../01-algoritmos/04-repeticao-e-arrays.md#criar-um-array), [Percorrer um array com `Para cada`](../01-algoritmos/04-repeticao-e-arrays.md#percorrer-um-array-com-para-cada), [Parar e Continuar](../01-algoritmos/04-repeticao-e-arrays.md#parar-e-continuar) e [Contar voltas com `for` e `range`](04-ciclos-while-e-for.md#contar-voltas-com-for-e-range). Para praticar: [laboratório](laboratorios/05-listas-laboratorio.md) e [ficha de exercícios](exercicios/05-listas-exercicios.md).
 
@@ -19,7 +19,9 @@ Usa os arrays da algoritmia e o `for` do tema 04. Rever: [Criar um array](../01-
 9. [Parar a pesquisa com `break`](#parar-a-pesquisa-com-break)
 10. [Saltar uma volta com `continue`](#saltar-uma-volta-com-continue)
 11. [A lista vazia e os três casos de teste](#a-lista-vazia-e-os-três-casos-de-teste)
-12. [Exemplo guiado: os jogos da equipa](#exemplo-guiado-os-jogos-da-equipa)
+12. [Listas de listas: uma tabela numa só variável](#listas-de-listas-uma-tabela-numa-só-variável)
+13. [Percorrer uma lista de listas: um `for` dentro de outro](#percorrer-uma-lista-de-listas-um-for-dentro-de-outro)
+14. [Exemplo guiado: os jogos da equipa](#exemplo-guiado-os-jogos-da-equipa)
 
 ## Uma lista guarda vários valores com um só nome
 
@@ -285,6 +287,93 @@ else:
 
 Cada programa com listas testa-se pelo menos com estes três casos. A lista vazia mostra as divisões por zero e os índices que não existem: nela, nem o 0 existe. Uma lista com um só elemento mostra o que corre mal quando a primeira volta é também a última. Uma lista com vários elementos mostra o que precisa de mais de uma volta.
 
+## Listas de listas: uma tabela numa só variável
+
+Três amigos jogaram os mesmos quatro níveis do jogo de plataformas. As moedas de cada um formam uma tabela, com uma linha por amigo e uma coluna por nível. Com uma lista por amigo, precisavas de três nomes, e de mais um por cada amigo novo.
+
+Os elementos de uma lista também podem ser listas. Em Python, o array de arrays da algoritmia chama-se lista de listas, e guarda uma tabela numa só variável. Cada elemento é uma linha, e cada linha é uma lista com os valores das colunas. Rever: [Um array de arrays lê-se como uma tabela](../01-algoritmos/04-repeticao-e-arrays.md#um-array-de-arrays-lê-se-como-uma-tabela).
+
+```python
+# moedas_amigos.py: as moedas de três amigos nos quatro níveis de um jogo de plataformas.
+# Uma linha por amigo e uma coluna por nível.
+moedas_amigos = [
+    [15, 8, 22, 0],
+    [10, 12, 18, 7],
+    [20, 3, 25, 9],
+]
+print("Amigo 2, nível 3:", moedas_amigos[1][2])
+print("Moedas do amigo 1:", moedas_amigos[0])
+print("Amigos:", len(moedas_amigos))
+print("Níveis:", len(moedas_amigos[0]))
+```
+
+Dentro dos parênteses retos, o Python aceita mudar de linha. Por isso, as moedas de cada amigo podem ficar numa linha própria do programa. A vírgula depois da última lista é opcional.
+
+| | Nível 1, índice 0 | Nível 2, índice 1 | Nível 3, índice 2 | Nível 4, índice 3 |
+| --- | ---: | ---: | ---: | ---: |
+| Amigo 1, índice 0 | 15 | 8 | 22 | 0 |
+| Amigo 2, índice 1 | 10 | 12 | 18 | 7 |
+| Amigo 3, índice 2 | 20 | 3 | 25 | 9 |
+
+```mermaid
+graph LR
+    A["moedas_amigos"] -- "[1]" --> B["moedas_amigos[1] = [10, 12, 18, 7]"]
+    B -- "[2]" --> C["moedas_amigos[1][2] = 18"]
+```
+
+`moedas_amigos[1]` é a linha de índice 1, a lista `[10, 12, 18, 7]`, e `moedas_amigos[1][2]` é o elemento de índice 2 dessa lista, o 18. O primeiro índice escolhe a linha, e o segundo escolhe a coluna. O programa escreve:
+
+```text
+Amigo 2, nível 3: 18
+Moedas do amigo 1: [15, 8, 22, 0]
+Amigos: 3
+Níveis: 4
+```
+
+O `len(moedas_amigos)` conta as linhas, porque os elementos da lista de fora são as linhas. O `len(moedas_amigos[0])` conta os elementos da primeira linha, que são as colunas.
+
+Para mudar um valor, também se usam os dois índices: `moedas_amigos[0][3] = 6` corrige o nível 4 do amigo 1.
+
+O erro típico é trocar a ordem dos índices. Para o amigo 2 no nível 3, `moedas_amigos[2][1]` dá 3, o nível 2 do amigo 3, em vez de 18. Não aparece nenhuma mensagem. Com `moedas_amigos[3][0]`, em vez de `[0][3]`, o programa para com `IndexError`, porque só há três linhas.
+
+## Percorrer uma lista de listas: um `for` dentro de outro
+
+Para saber quantas moedas apanhou cada amigo, somam-se os níveis de cada linha. Um `for` passa pelas linhas e, dentro dele, outro `for` passa pelos valores de uma linha. É o que faziam os dois `Para`, um dentro do outro, no array de arrays da algoritmia.
+
+```python
+# moedas_amigos_totais.py: soma as moedas que cada amigo apanhou nos quatro níveis.
+moedas_amigos = [
+    [15, 8, 22, 0],
+    [10, 12, 18, 7],
+    [20, 3, 25, 9],
+]
+for i in range(0, len(moedas_amigos)):
+    # O total volta a 0 para cada amigo, antes de somar os níveis dele.
+    total = 0
+    for quantidade in moedas_amigos[i]:
+        total = total + quantidade
+    print("Amigo", i + 1, "apanhou", total, "moedas")
+```
+
+O ciclo de fora percorre pelo índice, porque a frase precisa do número do amigo. O de dentro percorre pelo valor, porque só soma. Em cada volta do ciclo de fora, o de dentro dá todas as suas voltas, uma por nível. Só então o de fora passa ao amigo seguinte.
+
+| Volta de fora | `i` | `moedas_amigos[i]` | O ciclo de dentro | Escreve |
+| --- | ---: | --- | --- | --- |
+| 1.ª | 0 | `[15, 8, 22, 0]` | soma 15, 8, 22 e 0, e `total` fica 45 | `Amigo 1 apanhou 45 moedas` |
+| 2.ª | 1 | `[10, 12, 18, 7]` | soma 10, 12, 18 e 7, e `total` fica 47 | `Amigo 2 apanhou 47 moedas` |
+| 3.ª | 2 | `[20, 3, 25, 9]` | soma 20, 3, 25 e 9, e `total` fica 57 | `Amigo 3 apanhou 57 moedas` |
+
+O `print` tem quatro espaços, no corpo do ciclo de fora, e por isso corre uma vez por amigo. Com oito, ficava no ciclo de dentro, que dá 3 vezes 4 voltas. Escrevia a soma até cada nível: 12 linhas em vez de 3.
+
+O sítio do `total = 0` decide o que se soma. Antes dos dois ciclos, o total nunca voltava a 0, e o amigo 2 ficava com 92 moedas, as dele e as do amigo 1.
+
+<details>
+<summary>Para ires mais longe: as linhas percorridas pelo valor</summary>
+
+Quando não precisas do número da linha, o ciclo de fora também pode ser pelo valor. Com `for moedas_do_amigo in moedas_amigos:`, a variável recebe uma linha inteira em cada volta, e o ciclo de dentro escreve-se `for quantidade in moedas_do_amigo:`.
+
+</details>
+
 ## Exemplo guiado: os jogos da equipa
 
 ### O problema
@@ -343,7 +432,6 @@ Com `for moedas in moedas:`, o total sai certo, mas a média para com `TypeError
 
 - `len`: a função predefinida que diz quantos elementos tem uma lista.
 - `IndexError`: o erro de execução que aparece quando se usa um índice que não existe.
-
 ## O que vem a seguir
 
 No tema seguinte, [Funções](06-funcoes.md), dás um nome às partes que se repetem, como somar uma lista ou procurar um valor, e testas cada uma sozinha.

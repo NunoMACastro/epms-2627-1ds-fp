@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Listas
 
-Praticas a leitura dos índices e os percursos de listas para contar, somar, mudar, procurar e saltar valores. Os exercícios 1 a 7 são obrigatórios. Cada script fica na pasta `fp-python` e abre com um comentário a dizer o que faz. Decide de cabeça o resultado de cada caso antes de o correres. Para rever: o [guia do tema](../05-listas.md) e o [laboratório](../laboratorios/05-listas-laboratorio.md).
+Praticas a leitura dos índices, os percursos de listas para contar, somar, mudar, procurar e saltar valores, e as listas de listas. Os exercícios 1 a 9 são obrigatórios. Cada script fica na pasta `fp-python` e abre com um comentário a dizer o que faz. Decide de cabeça o resultado de cada caso antes de o correres. Para rever: o [guia do tema](../05-listas.md) e o [laboratório](../laboratorios/05-listas-laboratorio.md).
 
 ## Exercício 1: Os índices de uma lista
 
@@ -169,6 +169,55 @@ Um dos erros aparece de duas maneiras, conforme a lista: com umas, o resultado s
 
 </details>
 
+## Exercício 8: Os tempos dos três pilotos
+
+No jogo de corridas do exercício 1, três pilotos fizeram quatro tentativas cada um. Os tempos, em segundos, ficaram numa lista de listas, com uma linha por piloto e uma coluna por tentativa:
+
+```python
+tempos = [[42, 38, 45, 40], [39, 41, 37, 44], [46, 43, 40, 41]]
+```
+
+a) Prevê o que dá cada uma destas instruções e confirma-o na consola do Python:
+
+- `tempos[1]`
+- `tempos[1][2]`
+- `tempos[2][0]`
+- `len(tempos)`
+- `len(tempos[0])`
+- `tempos[0][len(tempos[0]) - 1]`
+- `tempos[3][1]`
+
+Este exercício faz-se só na consola, sem ficheiro, como o exercício 1. Uma das instruções dá erro: que índice é que não existe, o do piloto ou o da tentativa?
+
+b) Escreve a linha que dá o tempo do piloto 3 na segunda tentativa, contando o primeiro piloto como piloto 1, e confirma-a na consola.
+
+c) Prevê como fica a lista depois de `tempos[0][1] = 36` e confirma-o na consola.
+
+Rever: [Listas de listas: uma tabela numa só variável](../05-listas.md#listas-de-listas-uma-tabela-numa-só-variável).
+
+## Exercício 9: As estrelas de cada mundo
+
+No jogo de plataformas do exercício 2, os níveis estão arrumados em mundos, e cada nível dá de 0 a 3 estrelas. As estrelas que a Inês ganhou estão numa lista de listas, com uma linha por mundo e um valor por nível. Os mundos não têm todos o mesmo número de níveis.
+
+```python
+estrelas = [
+    [3, 2, 3, 1],
+    [0, 3, 2],
+    [3, 3, 3, 3, 3],
+]
+```
+
+Escreve o script `estrelas_mundos.py`. Para cada mundo, mostra as estrelas ganhas e as que faltam para ter 3 em todos os níveis desse mundo. Cada mundo fica numa linha como, por exemplo, `Mundo 4 tem 7 estrelas, faltam 2`. No fim, mostra o total de estrelas do jogo, numa linha como, por exemplo, `Total do jogo: 40 estrelas`. Não escrevas em lado nenhum quantos mundos há nem quantos níveis tem cada um. Experimenta-o também com as listas `[]`, `[[3]]` e `[[0, 3], [2]]`.
+
+Rever: [Percorrer uma lista de listas: um `for` dentro de outro](../05-listas.md#percorrer-uma-lista-de-listas-um-for-dentro-de-outro) e [O `len` diz quantos elementos tem a lista](../05-listas.md#o-len-diz-quantos-elementos-tem-a-lista).
+
+<details>
+<summary>Pista</summary>
+
+Começa por escrever o programa só para o primeiro mundo, `estrelas[0]`, como no exercício 2. Depois põe essas linhas dentro de um ciclo que passa pelos mundos.
+
+</details>
+
 ## Desafios
 
 ### Desafio 1: Os dias com melhorias
@@ -183,8 +232,8 @@ Os golos que uma equipa marcou em cada jogo estão na lista `golos = [2, 0, 1, 0
 
 ## Critérios de conclusão
 
-- No exercício 1, confirmaste na consola o que dá cada linha.
-- Os scripts `estrelas_niveis.py`, `passos_meta.py`, `saldos.py`, `sem_vitoria.py` e `media_testes.py` correm e dão os resultados pedidos, em todas as listas de teste.
+- Nos exercícios 1 e 8, confirmaste na consola o que previste.
+- Os scripts `estrelas_niveis.py`, `passos_meta.py`, `saldos.py`, `sem_vitoria.py`, `media_testes.py` e `estrelas_mundos.py` correm e dão os resultados pedidos, em todas as listas de teste.
 - O `inventario.py` dá os quatro resultados esperados, e o comentário do fim tem a rotina de cada erro.
 
 ![Rodapé](../../imagens/rodape.png)

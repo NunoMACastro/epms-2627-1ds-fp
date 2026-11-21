@@ -24,6 +24,8 @@ Primeiro jogador fora de combate: jogador 3
 Depois da poção: [100, 75, 0, 100, 55]
 ```
 
+A fase 11 é opcional. Se a fizeres, o ecrã acaba com mais seis linhas: o número de rondas de um combate e o dano que cada jogador causou nele.
+
 1. [Fase 1: Uma lista guarda vários valores com um só nome](#fase-1-uma-lista-guarda-vários-valores-com-um-só-nome)
 2. [Fase 2: O índice é a posição de cada elemento](#fase-2-o-índice-é-a-posição-de-cada-elemento)
 3. [Fase 3: O `len` diz quantos elementos tem a lista](#fase-3-o-len-diz-quantos-elementos-tem-a-lista)
@@ -34,6 +36,7 @@ Depois da poção: [100, 75, 0, 100, 55]
 8. [Fase 8: Mudar um elemento pelo índice](#fase-8-mudar-um-elemento-pelo-índice)
 9. [Fase 9: Saltar uma volta com `continue`](#fase-9-saltar-uma-volta-com-continue)
 10. [Fase 10: A lista vazia e os três casos de teste](#fase-10-a-lista-vazia-e-os-três-casos-de-teste)
+11. [Fase 11 (opcional): Percorrer uma lista de listas: um `for` dentro de outro](#fase-11-opcional-percorrer-uma-lista-de-listas-um-for-dentro-de-outro)
 
 ## O que precisas
 
@@ -448,7 +451,7 @@ Testas o programa com a lista vazia, com um elemento e com vários. É assim que
 
 O `equipa.py` dá o resultado certo nos três casos de teste, e com o jogador fora de combate no início, no meio e no fim.
 
-O ficheiro `equipa.py` completo, como deve estar no fim:
+O ficheiro `equipa.py` completo, como deve estar no fim da fase 10:
 
 ```python
 # equipa.py: o estado de uma equipa num jogo, a partir dos pontos de vida de cada jogador.
@@ -507,6 +510,70 @@ A divisão e as linhas que usam o índice 0 estão protegidas por um `if`. Os ci
 
 Pensa antes de continuares: porque é que a lista vazia mostrou erros que as outras não mostraram? A resposta: só nela é que não há índice 0 e o número de jogadores é 0.
 
+## Fase 11 (opcional): Percorrer uma lista de listas: um `for` dentro de outro
+
+Guardas numa lista de listas o dano que cada jogador causou em cada ronda de um combate. Depois, somas o dano de cada um com um `for` dentro de outro. Rever: [Listas de listas: uma tabela numa só variável](../05-listas.md#listas-de-listas-uma-tabela-numa-só-variável) e [Percorrer uma lista de listas: um `for` dentro de outro](../05-listas.md#percorrer-uma-lista-de-listas-um-for-dentro-de-outro).
+
+1. No fim do ficheiro, depois de uma linha em branco, acrescenta:
+
+   ```python
+   # O dano que cada jogador causou ao inimigo em cada ronda do combate.
+   # Uma linha por jogador e uma coluna por ronda.
+   danos = [
+       [12, 8, 15],
+       [5, 20, 10],
+       [0, 0, 0],
+       [18, 22, 9],
+       [7, 3, 11],
+   ]
+   print("Rondas do combate:", len(danos[0]))
+   print("Dano do jogador 4 na ronda 2:", danos[3][1])
+   ```
+
+   Guarda e corre. O que deves ver no fim: `Rondas do combate: 3` e `Dano do jogador 4 na ronda 2: 22`. O `danos[3]` é a linha do jogador 4, e o `[1]` escolhe a ronda 2 nessa linha.
+
+2. Provoca um erro: troca a ordem dos índices, para `danos[1][3]`. Guarda e corre. O que deves ver no fim:
+
+   ```text
+   Traceback (most recent call last):
+     File "C:\Users\aluno\Documents\fp-python\equipa.py", line 62, in <module>
+       print("Dano do jogador 4 na ronda 2:", danos[1][3])
+                                              ~~~~~~~~^^^
+   IndexError: list index out of range
+   ```
+
+   A linha de índice 1 só tem três rondas, e por isso não há índice 3. Volta a pôr `danos[3][1]` e guarda.
+
+3. Substitui o último `print`, o do dano do jogador 4 na ronda 2, por estas linhas:
+
+   ```python
+   for i in range(0, len(danos)):
+       # O dano total volta a 0 para cada jogador, antes de somar as rondas dele.
+       dano_total = 0
+       for dano_da_ronda in danos[i]:
+           dano_total = dano_total + dano_da_ronda
+       print("Jogador", i + 1, "causou", dano_total, "pontos de dano")
+   ```
+
+   O `print` fica com quatro espaços, alinhado com o `for` de dentro. Antes de correres, prevê quantas linhas de dano aparecem. Guarda e corre. O que deves ver no fim:
+
+   ```text
+   Rondas do combate: 3
+   Jogador 1 causou 35 pontos de dano
+   Jogador 2 causou 35 pontos de dano
+   Jogador 3 causou 0 pontos de dano
+   Jogador 4 causou 49 pontos de dano
+   Jogador 5 causou 21 pontos de dano
+   ```
+
+   Aparecem cinco linhas, uma por jogador. O ciclo de fora dá uma volta por linha, e o de dentro soma as três rondas dessa linha.
+
+### Paragem 11
+
+O `equipa.py` mostra o dano total de cada jogador no combate.
+
+Pensa antes de terminares: o que acontecia se o `dano_total = 0` estivesse antes do ciclo de fora? A resposta: o total nunca voltava a 0, e o jogador 2 ficava com 70, o dano dele e o do jogador 1.
+
 ## Se alguma coisa falhar
 
 1. Guardaste o ficheiro? O Python corre o que está no disco, e não o que vês no ecrã.
@@ -549,6 +616,10 @@ O ciclo da poção percorre a lista pelo valor. Usa o ciclo pelo índice, com `p
 
 Falta o `break`. Tem de estar dentro do `if`, com oito espaços.
 
+### Aparecem 15 linhas de dano em vez de 5
+
+O `print` do dano está dentro do ciclo de dentro, com oito espaços. Tem de ter quatro, alinhado com o `for` de dentro, para correr uma vez por jogador.
+
 ## Desafios
 
 Faz cada desafio num ficheiro novo, como `desafio_1.py`, com o código do programa copiado para lá. Calcula os casos de cabeça antes de correres.
@@ -561,5 +632,6 @@ Faz cada desafio num ficheiro novo, como `desafio_1.py`, com o código do progra
 
 - [ ] O `equipa.py` mostra o ecrã completo de "O que vais construir" com a lista `[80, 45, 0, 100, 25]`.
 - [ ] O `equipa.py` dá os resultados da tabela da fase 10, sem parar com nenhum erro.
+- [ ] Se fizeste a fase 11, o `equipa.py` mostra também o dano total de cada um dos cinco jogadores.
 
 ![Rodapé](../../imagens/rodape.png)
