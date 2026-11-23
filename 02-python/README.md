@@ -18,6 +18,7 @@ Nesta área passas os teus algoritmos para Python, a primeira linguagem de progr
 | 06 Funções | [guia](06-funcoes.md) | [laboratório](laboratorios/06-funcoes-laboratorio.md) | [ficha](exercicios/06-funcoes-exercicios.md) |
 | 07 Textos e listas que mudam | [guia](07-textos-e-listas-que-mudam.md) | [laboratório](laboratorios/07-textos-e-listas-que-mudam-laboratorio.md) | [ficha](exercicios/07-textos-e-listas-que-mudam-exercicios.md) |
 | 08 Tuplos, dicionários e conjuntos | [guia](08-tuplos-dicionarios-e-conjuntos.md) | [laboratório](laboratorios/08-tuplos-dicionarios-e-conjuntos-laboratorio.md) | [ficha](exercicios/08-tuplos-dicionarios-e-conjuntos-exercicios.md) |
+| 09 Funções, mutabilidade e transformações legíveis | [guia](09-funcoes-e-mutabilidade.md) | [laboratório](laboratorios/09-funcoes-e-mutabilidade-laboratorio.md) | [ficha](exercicios/09-funcoes-e-mutabilidade-exercicios.md) |
 
 Os guias, com a matéria de cada tema, estão nesta pasta. Os laboratórios estão em [laboratorios](laboratorios/README.md), e as fichas de exercícios, em [exercicios](exercicios/README.md).
 

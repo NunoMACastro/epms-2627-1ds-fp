@@ -432,6 +432,7 @@ Com `for moedas in moedas:`, o total sai certo, mas a média para com `TypeError
 
 - `len`: a função predefinida que diz quantos elementos tem uma lista.
 - `IndexError`: o erro de execução que aparece quando se usa um índice que não existe.
+
 ## O que vem a seguir
 
 No tema seguinte, [Funções](06-funcoes.md), dás um nome às partes que se repetem, como somar uma lista ou procurar um valor, e testas cada uma sozinha.

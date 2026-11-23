@@ -16,5 +16,6 @@ Uma ficha não é um laboratório. O [laboratório](../laboratorios/README.md) g
 | 06 Funções | [ficha](06-funcoes-exercicios.md) |
 | 07 Textos e listas que mudam | [ficha](07-textos-e-listas-que-mudam-exercicios.md) |
 | 08 Tuplos, dicionários e conjuntos | [ficha](08-tuplos-dicionarios-e-conjuntos-exercicios.md) |
+| 09 Funções, mutabilidade e transformações legíveis | [ficha](09-funcoes-e-mutabilidade-exercicios.md) |
 
 ![Rodapé](../../imagens/rodape.png)

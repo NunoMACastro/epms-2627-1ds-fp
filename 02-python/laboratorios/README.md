@@ -16,5 +16,6 @@ Um laboratório não é uma ficha de exercícios. No laboratório, aprendes a fa
 | 06 Funções | [laboratório](06-funcoes-laboratorio.md) |
 | 07 Textos e listas que mudam | [laboratório](07-textos-e-listas-que-mudam-laboratorio.md) |
 | 08 Tuplos, dicionários e conjuntos | [laboratório](08-tuplos-dicionarios-e-conjuntos-laboratorio.md) |
+| 09 Funções, mutabilidade e transformações legíveis | [laboratório](09-funcoes-e-mutabilidade-laboratorio.md) |
 
 ![Rodapé](../../imagens/rodape.png)

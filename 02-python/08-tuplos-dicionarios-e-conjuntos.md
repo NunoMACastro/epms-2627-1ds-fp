@@ -20,7 +20,7 @@ Usa as listas e os textos do tema 07. Rever: [O `append` faz uma lista crescer](
 
 ## Um tuplo guarda valores que andam juntos
 
-Com o que sabes, cada dado do catálogo do clube ficava numa lista própria, e as listas tinham de ficar alinhadas.
+Com uma lista para cada dado do catálogo do clube, as listas têm de ficar alinhadas.
 
 ```text
 >>> titulos = ["Celeste", "Tetris", "Minecraft"]
@@ -61,6 +61,8 @@ for titulo, ano in jogos:
 Aparecem `Rocket League (2015)`, `Tetris (1984)` e `Minecraft (2011)`. O título e o ano de cada jogo nunca se desalinham, porque viajam no mesmo tuplo.
 
 Uma lista guarda muitos valores do mesmo tipo, que podem aumentar ou diminuir. Um tuplo guarda um grupo fixo de valores com significados diferentes. Se faz sentido acrescentar mais um elemento, é uma lista.
+
+Uma [lista de listas](05-listas.md#listas-de-listas-uma-tabela-numa-só-variável), como a tabela das moedas do tema 05, também junta os dados de cada jogo numa linha. Mas cada linha é uma lista, e uma atribuição por engano muda-a. Um tuplo não deixa.
 
 ## Um dicionário procura por chave
 
@@ -329,6 +331,6 @@ Com `catalogo["PLA-02"][2] = 2019`, o programa para com o `TypeError` dos tuplos
 
 ## O que vem a seguir
 
-No tema seguinte, Funções, mutabilidade e transformações legíveis, escreves funções que recebem coleções e vês quando uma função muda a coleção que recebeu.
+No tema seguinte, [Funções, mutabilidade e transformações legíveis](09-funcoes-e-mutabilidade.md), escreves funções que recebem coleções e vês quando uma função muda a coleção que recebeu.
 
 ![Rodapé](../imagens/rodape.png)
