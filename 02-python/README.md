@@ -15,7 +15,7 @@ Nesta área passas os teus algoritmos para Python, a primeira linguagem de progr
 | 03 Seleção | [guia](03-selecao.md) | [laboratório](laboratorios/03-selecao-laboratorio.md) | [ficha](exercicios/03-selecao-exercicios.md) |
 | 04 Ciclos while e for | [guia](04-ciclos-while-e-for.md) | [laboratório](laboratorios/04-ciclos-while-e-for-laboratorio.md) | [ficha](exercicios/04-ciclos-while-e-for-exercicios.md) |
 | 05 Listas | [guia](05-listas.md) | [laboratório](laboratorios/05-listas-laboratorio.md) | [ficha](exercicios/05-listas-exercicios.md) |
-| 06 Funções | [guia](06-funcoes.md) | [laboratório](laboratorios/06-funcoes-laboratorio.md) | [ficha](exercicios/06-funcoes-exercicios.md) |
+| 06 Funções | [guia](06-funcoes.md) | [laboratório](laboratorios/06-funcoes-laboratorio.md) | [ficha](exercicios/06-funcoes-exercicios.md); [jogo do galo](exercicios/06-funcoes-exercicios-galo.md) |
 | 07 Textos e listas que mudam | [guia](07-textos-e-listas-que-mudam.md) | [laboratório](laboratorios/07-textos-e-listas-que-mudam-laboratorio.md) | [ficha](exercicios/07-textos-e-listas-que-mudam-exercicios.md) |
 | 08 Tuplos, dicionários e conjuntos | [guia](08-tuplos-dicionarios-e-conjuntos.md) | [laboratório](laboratorios/08-tuplos-dicionarios-e-conjuntos-laboratorio.md) | [ficha](exercicios/08-tuplos-dicionarios-e-conjuntos-exercicios.md) |
 | 09 Funções, mutabilidade e transformações legíveis | [guia](09-funcoes-e-mutabilidade.md) | [laboratório](laboratorios/09-funcoes-e-mutabilidade-laboratorio.md) | [ficha](exercicios/09-funcoes-e-mutabilidade-exercicios.md) |
