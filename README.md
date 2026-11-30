@@ -22,4 +22,8 @@ Em cada área, os guias estão na pasta da área. Os laboratórios estão na pas
 | [Algoritmos](01-algoritmos/README.md) | UC00245, Desenvolver algoritmos |
 | [Python](02-python/README.md) | UC00618, Criar aplicações em linguagem de programação Python |
 
+## Outras pastas
+
+- [Consulta rápida de Markdown](consulta/markdown-formatacao-basica.md): os sinais que mais vais usar para escrever ficheiros `.md`, com o que escreves e o que aparece.
+
 ![Rodapé](imagens/rodape.png)
