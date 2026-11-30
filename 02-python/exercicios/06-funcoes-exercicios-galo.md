@@ -49,7 +49,7 @@ O programa recusa:
 
 Quando recusa, avisa, o tabuleiro fica igual e o mesmo jogador volta a escolher.
 
-Organiza o programa em funções. Nenhuma função lê do teclado nem escreve no ecrã.
+Organiza o programa em funções.
 
 Rever: [Listas de listas: uma tabela numa só variável](../05-listas.md#listas-de-listas-uma-tabela-numa-só-variável), [Mudar um elemento pelo índice](../05-listas.md#mudar-um-elemento-pelo-índice) e [As funções que calculam devolvem, e a parte principal escreve](../06-funcoes.md#as-funções-que-calculam-devolvem-e-a-parte-principal-escreve).
 
@@ -57,7 +57,6 @@ Rever: [Listas de listas: uma tabela numa só variável](../05-listas.md#listas-
 
 - O programa joga um jogo inteiro e acaba com o vencedor ou com o empate.
 - As casas fora do tabuleiro e as casas ocupadas são recusadas, e o tabuleiro fica igual.
-- Cada função tem documentação e linhas de teste, desligadas com `#`.
-- O tabuleiro e as perguntas aparecem na parte principal, e nenhuma função tem `print` ou `input`.
+- Cada função tem documentação, e as que devolvem um valor têm linhas de teste, desligadas com `#`.
 
 ![Rodapé](../../imagens/rodape.png)
