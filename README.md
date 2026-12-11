@@ -25,5 +25,6 @@ Em cada área, os guias estão na pasta da área. Os laboratórios estão na pas
 ## Outras pastas
 
 - [Consulta rápida de Markdown](consulta/markdown-formatacao-basica.md): os sinais que mais vais usar para escrever ficheiros `.md`, com o que escreves e o que aparece.
+- [Avaliações](avaliacoes/): o que já foi divulgado das avaliações. A [rubrica do mini projeto do jogo do galo](avaliacoes/python-jogo-do-galo-rubrica.md) diz o que se observa no teu plano, no teu programa e na conversa.
 
 ![Rodapé](imagens/rodape.png)
