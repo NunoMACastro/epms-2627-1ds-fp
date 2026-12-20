@@ -12,11 +12,12 @@ Usa as listas e os textos do tema 07. Rever: [O `append` faz uma lista crescer](
 2. [Um dicionário procura por chave](#um-dicionário-procura-por-chave)
 3. [Percorrer um dicionário com `items` e `values`](#percorrer-um-dicionário-com-items-e-values)
 4. [Contar com um dicionário](#contar-com-um-dicionário)
-5. [Um conjunto guarda valores sem repetidos](#um-conjunto-guarda-valores-sem-repetidos)
-6. [As chavetas têm três papéis](#as-chavetas-têm-três-papéis)
-7. [A coleção vazia é sempre um caso de teste](#a-coleção-vazia-é-sempre-um-caso-de-teste)
-8. [Escolher a representação](#escolher-a-representação)
-9. [Exemplo guiado: o resumo das sessões do clube](#exemplo-guiado-o-resumo-das-sessões-do-clube)
+5. [Uma lista de dicionários: cada valor tem um nome](#uma-lista-de-dicionários-cada-valor-tem-um-nome)
+6. [Um conjunto guarda valores sem repetidos](#um-conjunto-guarda-valores-sem-repetidos)
+7. [As chavetas têm três papéis](#as-chavetas-têm-três-papéis)
+8. [A coleção vazia é sempre um caso de teste](#a-coleção-vazia-é-sempre-um-caso-de-teste)
+9. [Escolher a representação](#escolher-a-representação)
+10. [Exemplo guiado: o resumo das sessões do clube](#exemplo-guiado-o-resumo-das-sessões-do-clube)
 
 ## Um tuplo guarda valores que andam juntos
 
@@ -172,6 +173,51 @@ Aparecem `Tetris: 2`, `Minecraft: 3` e `Celeste: 1`, pela ordem em que os jogos 
 
 Só com a linha que soma, sem o `if`, a primeira volta lê uma chave que ainda não existe, e o programa para com `KeyError: 'Tetris'`.
 
+## Uma lista de dicionários: cada valor tem um nome
+
+O clube fez um torneio de Tetris com três rondas, e guarda o nome e os pontos de cada jogador. Com o tuplo `("Ana", [300, 450, 420])`, os pontos eram o `jogador[1]`, e o 1 não diz o que lá está. Num dicionário, cada valor tem um nome, que é a chave. O valor pode ser também uma lista.
+
+```text
+>>> jogador = {"nome": "Ana", "pontos": [300, 450, 420]}
+>>> jogador["pontos"]
+[300, 450, 420]
+>>> jogador["pontos"][0]
+300
+```
+
+O `jogador["pontos"]` dá a lista, e o índice 0 dá os pontos da primeira ronda.
+
+Para guardar todos os jogadores, junta-se um dicionário por jogador numa lista. As chaves são iguais em todos, e o `for` dá um dicionário inteiro em cada volta.
+
+```python
+# torneio.py: a média e a melhor ronda de cada jogador do torneio de Tetris.
+jogadores = [
+    {"nome": "Ana", "pontos": [300, 450, 420]},
+    {"nome": "Rui", "pontos": [500, 350, 380]},
+    {"nome": "Bia", "pontos": [410, 400, 480]}
+]
+
+for jogador in jogadores:
+    nome = jogador["nome"]
+    pontos = jogador["pontos"]
+    media = sum(pontos) / len(pontos)
+    print(f"{nome}: média {media}, melhor ronda {max(pontos)}")
+```
+
+| Volta | `jogador` | `nome` | `pontos` | O que aparece |
+| ---: | --- | --- | --- | --- |
+| 1 | o dicionário da Ana | `"Ana"` | `[300, 450, 420]` | `Ana: média 390.0, melhor ronda 450` |
+| 2 | o dicionário do Rui | `"Rui"` | `[500, 350, 380]` | `Rui: média 410.0, melhor ronda 500` |
+| 3 | o dicionário da Bia | `"Bia"` | `[410, 400, 480]` | `Bia: média 430.0, melhor ronda 480` |
+
+O nome passa primeiro para uma variável porque a chave leva aspas. Até ao Python 3.11, `f"{jogador["nome"]}"` dá um erro de sintaxe.
+
+Para ler um só valor, escreve-se primeiro o índice da lista e depois a chave. O `jogadores[2]["nome"]` é `'Bia'`. Sem o índice, o `jogadores["nome"]` para o programa com `TypeError: list indices must be integers or slices, not str`. Quer dizer que uma lista se lê com um número, e não com um texto.
+
+Um tuplo chega para poucos valores que não mudam. Com mais valores, ou com valores que mudam, serve melhor um dicionário.
+
+Uma lista de dicionários serve para percorrer todos os jogadores. Para encontrar um só, sem percorrer a lista, serve melhor um dicionário em que a chave é o jogador, como `{"Ana": [300, 450, 420]}`. É a forma do catálogo, em que a chave é o código do jogo.
+
 ## Um conjunto guarda valores sem repetidos
 
 Às vezes, cada valor só conta uma vez, como os sócios diferentes que vieram ao clube numa semana. Um **conjunto** é uma coleção sem repetidos e sem ordem. A função `set` recebe uma lista e devolve o conjunto dos seus valores. Também se pode escrever entre chavetas, sem os dois pontos: `{"puzzle", "aventura"}`.
@@ -228,7 +274,7 @@ Depois, fazem-se quatro perguntas aos dados. A ordem interessa? Os repetidos con
 | Texto | sim | sim | posição | não | uma sequência de caracteres |
 | Lista | sim | sim | posição | sim | muitos valores do mesmo tipo, que crescem ou diminuem |
 | Tuplo | sim | sim | posição | não | um grupo fixo de valores que descrevem uma só coisa |
-| Dicionário | a ordem de entrada | chaves não; valores sim | chave | sim | encontrar um valor por um nome ou um código |
+| Dicionário | a ordem de entrada | chaves não; valores sim | chave | sim | encontrar um valor por um nome ou um código, ou dar um nome a cada valor |
 | Conjunto | não | não | só "está ou não está" | sim | valores sem repetidos |
 
 Uma escolha justifica-se com estas perguntas. "Escolhi um dicionário porque é mais fácil" não justifica nada. "Escolhi um dicionário porque o clube procura cada jogo pelo código" justifica.

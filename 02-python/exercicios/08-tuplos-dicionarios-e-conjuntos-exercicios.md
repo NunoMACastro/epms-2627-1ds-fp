@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Tuplos, dicionários e conjuntos
 
-Praticas os tuplos, os dicionários e os conjuntos, e a escolha da coleção que serve cada problema. Os exercícios 1 a 8 são obrigatórios. Os scripts ficam na pasta `fp-python`, com um comentário no início a dizer o que fazem. As respostas que um exercício pedir por escrito ficam em comentários. Para rever: o [guia do tema](../08-tuplos-dicionarios-e-conjuntos.md) e o [laboratório](../laboratorios/08-tuplos-dicionarios-e-conjuntos-laboratorio.md).
+Praticas os tuplos, os dicionários e os conjuntos, e a escolha da coleção que serve cada problema. Os exercícios 1 a 9 são obrigatórios. Os scripts ficam na pasta `fp-python`, com um comentário no início a dizer o que fazem. As respostas que um exercício pedir por escrito ficam em comentários. Para rever: o [guia do tema](../08-tuplos-dicionarios-e-conjuntos.md) e o [laboratório](../laboratorios/08-tuplos-dicionarios-e-conjuntos-laboratorio.md).
 
 ## Exercício 1: Prever o estado das coleções
 
@@ -219,6 +219,40 @@ b) Num comentário no início do script, faz a tabela de decisões dele. Tem uma
 
 Rever: [Escolher a representação](../08-tuplos-dicionarios-e-conjuntos.md#escolher-a-representação).
 
+## Exercício 9: As missões do dia
+
+Num jogo, cada dia tem missões. Cada missão tem um título, um prémio em moedas e a indicação de já estar feita ou não:
+
+```python
+missoes = [
+    {"titulo": "Apanhar 10 flores", "premio": 50, "feita": True},
+    {"titulo": "Vencer 3 duelos", "premio": 120, "feita": False},
+    {"titulo": "Abrir um cofre", "premio": 80, "feita": True},
+    {"titulo": "Nadar 200 metros", "premio": 30, "feita": False}
+]
+```
+
+a) Escreve o script `missoes.py`, que mostra os títulos das missões por fazer e as moedas já ganhas, que são os prémios das missões feitas. Com esta lista, o ecrã fica assim:
+
+```text
+Por fazer: Vencer 3 duelos
+Por fazer: Nadar 200 metros
+Moedas ganhas: 130
+```
+
+Quando não há nenhuma missão por fazer, aparece `Não há missões por fazer.` no lugar dessas linhas. A linha das moedas aparece sempre. Experimenta-o também com as quatro missões feitas e com `missoes = []`.
+
+b) Volta a pôr no script a lista do início. O jogador acabou de vencer os três duelos. Entre a lista e o resto do script, acrescenta a linha que marca essa missão como feita, sem mexeres na lista que está escrita. Confirma que o ecrã muda.
+
+Rever: [Uma lista de dicionários: cada valor tem um nome](../08-tuplos-dicionarios-e-conjuntos.md#uma-lista-de-dicionários-cada-valor-tem-um-nome), [Um dicionário procura por chave](../08-tuplos-dicionarios-e-conjuntos.md#um-dicionário-procura-por-chave) e [O contador e o acumulador](../04-ciclos-while-e-for.md#o-contador-e-o-acumulador).
+
+<details>
+<summary>Pista</summary>
+
+Na alínea b), mostra com um `print` provisório só essa missão, e depois só o valor que queres mudar.
+
+</details>
+
 ## Desafios
 
 ### Desafio 1: Os anagramas
@@ -257,5 +291,6 @@ quer_ana = {"Celeste", "Forza Horizon 5", "Minecraft"}
 - O `playlist.py` dá os resultados certos nos três casos, e o comentário do fim explica cada erro.
 - O `colecoes.py` tem as cinco escolhas do exercício 7, cada uma com o porquê.
 - O `inscricoes.py` funciona nos dois casos do exercício 8, e tem a tabela de decisões no comentário do início.
+- O `missoes.py` deu o resultado certo nos três casos do exercício 9. No fim, tem a linha que marca os duelos como feitos.
 
 ![Rodapé](../../imagens/rodape.png)
