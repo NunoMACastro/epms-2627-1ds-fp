@@ -17,7 +17,7 @@ Usas as decisões e a tabela de trace dos guias anteriores. Rever: [Tabela de tr
 7. [A validação repetida insiste até o valor servir](#a-validação-repetida-insiste-até-o-valor-servir)
 8. [Parar e Continuar](#parar-e-continuar)
 9. [Um array de arrays lê-se como uma tabela](#um-array-de-arrays-lê-se-como-uma-tabela)
-10. [Exemplo guiado: a campanha de recolha de alimentos](#exemplo-guiado-a-campanha-de-recolha-de-alimentos)
+10. [Exemplo guiado: uma noite de jogo](#exemplo-guiado-uma-noite-de-jogo)
 
 ## Um ciclo repete instruções
 
@@ -75,7 +75,7 @@ Há mais um teste do que voltas, porque o último é o que dá falso. Repara que
 
 ### Zero voltas e voltas sem fim
 
-Se a condição for falsa logo no primeiro teste, o corpo não se executa, e o ciclo dá **zero voltas**. Pode ser o que deve acontecer, como ao somar os pedidos de um dia sem pedidos. Também pode ser um erro, como escrever `Enquanto vezes > ULTIMO`, a situação de parar no lugar da de continuar.
+Se a condição for falsa logo no primeiro teste, o corpo não se executa, e o ciclo dá **zero voltas**. Pode ser o que deve acontecer, como ao somar os pontos de uma noite sem nenhuma partida. Também pode ser um erro, como escrever `Enquanto vezes > ULTIMO`. Essa é a condição de parar, e o `Enquanto` pede a de continuar.
 
 Um **ciclo infinito** é um ciclo cuja condição nunca chega a ser falsa, e a causa mais frequente é a atualização. Sem `vezes = vezes + 1`, ou com essa linha fora do corpo, `vezes` vale sempre 1 e o ecrã enche-se de "7 x 1 = 7". Com `vezes = vezes - 1`, a variável afasta-se do fim.
 
@@ -97,11 +97,11 @@ Escreve: "Fim da tabuada"
 
 A variável `vezes` vai de 1 até `ULTIMO`, de 1 em 1, e o corpo executa-se uma vez para cada valor. O "até" quer dizer "continua enquanto for menor ou igual". A tabela de iterações é igual à do `Enquanto`.
 
-A esta variável chama-se **variável de controlo**. Não leva tipo, porque é o `Para` que a cria, e segue estas regras:
+A variável do `Para` não leva tipo, porque é ele que a cria, e segue estas regras:
 
 - avança sempre de 1 em 1;
-- dentro do corpo, não se muda a variável de controlo nem o limite;
-- se o limite for menor do que o valor inicial, como em `Para dia de 1 até 0`, dá zero voltas;
+- dentro do corpo, não se muda a variável nem o limite;
+- se o limite for menor do que o valor inicial, como em `Para dia de 1 até 0`, o ciclo dá zero voltas;
 - depois do ciclo, não se usa.
 
 ### A segunda forma: as três peças à vista
@@ -117,7 +117,7 @@ Esta forma dá jeito para começar em 0 e parar antes de um número, como vais p
 
 ### Escolher entre `Enquanto` e `Para`
 
-Quando o algoritmo chega ao ciclo, já se sabe quantas vezes ele se vai repetir? Se sim, usa-se o `Para`, como para ler as notas de 25 alunos, ou um número de dias lido antes do ciclo. Se não, usa-se o `Enquanto`, como para pedir uma nota até ela ser válida.
+Quando o algoritmo chega ao ciclo, já se sabe quantas vezes ele se vai repetir? Se sim, usa-se o `Para`, como para ler as notas de 25 alunos. O limite também pode ser uma variável lida antes do ciclo, como em `Para dia de 1 até dias`. Se não, usa-se o `Enquanto`, como para pedir uma nota até ela ser válida.
 
 ## Um array guarda vários valores
 
@@ -195,7 +195,7 @@ Em cada volta, a variável `pontuacao` recebe o elemento seguinte, e o ciclo aca
 
 ### Quando é preciso o índice
 
-Se só precisas dos valores, para os somar, contar ou mostrar, usa o `Para cada`. O `Para` com o índice serve para dizer em que posição está um valor, ou para comparar um elemento com o seguinte.
+Se só precisas dos valores, para os somar, contar ou mostrar, usa o `Para cada`. Usa o `Para` com o índice para dizer em que posição está um valor, ou para comparar um elemento com o seguinte. É preciso também para mudar um elemento, como vais ver a seguir.
 
 O professor quer dar mais um valor a todas as notas. Antes de leres a explicação, tenta prever o que aparece no ecrã:
 
@@ -248,7 +248,25 @@ A linha do aumento tem oito espaços, porque está dentro do `Se`, e só conta a
 
 ### O acumulador
 
-Um **acumulador** é uma variável que vai somando valores: `total = total + valor`. Também começa em 0, antes do ciclo. O contador soma 1 e responde a "quantos?". O acumulador soma cada valor e responde a "quanto?".
+Um **acumulador** é uma variável que vai somando valores: `total = total + valor`. Também começa em 0, antes do ciclo:
+
+```text
+pontuacoes = [12, 7, 20, 5]
+int total = 0
+Para cada pontuacao em pontuacoes
+    total = total + pontuacao
+Escreve: "Total: ", total, " pontos"
+```
+
+| Volta | pontuacao | total no fim da volta |
+| --- | ---: | ---: |
+| antes do ciclo | sem valor | 0 |
+| 1.ª | 12 | 12 |
+| 2.ª | 7 | 19 |
+| 3.ª | 20 | 39 |
+| 4.ª | 5 | 44 |
+
+Aparece "Total: 44 pontos". Em cada volta, a conta usa o total da volta anterior. O contador soma sempre 1 e responde a "quantos?". O acumulador soma cada valor e responde a "quanto?".
 
 ### A média só se calcula quando há valores
 
@@ -315,7 +333,17 @@ Enquanto nota < NOTA_MINIMA ou nota > NOTA_MAXIMA
 Escreve: "Nota aceite: ", nota
 ```
 
-Se a pessoa escrever 25, depois -3 e depois 14, o ciclo dá duas voltas. Se escrever logo 14, dá zero voltas. Na primeira linha a seguir ao ciclo, a condição acabou de dar falso, e por isso tens a certeza de que a nota é válida.
+Se a pessoa escrever 25, depois -3 e depois 14, o ciclo dá duas voltas:
+
+| Teste | nota | Condição | Durante a iteração |
+| --- | ---: | --- | --- |
+| 1.º | 25 | `false` ou `true` dá `true` | escreve o aviso e lê -3 |
+| 2.º | -3 | `true` ou `false` dá `true` | escreve o aviso e lê 14 |
+| 3.º | 14 | `false` ou `false` dá `false` | o ciclo termina |
+
+Se escrever logo 14, o ciclo dá zero voltas. A condição do ciclo é a da nota inválida. Na primeira linha a seguir ao ciclo, ela acabou de dar falso, e por isso tens a certeza de que a nota é válida.
+
+Há dois erros típicos. Sem o `nota = ler valor` dentro do ciclo, a nota vale sempre 25, e o ciclo é infinito. Com `e` no lugar do `ou`, a condição é sempre falsa. Nenhum número é, ao mesmo tempo, menor do que 0 e maior do que 20. O ciclo dá zero voltas, e o 25 é aceite.
 
 ## Parar e Continuar
 
@@ -338,25 +366,34 @@ Se encontrado == false
     Escreve: "A equipa marcou em todos os jogos."
 ```
 
-O ciclo dá três voltas, escreve "Primeiro jogo sem golos: jogo 3" e não olha para o resto do array. O `Parar` sai sem voltar ao teste, e por isso aqui há tantos testes como voltas.
+| Volta | i | golos[i] | `golos[i] == 0` | encontrado no fim da volta |
+| --- | ---: | ---: | --- | --- |
+| antes do ciclo | sem valor | não se usa | não se avalia | `false` |
+| 1.ª | 0 | 2 | `false` | `false` |
+| 2.ª | 1 | 1 | `false` | `false` |
+| 3.ª | 2 | 0 | `true` | `true` |
 
-Sabe-se o máximo de voltas, o tamanho do array, e por isso é um `Para`. Um ciclo destes pode acabar por duas razões: encontrou o valor, ou os índices esgotaram-se. A variável `encontrado` diz qual foi. A uma variável `bool` usada assim chama-se **bandeira**. A mensagem de "não encontrado" escreve-se depois do ciclo. Dentro do ciclo, num `Senão`, aparecia em cada volta anterior à que o encontra.
+Na 3.ª volta, escreve "Primeiro jogo sem golos: jogo 3" e para. O algoritmo já não olha para o resto do array. Sem o `Parar`, o ciclo dava as cinco voltas e escrevia também "Primeiro jogo sem golos: jogo 5", que está errado. O `Parar` sai sem voltar ao teste do `Para`, e por isso aqui há tantos testes como voltas.
+
+Sabe-se o máximo de voltas, o tamanho do array, e por isso é um `Para`. Um ciclo destes pode acabar por duas razões: encontrou o valor, ou os índices esgotaram-se. A variável `encontrado` diz qual foi. A uma variável `bool` usada assim chama-se **bandeira**. A mensagem de "não encontrado" escreve-se depois do ciclo. Se estivesse dentro do ciclo, num `Senão`, aparecia logo na 1.ª e na 2.ª volta, antes de o jogo 3 ser encontrado.
 
 ### `Continuar`: saltar para a volta seguinte
 
-`Continuar` termina só a volta atual, e o ciclo passa à seguinte. Este algoritmo soma as leituras de um sensor, e põe de lado as negativas, que são erros:
+`Continuar` termina só a volta atual, e o ciclo passa à seguinte. Num jogo de cartas, guardaste num array os pontos de cada partida, e -1 nas partidas que ficaram a meio. Este algoritmo soma só os pontos das partidas que chegaram ao fim:
 
 ```text
-leituras = [5, -2, 8, -1, 4]
+pontosPorPartida = [50, -1, 48, -1, 52]
 int total = 0
-Para cada leitura em leituras
-    Se leitura < 0
+Para cada pontos em pontosPorPartida
+    Se pontos < 0
         Continuar
-    total = total + leitura
-Escreve: "Total das leituras válidas: ", total
+    total = total + pontos
+Escreve: "Total: ", total, " pontos"
 ```
 
-O total é 5 + 8 + 4, que dá 17. Num `Enquanto`, há um cuidado: se a atualização estiver abaixo do `Continuar`, também é saltada, e o ciclo pode nunca acabar.
+O total é 50 + 48 + 52, que dá 150. Nas voltas do -1, a linha da soma não se executa. O ciclo dá na mesma as cinco voltas, ao contrário do que acontecia com o `Parar`.
+
+Num `Enquanto`, há um cuidado: se a atualização estiver abaixo do `Continuar`, também é saltada, e o ciclo pode nunca acabar.
 
 ## Um array de arrays lê-se como uma tabela
 
@@ -371,7 +408,19 @@ notas = [[12, 15, 9], [8, 11, 14]]
 | Aluno 0 | 12 | 15 | 9 |
 | Aluno 1 | 8 | 11 | 14 |
 
-Para chegar a uma nota, dizem-se dois índices, primeiro a linha e depois a coluna. `notas[1][2]` é o 14. Para percorrer a tabela inteira, usam-se dois `Para`, um dentro do outro:
+O array de fora tem dois elementos, e cada um deles é um array de três notas:
+
+```mermaid
+graph LR
+    N["notas"] --> A0["notas[0]"]
+    N --> A1["notas[1]"]
+    A0 --> L0["[12, 15, 9]"]
+    A1 --> L1["[8, 11, 14]"]
+```
+
+`notas[1]` é a linha inteira do segundo aluno, `[8, 11, 14]`. Para chegar a uma só nota, dizem-se dois índices, primeiro a linha e depois a coluna. `notas[1][2]` é o 14.
+
+Para percorrer a tabela inteira, usam-se dois `Para`, um dentro do outro. O de fora escolhe o aluno, e o de dentro passa pelas notas dele:
 
 ```text
 const NUMERO_DE_ALUNOS = 2
@@ -382,98 +431,117 @@ Para a = 0, a < NUMERO_DE_ALUNOS, a++
         Escreve: "Aluno ", a + 1, ", teste ", t + 1, ": ", notas[a][t]
 ```
 
-Para cada valor de `a`, o `Para` de dentro dá todas as suas voltas. O corpo de dentro executa-se 2 vezes 3, ou seja, 6 vezes, uma por cada nota.
+Para cada valor de `a`, o `Para` de dentro dá todas as suas voltas:
 
-## Exemplo guiado: a campanha de recolha de alimentos
+| a | t | notas[a][t] | O que escreve |
+| ---: | ---: | ---: | --- |
+| 0 | 0 | 12 | "Aluno 1, teste 1: 12" |
+| 0 | 1 | 15 | "Aluno 1, teste 2: 15" |
+| 0 | 2 | 9 | "Aluno 1, teste 3: 9" |
+| 1 | 0 | 8 | "Aluno 2, teste 1: 8" |
+| 1 | 1 | 11 | "Aluno 2, teste 2: 11" |
+| 1 | 2 | 14 | "Aluno 2, teste 3: 14" |
+
+O `a` só passa de 0 a 1 quando o `t` já passou por 0, 1 e 2. Nessa altura, o `Para` de dentro recomeça, com `t` outra vez em 0. O corpo de dentro executa-se 2 vezes 3, ou seja, 6 vezes, uma por cada nota.
+
+O erro típico é trocar os dois índices. Com `notas[t][a]`, na terceira volta pedia-se `notas[2][0]`. O array de fora só tem os índices 0 e 1, e por isso é um índice fora do array.
+
+## Exemplo guiado: uma noite de jogo
 
 ### O enunciado
 
-> A escola organiza uma campanha de recolha de alimentos. Cada turma entrega os alimentos que juntou, e a funcionária escreve quantos quilos a turma trouxe, um número inteiro. Uma turma pode não ter trazido nada, e nesse caso a funcionária escreve 0. Quando não há mais turmas, escreve -1. O algoritmo mostra quantas turmas entregaram, o total de quilos e a média por turma, mas a média só se houver pelo menos uma turma.
+> Numa noite de jogo com os amigos, fazes várias partidas. No fim de cada uma, escreves quantos pontos fizeste, um número inteiro. Uma partida pode correr mal e dar 0 pontos. Quando não houver mais partidas, escreves -1. O algoritmo mostra quantas partidas jogaste, o total de pontos e a média por partida, mas a média só se houver pelo menos uma partida.
 >
-> No fim da campanha, os quilos das 6 turmas do 10.º ano ficaram registados num array, `quilosPorTurma = [12, 0, 9, 15, 6, 18]`. A diretora quer saber que turmas trouxeram mais do que a média dessas 6 turmas.
+> Na última partida, jogaram todos na mesma equipa. Os pontos dos 6 jogadores ficaram num array, `pontosPorJogador = [12, 0, 9, 15, 6, 18]`. Queres saber que jogadores fizeram mais pontos do que a média da equipa.
 
 O enunciado tem duas partes, e cada uma vai ser um algoritmo.
 
 ### O contrato da primeira parte
 
-A entrada é uma sequência de inteiros, iguais ou maiores do que zero, terminada por -1. O 0 é um dado verdadeiro: a turma conta e entra na média. Por isso, a sentinela é o -1. As saídas são o número de turmas, o total de quilos e a média.
+| Parte do contrato | Nesta noite de jogo |
+| --- | --- |
+| Entradas | Os pontos de cada partida, inteiros iguais ou maiores do que zero, e o -1 no fim |
+| Saídas | O número de partidas, o total de pontos e a média por partida |
+| Restrições | Uma partida com 0 pontos conta e entra na média. Sem partidas, não há média |
 
-| Valores escritos | Turmas | Total | Média | Porque foi escolhido |
+O 0 é um dado verdadeiro, e por isso não pode ser a sentinela. O -1 pode, porque ninguém faz -1 pontos. Os casos de teste são estes:
+
+| Valores escritos | Partidas | Total | Média | Porque foi escolhido |
 | --- | ---: | ---: | --- | --- |
-| -1 | 0 | 0 | não há média | Zero voltas: ninguém entregou |
+| -1 | 0 | 0 | não há média | Zero voltas: ninguém jogou |
 | 15, -1 | 1 | 15 | 15 | Uma só volta |
-| 12, 0, 9, -1 | 3 | 21 | 7 | Várias voltas, com uma turma que trouxe 0 |
+| 12, 0, 9, -1 | 3 | 21 | 7 | Várias voltas, com uma partida de 0 pontos |
 
 ### O algoritmo da primeira parte, aos poucos
 
-Não se sabe quantas turmas vão entregar, e por isso o ciclo é de sentinela. O contador e o acumulador nascem antes do ciclo, e o primeiro valor lê-se aí também:
+Não se sabe quantas partidas vão ser, e por isso o ciclo é de sentinela. O contador e o acumulador nascem antes do ciclo, e o primeiro valor lê-se aí também:
 
 ```text
 const SENTINELA = -1
-int turmas = 0
-int totalQuilos = 0
-Escreve: "Quilos entregues pela turma (-1 para terminar)?"
-int quilos = ler valor
+int partidas = 0
+int totalPontos = 0
+Escreve: "Pontos da partida (-1 para terminar)?"
+int pontos = ler valor
 ```
 
-Em cada volta, conta-se a turma, somam-se os quilos e lê-se o valor seguinte:
+Em cada volta, conta-se a partida, somam-se os pontos e lê-se o valor seguinte:
 
 ```text
-Enquanto quilos != SENTINELA
-    turmas = turmas + 1
-    totalQuilos = totalQuilos + quilos
-    Escreve: "Quilos entregues pela turma (-1 para terminar)?"
-    quilos = ler valor
+Enquanto pontos != SENTINELA
+    partidas = partidas + 1
+    totalPontos = totalPontos + pontos
+    Escreve: "Pontos da partida (-1 para terminar)?"
+    pontos = ler valor
 ```
 
-A média calcula-se depois do ciclo, quando a contagem e a soma estão completas, e só se houve turmas:
+A média calcula-se depois do ciclo, quando a contagem e a soma estão completas, e só se houve partidas:
 
 ```text
-Escreve: "Turmas que entregaram: ", turmas
-Escreve: "Total: ", totalQuilos, " kg"
-Se turmas > 0
-    float media = totalQuilos / turmas
-    Escreve: "Média por turma: ", media, " kg"
+Escreve: "Partidas jogadas: ", partidas
+Escreve: "Total: ", totalPontos, " pontos"
+Se partidas > 0
+    float media = totalPontos / partidas
+    Escreve: "Média por partida: ", media, " pontos"
 Senão
-    Escreve: "Não houve entregas, por isso não há média."
+    Escreve: "Não houve partidas, por isso não há média."
 ```
 
 ### O trace da primeira parte
 
 Com 12, 0, 9 e -1:
 
-| Teste | quilos | turmas | totalQuilos | Condição | Durante a iteração |
+| Teste | pontos | partidas | totalPontos | Condição | Durante a iteração |
 | --- | ---: | ---: | ---: | --- | --- |
 | 1.º | 12 | 0 | 0 | `12 != -1` dá `true` | lê 0 |
 | 2.º | 0 | 1 | 12 | `0 != -1` dá `true` | lê 9 |
 | 3.º | 9 | 2 | 12 | `9 != -1` dá `true` | lê -1 |
 | 4.º | -1 | 3 | 21 | `-1 != -1` dá `false` | o ciclo termina |
 
-A média é 21 / 3, que dá 7, e o 0 foi contado como turma, como o contrato pede. Com 15 e -1, o ciclo dá uma volta, e a média é 15. Com -1 logo de início, dá zero voltas, e aparece "Não houve entregas, por isso não há média.".
+A média é 21 / 3, que dá 7, e a partida de 0 pontos foi contada, como o contrato pede. Com 15 e -1, o ciclo dá uma volta, e a média é 15. Com -1 logo de início, dá zero voltas, e aparece "Não houve partidas, por isso não há média.".
 
 ### A segunda parte, com o array
 
-Para saber se uma turma está acima da média, é preciso conhecer a média, e ela só se conhece depois de somar todas as turmas. Por isso, o array percorre-se duas vezes. O primeiro percurso só precisa dos valores. O segundo tem de dizer o número da turma, e precisa do índice:
+Para saber se um jogador está acima da média, é preciso conhecê-la, e a média só se conhece depois de somar os pontos de todos. Por isso, o array percorre-se duas vezes. O primeiro percurso só precisa dos valores. O segundo tem de dizer o número do jogador, e precisa do índice:
 
 ```text
-const NUMERO_DE_TURMAS = 6
-quilosPorTurma = [12, 0, 9, 15, 6, 18]
+const NUMERO_DE_JOGADORES = 6
+pontosPorJogador = [12, 0, 9, 15, 6, 18]
 int total = 0
-Para cada quilos em quilosPorTurma
-    total = total + quilos
-float media = total / NUMERO_DE_TURMAS
-Escreve: "Média: ", media, " kg"
+Para cada pontos em pontosPorJogador
+    total = total + pontos
+float media = total / NUMERO_DE_JOGADORES
+Escreve: "Média da equipa: ", media, " pontos"
 int acimaDaMedia = 0
-Para i = 0, i < NUMERO_DE_TURMAS, i++
-    Se quilosPorTurma[i] > media
-        Escreve: "A turma ", i + 1, " trouxe mais do que a média"
+Para i = 0, i < NUMERO_DE_JOGADORES, i++
+    Se pontosPorJogador[i] > media
+        Escreve: "O jogador ", i + 1, " ficou acima da média"
         acimaDaMedia = acimaDaMedia + 1
-Escreve: "Turmas acima da média: ", acimaDaMedia
+Escreve: "Jogadores acima da média: ", acimaDaMedia
 ```
 
-Aqui a média não precisa de `Se`, porque o enunciado diz que o array tem 6 turmas. O primeiro percurso dá um total de 60, e a média é 10:
+Aqui a média não precisa de `Se`, porque o enunciado diz que o array tem 6 jogadores. O primeiro percurso dá um total de 60, e a média é 10:
 
-| Teste | i | Condição do `Para` | quilosPorTurma[i] | Comparação com a média | acimaDaMedia no fim da volta |
+| Teste | i | Condição do `Para` | pontosPorJogador[i] | Comparação com a média | acimaDaMedia no fim da volta |
 | --- | ---: | --- | ---: | --- | ---: |
 | 1.º | 0 | `0 < 6` dá `true` | 12 | `12 > 10` dá `true` | 1 |
 | 2.º | 1 | `1 < 6` dá `true` | 0 | `0 > 10` dá `false` | 1 |
@@ -483,7 +551,7 @@ Aqui a média não precisa de `Se`, porque o enunciado diz que o array tem 6 tur
 | 6.º | 5 | `5 < 6` dá `true` | 18 | `18 > 10` dá `true` | 3 |
 | 7.º | 6 | `6 < 6` dá `false` | não se usa | não se avalia | não há volta |
 
-Aparecem as turmas 1, 4 e 6, e "Turmas acima da média: 3". O último índice usado foi o 5, o último válido num array de 6 elementos.
+Aparecem os jogadores 1, 4 e 6, e "Jogadores acima da média: 3". O último índice usado foi o 5, o último válido num array de 6 elementos.
 
 ## Erros frequentes
 
@@ -523,7 +591,6 @@ Testa sempre zero voltas, uma volta e várias voltas. Num array, isso quer dizer
 - Zero voltas: o caso em que a condição é falsa logo no primeiro teste.
 - Ciclo infinito: um ciclo cuja condição nunca chega a ser falsa.
 - Ciclo contado: um ciclo em que se sabe, antes de começar, quantas voltas vai dar.
-- Variável de controlo: a variável que o `Para` cria e faz avançar de 1 em 1.
 - Array: uma variável que guarda vários valores, uns a seguir aos outros.
 - Elemento: cada valor guardado num array.
 - Índice: a posição de um elemento num array, a contar de 0.

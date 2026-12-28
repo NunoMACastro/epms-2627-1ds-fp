@@ -53,7 +53,9 @@ float area = areaRetangulo(3, 2)
 Escreve: "Área: ", area
 ```
 
-Aparece "Área: 6". As duas primeiras linhas só escrevem a função, e o algoritmo começa na linha do `float area`. Os valores escritos na chamada, o 3 e o 2, chamam-se **argumentos**. O parâmetro é o nome, como `comprimento`, e o argumento é o valor, como o 3. Um argumento também pode ser uma variável ou uma conta. O que passa é o valor que ela tem nesse momento, mesmo que se chame como o parâmetro.
+Aparece "Área: 6". As duas primeiras linhas só escrevem a função, e o algoritmo começa na linha do `float area`. Os valores escritos na chamada, o 3 e o 2, chamam-se **argumentos**. O parâmetro é o nome, como `comprimento`, e o argumento é o valor, como o 3.
+
+Um argumento também pode ser uma variável ou uma conta. Com `int lado = 3`, a chamada `areaRetangulo(lado, lado + 1)` passa o 3 e o 4. O que passa são os valores, e não os nomes. Por isso, a variável pode ter o mesmo nome do parâmetro, ou outro qualquer.
 
 ### O que acontece numa chamada
 
@@ -63,6 +65,12 @@ Uma chamada executa-se sempre em quatro fases:
 2. O algoritmo salta para dentro da função e executa o corpo.
 3. Ao chegar a um `devolver`, a função calcula o valor e termina.
 4. O algoritmo regressa ao ponto da chamada, e a chamada é substituída pelo valor devolvido.
+
+```mermaid
+graph TD
+    P["algoritmo principal<br>chama areaRetangulo(3, 2)"] -- "fase 1: passam o 3 e o 2" --> F["fase 2: areaRetangulo<br>executa o corpo"]
+    F -- "fase 3: o devolver entrega o 6" --> R["fase 4: algoritmo principal<br>float area = 6"]
+```
 
 Na fase 4, a linha passa a ser, na prática, `float area = 6`. Por isso, uma chamada pode aparecer onde caberia um valor: numa atribuição, numa conta, num `Escreve:` ou numa condição. Uma linha só com `areaRetangulo(3, 2)` calcula a área e perde-a.
 
@@ -96,7 +104,25 @@ Os parâmetros não começam "sem valor". Começam com os argumentos, porque é 
 
 ### As variáveis da função são da função
 
-Os parâmetros e as variáveis que nascem dentro de uma função só existem enquanto ela se executa. São **variáveis locais**. Duas variáveis com o mesmo nome, uma dentro e outra fora de uma função, são duas caixas diferentes.
+Os parâmetros e as variáveis que nascem dentro de uma função só existem enquanto ela se executa. São **variáveis locais**. Duas variáveis com o mesmo nome, uma dentro e outra fora de uma função, são duas caixas diferentes. Antes de leres a resposta, tenta prever o que aparece:
+
+```text
+Função somarDois(a, b)
+    int total = a + b
+    devolver total
+
+int total = 100
+int resultado = somarDois(20, 30)
+Escreve: "total: ", total, ", resultado: ", resultado
+```
+
+| Passo | total do algoritmo principal | total da função | resultado |
+| --- | ---: | ---: | ---: |
+| Depois de `int total = 100` | 100 | não existe | sem valor |
+| Dentro de `somarDois(20, 30)` | 100 | 50 | sem valor |
+| Depois da chamada | 100 | já não existe | 50 |
+
+Aparece "total: 100, resultado: 50". A função criou o seu `total`, com 50, e o do algoritmo principal ficou na mesma. O que saiu da função foi só o valor devolvido.
 
 Nas aulas, uma função só usa os seus parâmetros, as suas variáveis e as constantes. O que ela precisa chega pelos parâmetros, e o que tem para dar sai pelo `devolver`. Assim, pode testar-se sozinha.
 
@@ -112,9 +138,24 @@ Função maior(a, b)
         devolver b
 ```
 
-Em todos os caminhos possíveis, a função tem de chegar a um `devolver`. Se não chegar, a linha que a chamou fica sem valor.
+| Chamada | `a > b` | Que `devolver` executa | Valor devolvido |
+| --- | --- | --- | ---: |
+| `maior(8, 3)` | `8 > 3` dá `true` | `devolver a` | 8 |
+| `maior(3, 8)` | `3 > 8` dá `false` | `devolver b` | 8 |
 
-`devolver` não é `Escreve:`. O `Escreve:` mostra um valor no ecrã, e o valor não vai para mais lado nenhum. O `devolver` entrega-o ao algoritmo que chamou a função, que o pode guardar ou usar numa conta. Nas aulas, as funções que calculam devolvem, e quem escreve no ecrã é o algoritmo principal.
+Em cada chamada, executa-se um só `devolver`, porque ele termina a função. Em todos os caminhos possíveis, a função tem de chegar a um. Se não chegar, a linha que a chamou fica sem valor.
+
+`devolver` não é `Escreve:`. O `Escreve:` mostra um valor no ecrã, e o valor não vai para mais lado nenhum. O `devolver` entrega-o ao algoritmo que chamou a função, que o pode guardar ou usar numa conta:
+
+```text
+Função dobro(numero)
+    devolver numero * 2
+
+int resultado = dobro(4) + 1
+Escreve: resultado
+```
+
+A chamada `dobro(4)` é substituída por 8, e aparece 9. Se a função tivesse `Escreve: numero * 2` no lugar do `devolver`, aparecia 8 no ecrã, e a conta ficava sem nada para somar ao 1. Nas aulas, as funções que calculam devolvem, e quem escreve no ecrã é o algoritmo principal.
 
 ## Funções que devolvem `true` ou `false`
 
@@ -128,7 +169,9 @@ Função notaValida(nota)
     devolver nota >= NOTA_MINIMA e nota <= NOTA_MAXIMA
 ```
 
-Os casos de teste escolhem-se nas fronteiras: -1, 0 e 1, e 19, 20 e 21. A chamada usa-se diretamente no sítio da condição:
+Com 21, `21 >= 0` dá `true` e `21 <= 20` dá `false`, e a função devolve `false`. Um `Se` com `devolver true` e um `Senão` com `devolver false` faz o mesmo, em mais linhas. Os casos de teste escolhem-se nas fronteiras: -1, 0 e 1, e 19, 20 e 21.
+
+A chamada usa-se diretamente no sítio da condição:
 
 ```text
 Escreve: "Nota?"
@@ -138,6 +181,8 @@ Se notaValida(nota)
 Senão
     Escreve: "Nota inválida"
 ```
+
+A mesma função serve para uma nota lida e para confirmar um array inteiro de notas, como vais ver no exemplo guiado. Com a mensagem escrita dentro dela, só servia para a primeira.
 
 ## Funções que recebem arrays
 
@@ -174,7 +219,7 @@ Para decidir que funções escrever, seguem-se seis passos:
 5. Escrever o algoritmo principal, que lê os dados, chama as funções e mostra os resultados.
 6. Executar à mão um exemplo do passo 1, do princípio ao fim, chamada a chamada.
 
-Os testes do passo 4 escolhem-se a partir do contrato, antes de escrever a função. São **testes independentes da solução**, e testam o que a função devia fazer.
+Os testes do passo 4 escolhem-se a partir do contrato, antes de escrever a função. Assim, testam o que a função devia fazer, e não o que ela faz.
 
 Uma boa função faz uma coisa só. Se precisares de dizer "e" no seu objetivo, como em "calcula a média e conta as positivas", provavelmente são duas.
 
@@ -209,7 +254,7 @@ Aqui a média calcula-se uma vez. São 6 voltas na função e 6 no ciclo, ao tod
 | 6 | 42 | 12 |
 | 10 | 110 | 20 |
 
-Um valor que não muda dentro de um ciclo calcula-se antes do ciclo. Se o array pode estar vazio, contam-se primeiro os elementos, como no guia 04, e esse cálculo fica dentro de um `Se`.
+Um valor que não muda dentro de um ciclo calcula-se antes do ciclo. Há um cuidado: com um array vazio, a segunda solução chama `media([])`, e a pré-condição não deixa. Se isso puder acontecer, contam-se primeiro os elementos, como no guia 04, e a chamada a `media` fica dentro de um `Se`.
 
 ## Exemplo guiado: o resumo das notas de um teste
 
@@ -219,7 +264,13 @@ Um valor que não muda dentro de um ciclo calcula-se antes do ciclo. Se o array 
 
 ### O contrato do problema
 
-A entrada é um array de notas inteiras, com pelo menos uma nota. As saídas são a mensagem "Há notas inválidas", ou então a média e o número de positivas. As restrições são a escala de 0 a 20 e a positiva a partir de 10.
+| Parte do contrato | No resumo das notas |
+| --- | --- |
+| Entradas | Um array de notas inteiras, com pelo menos uma nota |
+| Saídas | A mensagem "Há notas inválidas", ou então a média e o número de positivas |
+| Restrições | A escala vai de 0 a 20. Uma nota é positiva a partir de 10 |
+
+Os casos de teste são estes:
 
 | Notas | Saída esperada | Porque foi escolhido |
 | --- | --- | --- |
@@ -240,6 +291,15 @@ O problema precisa de três respostas: se uma nota é válida, a média e quanta
 | `contarPositivas(notas)` | um array de notas válidas | quantas são 10 ou mais | `[9]` dá 0; `[]` dá 0 |
 
 `media` recebe "valores" porque serve para qualquer array de números. `contarPositivas` funciona com um array vazio, e por isso não precisa de pré-condição sobre o tamanho.
+
+O algoritmo principal fica com o que sobra. Tem o array, confirma as notas uma a uma com `notaValida`, chama as outras duas funções e escreve os resultados.
+
+```mermaid
+graph TD
+    P["algoritmo principal"] -- "uma nota" --> V["notaValida<br>devolve true ou false"]
+    P -- "o array das notas" --> M["media<br>devolve a média"]
+    P -- "o array das notas" --> C["contarPositivas<br>devolve quantas são"]
+```
 
 ### As funções e os seus testes
 
@@ -359,15 +419,15 @@ A conta está certa, mas `resultado` é uma variável local, que desaparece quan
 ### `devolver` dentro do ciclo, no sítio errado
 
 ```text
-Função existe(valores, procurado)
+Função temNegativos(valores)
     Para cada valor em valores
-        Se valor == procurado
+        Se valor < 0
             devolver true
         Senão
             devolver false
 ```
 
-Com `existe([3, 8], 8)`, a primeira volta compara 3 com 8, e o `Senão` devolve `false`. A função termina sem olhar para o 8. Tira o `Senão` e põe o `devolver false` depois do ciclo, alinhado com o `Para cada`.
+Com `temNegativos([3, -1])`, a primeira volta vê o 3, e o `Senão` devolve `false`. A função termina sem olhar para o -1. Tira o `Senão` e põe o `devolver false` depois do ciclo, alinhado com o `Para cada`, porque só aí se sabe que nenhum era negativo. O `devolver true` fica onde está: dentro de um ciclo, um `devolver` termina a função e o ciclo, sem precisar de `Parar`.
 
 ### Usar uma variável do algoritmo principal dentro da função
 
@@ -395,7 +455,6 @@ Se `media` acabar com `Escreve: "Média: ", total / quantidade`, a média aparec
 - Tabela própria: a tabela de trace de uma chamada, só com as variáveis da função.
 - Variável local: um parâmetro, ou uma variável que nasce dentro de uma função.
 - Pré-condição: uma condição que tem de ser verdadeira antes de a função ser chamada.
-- Testes independentes da solução: testes escolhidos a partir do contrato, antes de olhar para a solução.
 - Dossiê algorítmico: a análise, a decomposição, os contratos, o pseudocódigo e os testes de um problema.
 
 ## O que vem a seguir

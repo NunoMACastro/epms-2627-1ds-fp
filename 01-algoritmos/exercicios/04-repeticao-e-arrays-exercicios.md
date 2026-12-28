@@ -2,9 +2,11 @@
 
 # Ficha de exercícios: Repetição e arrays
 
-Contas as voltas de um ciclo, usas índices, contas e somas ao percorrer um array, e calculas uma média, mesmo quando não há valores. Lês valores até uma sentinela, procuras um valor com `Parar` e encontras o erro de um ciclo. Os exercícios 1 a 7 são obrigatórios. Precisas de papel e lápis para as tabelas de iterações, e entregas em papel ou num ficheiro de texto. Os algoritmos podem escrever-se em frases claras, que digam o que se repete e até quando. Para rever: o [guia do tema](../04-repeticao-e-arrays.md).
+Nesta ficha, segues ciclos à mão e escreves os teus, com `Enquanto`, com `Para` e com arrays. Os exercícios 1 a 15 são obrigatórios. Trabalha em papel, com as tabelas. Podes escrever os algoritmos em frases claras, que digam o que se repete e até quando, mesmo quando o enunciado pede um `Enquanto`. Para rever: o [guia do tema](../04-repeticao-e-arrays.md).
 
-## Exercício 1: Quantas voltas?
+## Os ciclos
+
+### Exercício 1: Quantas voltas?
 
 Para cada ciclo, diz quantas voltas dá, o que aparece no ecrã e com que valor da variável é feito o último teste.
 
@@ -48,7 +50,21 @@ Na alínea b), escreve, na coluna da condição, a comparação que o "até" que
 
 </details>
 
-## Exercício 2: Os índices de um array
+### Exercício 2: A energia da personagem
+
+Uma personagem começa com 100 pontos de energia e perde 30 em cada golpe. Escreve um algoritmo, com `Enquanto`, que mostra a energia enquanto for maior do que 0, e no fim escreve "Fim do jogo". Aparecem 100, 70, 40, 10 e "Fim do jogo".
+
+Rever: [As três peças de um ciclo](../04-repeticao-e-arrays.md#as-três-peças-de-um-ciclo).
+
+### Exercício 3: Os episódios da noite
+
+Escreve um algoritmo, com `Para`, que lê quantos episódios de uma série vais ver. Mostra "Episódio 1", "Episódio 2", e assim por diante, até ao último, e no fim "Hora de dormir!". Segue-o com 3, com 1 e com 0.
+
+Rever: [Para: o ciclo contado](../04-repeticao-e-arrays.md#para-o-ciclo-contado).
+
+## Os arrays
+
+### Exercício 4: Os índices de um array
 
 Os minutos de atraso do autocarro da escola em cinco dias ficaram guardados neste array:
 
@@ -75,7 +91,19 @@ Escreve os índices por baixo dos elementos. Na alínea e), lembra-te de como o 
 
 </details>
 
-## Exercício 3: Contar num intervalo
+### Exercício 5: Os pontos de bónus
+
+Quatro jogadores acabaram um jogo com estes pontos:
+
+```text
+pontos = [10, 25, 0, 40]
+```
+
+Cada um ganha 5 pontos de bónus. Escreve um algoritmo que muda os quatro elementos do array e depois o percorre outra vez, para mostrar os pontos novos, um por linha. Aparecem 15, 30, 5 e 45.
+
+Rever: [Quando é preciso o índice](../04-repeticao-e-arrays.md#quando-é-preciso-o-índice).
+
+### Exercício 6: Contar num intervalo
 
 As alturas, em centímetros, dos jogadores de uma equipa de voleibol estão neste array:
 
@@ -97,13 +125,13 @@ Rever: [O contador](../04-repeticao-e-arrays.md#o-contador) e [Intervalos](../03
 <details>
 <summary>Pista</summary>
 
-Antes de escreveres a condição, marca no array as alturas que devem ser contadas.
+Antes de escreveres a condição, marca no array as alturas que devem ser contadas. Na alínea c), vê se o teu ciclo depende de um número fixo de jogadores.
 
 </details>
 
-## Exercício 4: A média de estudo
+### Exercício 7: A média de estudo
 
-Uma aluna registou num array os minutos que estudou em cada dia da semana. Nos dias em que não estudou, registou 0:
+Uma aluna registou num array os minutos que estudou em cada dia de aulas da semana. Nos dias em que não estudou, registou 0:
 
 ```text
 minutosDeEstudo = [30, 45, 0, 60, 15]
@@ -122,7 +150,15 @@ Que dias deve contar o contador? Qual das formas de percorrer funciona com um ar
 
 </details>
 
-## Exercício 5: A duração da playlist
+## Ler sem saber quantos valores vão ser
+
+### Exercício 8: As estrelas
+
+Em cada nível de um jogo, ganhas 1, 2 ou 3 estrelas. Escreve um algoritmo que lê as estrelas de cada nível, uma de cada vez, até aparecer o 0, e mostra o total. Com 3, 1, 2 e 0, mostra "Estrelas: 6". Segue-o também com o 0 logo de início.
+
+Rever: [A sentinela: ler até aparecer o valor que diz "acabou"](../04-repeticao-e-arrays.md#a-sentinela-ler-até-aparecer-o-valor-que-diz-acabou).
+
+### Exercício 9: A duração da playlist
 
 O Rui quer saber quanto dura a sua playlist. O Rui escreve a duração de cada música em segundos, uma de cada vez, e escreve 0 quando acabar. Nenhuma música dura 0 segundos.
 
@@ -141,13 +177,52 @@ Que contas do guia 02 separam os minutos completos dos segundos que sobram? Em q
 
 </details>
 
-## Exercício 6: Procurar um cacifo
+### Exercício 10: A dificuldade do jogo
+
+Um jogo tem três níveis de dificuldade, 1, 2 e 3. Escreve um algoritmo que pede a dificuldade e volta a pedi-la até ser uma das três. No fim, escreve uma linha como "Dificuldade: 2". Segue-o com 5, 0 e 2, e depois só com 3.
+
+Rever: [A validação repetida insiste até o valor servir](../04-repeticao-e-arrays.md#a-validação-repetida-insiste-até-o-valor-servir).
+
+### Exercício 11: A pirâmide de latas
+
+Numa barraca da feira, as latas empilham-se em pirâmide: 1 lata na fila de cima, 2 na segunda, 3 na terceira, e assim por diante. Uma pirâmide tem de 1 a 10 filas.
+
+a) Escreve um algoritmo que pede o número de filas até ser um número de 1 a 10. Depois mostra quantas latas são precisas ao todo.
+
+b) Segue-o com 0, 12 e 4. Quantas vezes pede o número, e quantas latas mostra?
+
+Rever: [A validação repetida insiste até o valor servir](../04-repeticao-e-arrays.md#a-validação-repetida-insiste-até-o-valor-servir) e [O acumulador](../04-repeticao-e-arrays.md#o-acumulador).
+
+<details>
+<summary>Pista</summary>
+
+São dois ciclos, um a seguir ao outro. Decide, para cada um, se sabes quantas voltas vai dar. No segundo, vê primeiro à mão quantas latas entram na 1.ª, na 2.ª e na 3.ª volta.
+
+</details>
+
+## Procurar num array
+
+### Exercício 12: A primeira ronda boa
+
+Estes são os pontos que fizeste em cinco rondas de um jogo:
+
+```text
+rondas = [8, 15, 30, 12, 25]
+```
+
+Escreve um algoritmo que procura a primeira ronda com 20 pontos ou mais, escreve o número dela, a contar de 1, e para. Com este array, escreve "Ronda 3" e mais nada. Aqui não precisas de bandeira. O que aparece no ecrã se os pontos forem `[8, 15, 12, 5, 10]`?
+
+Rever: [`Parar`: sair do ciclo já](../04-repeticao-e-arrays.md#parar-sair-do-ciclo-já).
+
+### Exercício 13: Procurar um cacifo
 
 Os números dos cinco cacifos ocupados no corredor estão neste array:
 
 ```text
 ocupados = [12, 23, 7, 31, 18]
 ```
+
+Aqui, os números dos cacifos são os elementos do array, e não os índices.
 
 a) Escreve um algoritmo que lê um número de cacifo e o procura no array. Se o encontrar, escreve em que posição está, contando a primeira posição como 1, e para de procurar. Se não o encontrar, escreve "Cacifo livre". Usa `Parar` e uma bandeira, como no guia.
 
@@ -162,7 +237,25 @@ Com qual das duas formas de percorrer um array sabes a posição de cada element
 
 </details>
 
-## Exercício 7: Encontrar o erro
+## Uma tabela
+
+### Exercício 14: O bowling
+
+Três amigos jogaram duas partidas de bowling. Os pontos estão num array de arrays, com uma linha por jogador:
+
+```text
+resultados = [[90, 120], [75, 110], [130, 95]]
+```
+
+a) Quanto vale `resultados[2][0]`? Que índices usas para chegar aos pontos do jogador 2 na partida 2? Escreve como em `resultados[2][0]`.
+
+b) Escreve um algoritmo, com dois `Para`, um dentro do outro, que mostra os seis resultados, um por linha. A primeira linha é "Jogador 1, partida 1: 90 pontos", e a última é "Jogador 3, partida 2: 95 pontos".
+
+Rever: [Um array de arrays lê-se como uma tabela](../04-repeticao-e-arrays.md#um-array-de-arrays-lê-se-como-uma-tabela).
+
+## Tudo junto
+
+### Exercício 15: Encontrar o erro
 
 Este algoritmo tem um erro. Para o encontrares e corrigires, segue estes passos:
 
@@ -210,9 +303,16 @@ c) No guia viste que um acumulador inicializado dentro do ciclo é um erro. No t
 
 Rever: [Um array de arrays lê-se como uma tabela](../04-repeticao-e-arrays.md#um-array-de-arrays-lê-se-como-uma-tabela).
 
+<details>
+<summary>Pista</summary>
+
+O corpo do `Para` de fora pode ter mais linhas, além do `Para` de dentro. O que tem de acontecer uma só vez por equipa?
+
+</details>
+
 ### Desafio 2: A contagem do lançamento
 
-Este algoritmo devia fazer a contagem decrescente de um lançamento, de 5 até 1. Logo a seguir ao 3, devia escrever "Meio caminho!", e no fim devia escrever "Partida!". Tem um erro. Segue os cinco passos do exercício 7 para o encontrar e corrigir.
+Este algoritmo devia fazer a contagem decrescente de um lançamento, de 5 até 1. Logo a seguir ao 3, devia escrever "Meio caminho!", e no fim devia escrever "Partida!". Tem um erro. Segue os cinco passos do exercício 15 para o encontrar e corrigir.
 
 ```text
 int contagem = 5
@@ -233,15 +333,29 @@ Compara cada linha com a anterior. O que mudou? Podes parar quando já souberes 
 
 </details>
 
+### Desafio 3: Os testes que fizeste
+
+As notas de quatro testes estão num array. O -1 quer dizer que faltaste a esse teste:
+
+```text
+testes = [14, -1, 11, 17]
+```
+
+Escreve um algoritmo que mostra a média dos testes que fizeste, com `Continuar` nos testes a que faltaste. Com este array, a média é 14. Diz também o que mostra o teu algoritmo com `[-1, -1]`.
+
+Rever: [`Continuar`: saltar para a volta seguinte](../04-repeticao-e-arrays.md#continuar-saltar-para-a-volta-seguinte) e [A média só se calcula quando há valores](../04-repeticao-e-arrays.md#a-média-só-se-calcula-quando-há-valores).
+
 ## Critérios de conclusão
 
 - No exercício 1, seguiste cada ciclo até ao teste que dá falso, e disseste as voltas, o ecrã e o valor da variável nesse teste.
-- No exercício 2, explicaste como se chega ao último índice válido, disseste o que acontece com `atrasos[5]` e passaste do índice para o dia.
-- No exercício 3, a tabela dá o resultado certo, e disseste quando o ciclo termina e o que ele mostra com `[]` e com `[170]`.
-- No exercício 4, o algoritmo dá o total e a média que calculaste à mão, só com os dias em que ela estudou. Os dois casos da alínea b) não fazem nenhuma conta impossível.
-- No exercício 5, a tabela e o ecrã dão o que calculaste à mão, sem tratar a sentinela como um dado. Disseste o que aparece com 0 logo de início.
-- No exercício 6, previste os três cacifos, e o algoritmo confirma o 18 e o 40, com `Parar` e uma bandeira.
-- No exercício 7, seguiste os cinco passos, e a versão corrigida mostra o que calculaste à mão.
+- Os algoritmos dos exercícios 2, 3, 5, 8, 10, 12 e 14 mostram o que o enunciado pede, em todos os casos.
+- No exercício 4, explicaste como se chega ao último índice válido, disseste o que acontece com `atrasos[5]` e passaste do índice para o dia.
+- No exercício 6, a tabela dá o resultado certo, e disseste quando o ciclo termina e o que ele mostra com `[]` e com `[170]`.
+- No exercício 7, o algoritmo dá o total e a média que calculaste à mão, só com os dias em que ela estudou. Os dois casos da alínea b) não fazem nenhuma conta impossível.
+- No exercício 9, a tabela e o ecrã dão o que calculaste à mão, sem tratar a sentinela como um dado. Disseste o que aparece com 0 logo de início.
+- No exercício 11, o algoritmo recusa o 0 e o 12, e dá o total certo com 4 filas.
+- No exercício 13, previste os três cacifos, e o algoritmo confirma o 18 e o 40, com `Parar` e uma bandeira.
+- No exercício 15, seguiste os cinco passos, e a versão corrigida mostra o que calculaste à mão.
 - Inicializaste os contadores e os acumuladores antes do ciclo.
 
 ![Rodapé](../../imagens/rodape.png)

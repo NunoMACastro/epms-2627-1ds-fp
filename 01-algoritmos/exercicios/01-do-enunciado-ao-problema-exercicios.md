@@ -2,9 +2,11 @@
 
 # Ficha de exercícios: Do enunciado ao problema delimitado
 
-Praticas o que o guia ensinou: reconheces algoritmos, separas os dados do contexto e escreves o contrato de um problema. Segues também o estado de uma situação e encontras falhas. Os exercícios 1 a 5 são obrigatórios. Não precisas de computador: as respostas ficam em papel ou num ficheiro de texto, com as contas, e os passos escrevem-se em português, numerados. Para rever: o [guia do tema](../01-do-enunciado-ao-problema.md).
+Nesta ficha, reconheces e escreves algoritmos, separas os dados do contexto, escreves contratos e encontras falhas. Os exercícios 1 a 8 são obrigatórios. Trabalha em papel, com as contas à vista, e escreve os passos em português, numerados. Para rever: o [guia do tema](../01-do-enunciado-ao-problema.md).
 
-## Exercício 1: Reconhecer um algoritmo
+## Algoritmos
+
+### Exercício 1: Reconhecer um algoritmo
 
 Cada uma das listas seguintes pretende ser um algoritmo. Para cada uma, diz se é mesmo um algoritmo. Se não for, diz o que lhe falta e explica porquê numa frase.
 
@@ -25,9 +27,24 @@ Para cada lista, pergunta-te: isto acaba? Cada passo só se lê de uma maneira? 
 
 </details>
 
-## Exercício 2: Dados e contexto
+### Exercício 2: A carta maior
 
-Lê este enunciado duas vezes, a segunda com o lápis na mão:
+Tens um monte de cartas com números todos diferentes, viradas para baixo, e só podes ver uma de cada vez. Podem ser papéis numerados por ti. Escreve os passos, numerados, para descobrir a carta com o número maior. Têm de servir para um monte de qualquer tamanho.
+
+Depois dá-os a um colega, ou a alguém de casa, que os cumpre à letra com um monte de quatro cartas. Se essa pessoa hesitar ou tiver de te perguntar alguma coisa, corrige o passo.
+
+Rever: [Um algoritmo é uma sequência de passos claros](../01-do-enunciado-ao-problema.md#um-algoritmo-é-uma-sequência-de-passos-claros).
+
+<details>
+<summary>Pista</summary>
+
+Faz tu primeiro, devagar, com três cartas. Do que é que precisas de te lembrar quando passas à carta seguinte?
+
+</details>
+
+## Do enunciado ao contrato
+
+### Exercício 3: Dados e contexto
 
 > O Tiago tem 15 anos e joga futsal ao sábado. Quer saber em quantas noites acaba de ler um livro de aventuras com 240 páginas, que lhe ofereceram no Natal. Lê na cama antes de adormecer, com o candeeiro azul ligado, e lê sempre 15 páginas por noite.
 
@@ -44,13 +61,17 @@ Troca mentalmente cada pormenor por outro valor e vê se a resposta à pergunta 
 
 </details>
 
-## Exercício 3: Delimitar o problema dos bilhetes
+### Exercício 4: O contrato da leitura
 
-Lê o enunciado:
+Escreve o contrato do problema do Tiago, do exercício 3, numa tabela com as entradas, as saídas e as restrições. Diz a unidade e os limites de cada entrada. Escreve-o de maneira a servir também para quem lê outro número de páginas por noite. Junta dois exemplos concretos, calculados à mão: o do enunciado e outro, com um livro de 50 páginas.
 
-> A turma vai visitar o Oceanário. O autocarro sai da escola às 8h30 e o almoço é no refeitório do Oceanário, que já está pago. Cada aluno paga o seu bilhete, que custa 9 euros. Os professores não pagam bilhete. Tem de ir um professor por cada 10 alunos. Se sobrarem alunos que não chegam a 10, também é preciso mais um professor para eles. A visita só se faz se se inscreverem pelo menos 15 alunos. A diretora de turma quer saber, a partir do número de alunos inscritos, quanto dinheiro tem de recolher e quantos professores têm de ir.
+Rever: [O contrato diz o que entra, o que sai e que regras há](../01-do-enunciado-ao-problema.md#o-contrato-diz-o-que-entra-o-que-sai-e-que-regras-há).
 
-a) Escreve o contrato deste problema: as entradas, com a unidade e os limites de cada uma, as saídas e as restrições. Conta como entrada só o que muda de cada vez que se faz a conta. O mínimo de 15 alunos escreve-se nas restrições.
+### Exercício 5: Delimitar o problema dos bilhetes
+
+> A turma vai visitar o Oceanário. O autocarro sai da escola às 8h30. O almoço, que já está pago, é no refeitório do Oceanário. Cada aluno paga o seu bilhete, que custa 9 euros. Os professores não pagam bilhete. Tem de ir um professor por cada 10 alunos. Se sobrarem alunos que não chegam a 10, também é preciso mais um professor para eles. A visita só se faz se se inscreverem pelo menos 15 alunos. A diretora de turma quer saber, a partir do número de alunos inscritos, quanto dinheiro tem de recolher e quantos professores têm de ir.
+
+a) Escreve o contrato deste problema: as entradas, com a unidade e os limites de cada uma, as saídas e as restrições. Conta como entrada só o que muda de cada vez que se faz a conta. Ao contrário da capacidade da sala, no guia, o preço do bilhete é fixo, e não conta como entrada. O mínimo de 15 alunos escreve-se nas restrições.
 
 b) Escreve os exemplos concretos do contrato, numa tabela com quatro colunas:
 
@@ -74,13 +95,19 @@ Em cada um dos quatro casos, pergunta-te se todas as regras do enunciado se cump
 
 </details>
 
-## Exercício 4: O estado do parque de estacionamento
+## Partes e estado
 
-Lê o enunciado:
+### Exercício 6: O torneio da escola
+
+A tua turma vai organizar um torneio de jogos na escola. Parte esse trabalho em quatro partes, e escreve o objetivo de cada uma numa frase. Nenhuma parte pode ser o torneio inteiro com outro nome.
+
+Rever: [O pensamento computacional tem quatro ideias](../01-do-enunciado-ao-problema.md#o-pensamento-computacional-tem-quatro-ideias).
+
+### Exercício 7: O estado do parque de estacionamento
 
 > O parque de estacionamento dos professores tem 40 lugares. À entrada há uma cancela e um painel que mostra quantos lugares estão livres. Quando entra um carro, o número do painel desce um. Quando sai um carro, sobe um. Quando não há lugares livres, a cancela de entrada não abre e o painel mostra "CHEIO".
 
-a) Decompõe o funcionamento do parque em três ou quatro partes. Escreve o objetivo de cada parte numa frase. Lembra-te do critério do guia: cada parte tem de se conseguir explicar e verificar sozinha.
+a) Decompõe o funcionamento do parque em três ou quatro partes. Escreve o objetivo de cada parte numa frase. Lembra-te do critério do guia: cada parte tem de se conseguir resolver e verificar sem as outras.
 
 b) Pensa no estado do parque, a fotografia da situação num momento. Qual é o menor número de valores que precisas de guardar para saber tudo o que o painel tem de mostrar? Explica porque é que chega. Se guardasses também outro número, o que podia correr mal?
 
@@ -96,7 +123,9 @@ Usa as colunas: momento (o número do acontecimento, com 0 para as 8h00), o que 
 
 Rever: [O pensamento computacional tem quatro ideias](../01-do-enunciado-ao-problema.md#o-pensamento-computacional-tem-quatro-ideias) e [O estado é uma fotografia, e a ação muda-o](../01-do-enunciado-ao-problema.md#o-estado-é-uma-fotografia-e-a-ação-muda-o).
 
-## Exercício 5: Encontrar a falha
+## Encontrar falhas
+
+### Exercício 8: Encontrar a falha
 
 a) A Inês encomendou uma mochila numa loja online, para levar na visita de estudo. A página da loja diz apenas "Entrega em 3 dias". A Inês fez a encomenda numa sexta-feira, e a visita é na terça-feira seguinte. A mochila chega a tempo? Mostra que a resposta depende da maneira de contar os 3 dias, com as contas de duas maneiras diferentes. Depois escreve como devia estar escrita a frase da loja.
 
@@ -109,7 +138,7 @@ b) Alguém escreveu estes passos para contar as pessoas de uma fila:
 
 Experimenta os passos com uma fila de 3 pessoas: funcionam. Agora encontra uma fila para a qual não funcionam. Escolhe o exemplo mínimo, a fila mais pequena e simples que mostra a falha, e explica o que corre mal. Por fim, acrescenta um passo que corrija a falha, e diz em que posição o puseste. Se a numeração mudar, acerta o "Repete o passo 2".
 
-Rever: [Reproduzir a falha com um exemplo mínimo](../01-do-enunciado-ao-problema.md#reproduzir-a-falha-com-um-exemplo-mínimo).
+Rever: [Unidade de medida ambígua](../01-do-enunciado-ao-problema.md#unidade-de-medida-ambígua) e [Reproduzir a falha com um exemplo mínimo](../01-do-enunciado-ao-problema.md#reproduzir-a-falha-com-um-exemplo-mínimo).
 
 <details>
 <summary>Pista</summary>
@@ -141,7 +170,9 @@ Para a alínea b), conta quantas pessoas a mais ficam na direita depois de cada 
 
 ### Desafio 2: O dia em que o Tiago acaba o livro
 
-Usa o enunciado do exercício 2. A mãe do Tiago acrescenta: "Ao domingo ele não lê, porque se deita mais cedo." E o Tiago quer saber em que dia da semana vai acabar o livro. Com estas duas mudanças, o enunciado deixa de chegar. Que informação passa a faltar? Mostra que falta mesmo, com dois exemplos em que essa informação é diferente e o livro acaba em dias da semana diferentes.
+Usa o enunciado do exercício 3. A mãe do Tiago acrescenta: "Ao domingo ele não lê, porque se deita mais cedo." E o Tiago quer saber em que dia da semana vai acabar o livro. Com estas duas mudanças, o enunciado deixa de chegar. Que informação passa a faltar? Mostra que falta mesmo, com dois exemplos em que essa informação é diferente e o livro acaba em dias da semana diferentes.
+
+Rever: [Um dado relevante muda a resposta](../01-do-enunciado-ao-problema.md#um-dado-relevante-muda-a-resposta).
 
 <details>
 <summary>Pista</summary>
@@ -153,10 +184,12 @@ Faz a conta dia a dia, numa lista, e salta os domingos.
 ## Critérios de conclusão
 
 - Em cada lista do exercício 1, disseste se é um algoritmo e, quando não é, o que lhe falta.
-- No exercício 2, separaste os dados do contexto com a pergunta do guia, e escreveste a conta.
-- O contrato do exercício 3 tem entradas, saídas, restrições e os exemplos calculados à mão.
-- No mesmo exercício, escreveste a decisão que tomaste e os dois pormenores que ficam de fora.
-- No exercício 4, decompuseste o parque, explicaste o estado e seguiste-o numa tabela, linha a linha.
-- No exercício 5, mostraste as duas contagens da mochila, encontraste o exemplo mínimo da fila e corrigiste os passos.
+- No exercício 2, outra pessoa seguiu os teus passos à letra e encontrou a carta maior, sem te perguntar nada.
+- No exercício 3, separaste os dados do contexto com a pergunta do guia, e escreveste a conta.
+- O contrato do exercício 4 tem as entradas, com a unidade e os limites, a saída, as restrições e os dois exemplos.
+- O contrato do exercício 5 tem também os quatro casos calculados à mão. Escreveste a decisão que tomaste e os dois pormenores que ficam de fora.
+- No exercício 6, cada parte tem um objetivo, e consegue-se verificar sozinha.
+- No exercício 7, decompuseste o parque, explicaste o estado e seguiste-o numa tabela, linha a linha.
+- No exercício 8, mostraste as duas contagens da mochila, encontraste o exemplo mínimo da fila e corrigiste os passos.
 
 ![Rodapé](../../imagens/rodape.png)

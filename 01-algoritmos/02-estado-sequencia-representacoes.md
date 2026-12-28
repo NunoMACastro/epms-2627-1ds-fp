@@ -82,7 +82,7 @@ int horas = 2
 horas = 3
 ```
 
-A primeira linha é aquela onde a variável nasce: cria a caixa e dá-lhe o primeiro valor. Só nessa linha se escreve o tipo. Daí para baixo, usa-se só o nome, porque o tipo é da caixa e não muda.
+A primeira linha é aquela onde a variável nasce: cria a caixa e dá-lhe o primeiro valor. Só nessa linha se escreve o tipo. Daí para baixo, usa-se só o nome, porque o tipo é da caixa e não muda. O erro típico é escrever o tipo outra vez: `int horas = 3` parece criar uma segunda caixa.
 
 A atribuição executa-se em duas fases. A primeira calcula o lado direito, com os valores que as variáveis têm nesse momento. A segunda guarda o resultado na variável da esquerda, e o valor antigo perde-se.
 
@@ -136,11 +136,11 @@ As contas escrevem-se com **operadores**, os sinais e as palavras que dizem que 
 
 A multiplicação escreve-se com asterisco porque o "x" podia ser o nome de uma variável.
 
-`div` e `resto` são as contas de dividir da primária. Com 17 rebuçados para 5 amigos, sem partir nenhum, `17 div 5` dá `3`, o que recebe cada um, e `17 resto 5` dá `2`, o que sobra. Para confirmares, o divisor vezes a divisão inteira, mais o resto, dá o número de partida: 5 vezes 3, mais 2, dá 17.
+`div` e `resto` vêm da divisão inteira que aprendeste na escola. Com 17 jogadores e equipas de 5, `17 div 5` dá `3`, as equipas completas, e `17 resto 5` dá `2`, os jogadores que sobram. Para confirmares, o divisor vezes a divisão inteira, mais o resto, dá o número de partida: 5 vezes 3, mais 2, dá 17.
 
 Usa `div` e `resto` com números inteiros, como pessoas ou minutos, e com um divisor maior do que zero. Usa `/` quando a parte decimal interessa, como numa média.
 
-A ordem das contas é a da matemática. Primeiro fazem-se os parênteses, depois as multiplicações e as divisões, incluindo `div` e `resto`, e no fim as somas e as subtrações. `2 + 3 * 4` dá `14`, e `(2 + 3) * 4` dá `20`. Na dúvida, põe parênteses.
+A ordem das contas é a da matemática. Primeiro fazem-se os parênteses, depois as multiplicações e as divisões, incluindo `div` e `resto`, e no fim as somas e as subtrações. `2 + 3 * 4` dá `14`, e `(2 + 3) * 4` dá `20`. Entre contas do mesmo nível, faz-se da esquerda para a direita. Na dúvida, põe parênteses.
 
 ## Entrada e saída: `ler valor` e `Escreve:`
 
@@ -160,7 +160,7 @@ Esta é a linha onde `totalMinutos` nasce, e por isso leva o tipo, que diz tamb�
 | `Escreve: horas` | 2 |
 | `Escreve: "Passaram ", horas, " horas"` | Passaram 2 horas |
 
-Sem os espaços dentro das aspas, aparecia "Passaram2horas". Antes de cada `ler valor`, escreve-se quase sempre um `Escreve:` com uma pergunta, para a pessoa saber o que tem de escrever.
+Sem os espaços dentro das aspas, aparecia "Passaram2horas". Um `float` aparece com ponto, como 3.6. Quando a parte decimal é zero, tanto podes escrever 26 como 26.0. Antes de cada `ler valor`, escreve-se quase sempre um `Escreve:` com uma pergunta, para a pessoa saber o que tem de escrever.
 
 ## Uma função predefinida já vem feita
 
@@ -190,18 +190,18 @@ A forma assenta em poucas ideias:
 
 - o algoritmo começa na primeira linha e acaba na última, sem linhas de início nem de fim;
 - escreve-se uma instrução por linha, pela ordem em que se executam;
-- as palavras que começam uma instrução, como `Escreve:`, levam maiúscula, e os tipos, `const`, `div`, `resto` e `ler valor` vão em minúsculas;
+- `Escreve:` leva maiúscula. Os tipos, `const`, `div`, `resto` e `ler valor` vão em minúsculas, mesmo no início da linha;
 - uma variável não tem o nome de uma palavra da forma, como `const`, `int` ou `resto`.
 
 ## Numa sequência, a ordem importa
 
 Uma **sequência** são instruções executadas uma depois da outra, de cima para baixo, cada uma exatamente uma vez. Todos os algoritmos deste guia são assim.
 
-Uma instrução só pode usar valores que já existem no momento em que é executada. Se uma conta precisa de um valor lido duas linhas abaixo, usa uma variável que ainda não nasceu. O resultado não faz sentido. E, mesmo com os valores todos prontos, trocar duas linhas pode mudar o resultado.
+Uma instrução só pode usar valores que já existem no momento em que é executada. Se uma conta precisa de um valor que só é lido mais abaixo, a variável ainda não nasceu. A conta não se pode fazer. E, mesmo com os valores todos prontos, trocar duas linhas pode mudar o resultado. No exemplo da atribuição, `a = b` seguido de `b = a` deixa as duas variáveis com 9. Com as duas linhas pela ordem contrária, ficavam com 4.
 
 ## Tabela de trace
 
-Uma **tabela de trace** é uma tabela onde se executa um algoritmo à mão, instrução a instrução. Em cada linha, regista-se o valor de todas as variáveis depois dessa instrução. Com variáveis, o estado é o valor de todas elas num dado momento. Cada linha é uma fotografia do estado, e cada instrução é uma ação. *Trace* é uma palavra inglesa que quer dizer "rasto".
+Uma **tabela de trace** é uma tabela onde se executa um algoritmo à mão, instrução a instrução. Em cada linha, regista-se o valor de todas as variáveis depois dessa instrução. Com variáveis, o estado é o valor de todas elas num dado momento. Cada linha é uma fotografia do estado. Uma instrução que muda uma variável é uma ação. *Trace* é uma palavra inglesa que quer dizer "rasto".
 
 Um algoritmo só mostra o que escreve no ecrã, e isso não diz onde está um erro. A tabela mostra o sítio exato onde um valor passou a ser diferente do que devia.
 
@@ -224,7 +224,13 @@ A regra mais importante é executar o que está escrito, e não o que achas que 
 
 ### O contrato
 
-A entrada é o número total de minutos, um inteiro igual ou maior do que zero. As saídas são as horas completas, um inteiro igual ou maior do que zero, e os minutos restantes, um inteiro entre 0 e 59. A restrição é a regra das horas: uma hora tem 60 minutos.
+| Parte do contrato | Na conversão dos minutos |
+| --- | --- |
+| Entradas | O número total de minutos, um inteiro igual ou maior do que zero |
+| Saídas | As horas completas, um inteiro igual ou maior do que zero. Os minutos restantes, um inteiro de 0 a 59 |
+| Restrições | Uma hora tem 60 minutos |
+
+Os exemplos calculados à mão são estes:
 
 | Minutos | Horas | Minutos restantes | Porque foi escolhido |
 | ---: | ---: | ---: | --- |
@@ -241,7 +247,7 @@ Quantas horas completas cabem em 135 minutos? É perguntar quantas vezes 60 cabe
 
 ### O algoritmo, aos poucos
 
-O 60 é uma regra do problema, e por isso é a primeira linha. A seguir vêm a pergunta e a leitura, porque as contas precisam do valor lido:
+O 60 é uma regra do problema, e por isso fica numa constante, na primeira linha. A seguir vêm a pergunta e a leitura, porque as contas precisam do valor lido:
 
 ```text
 const MINUTOS_POR_HORA = 60
@@ -256,13 +262,7 @@ int horas = totalMinutos div MINUTOS_POR_HORA
 int minutos = totalMinutos resto MINUTOS_POR_HORA
 ```
 
-`totalMinutos` e `minutos` têm nomes diferentes porque guardam coisas diferentes: o total lido e o que sobra depois de tirar as horas. Falta mostrar o resultado:
-
-```text
-Escreve: horas, " h e ", minutos, " min"
-```
-
-O algoritmo completo:
+`totalMinutos` e `minutos` têm nomes diferentes porque guardam coisas diferentes: o total lido e o que sobra depois de tirar as horas. Falta mostrar o resultado, na última linha. O algoritmo completo:
 
 ```text
 const MINUTOS_POR_HORA = 60
@@ -295,37 +295,34 @@ Este é o trace do caso em que a pessoa escreve 60:
 
 Lê cada linha comparando-a com a de cima, que é o estado antes da instrução. No passo 3, `totalMinutos` continua a valer 60, porque usar uma variável numa conta não a altera.
 
-Nos outros casos do contrato, só mudam os passos 2 a 5. Com 59, `59 div 60` dá 0 e `59 resto 60` dá 59. Com 0, as duas contas dão 0. Com 135, dão 2 e 15.
-
 ### Confirmar o contrato
 
 Os exemplos do contrato, com o resultado previsto à mão, servem agora de **casos de teste**. O algoritmo está certo nestes casos se o trace der, em cada um, o que o contrato previu.
 
-| Minutos | Previsto no contrato | O que o trace mostra no ecrã |
-| ---: | --- | --- |
-| 135 | 2 horas e 15 minutos | 2 h e 15 min |
-| 0 | 0 horas e 0 minutos | 0 h e 0 min |
-| 59 | 0 horas e 59 minutos | 0 h e 59 min |
-| 60 | 1 hora e 0 minutos | 1 h e 0 min |
+Com 60, coincide: 1 hora e 0 minutos. Nos outros casos, só mudam os passos 2 a 5:
 
-Os quatro casos coincidem. Se algum não coincidisse, procurava-se no trace a primeira linha onde um valor ficou diferente do esperado.
+| Minutos | `div 60` | `resto 60` | O que aparece no ecrã |
+| ---: | ---: | ---: | --- |
+| 135 | 2 | 15 | 2 h e 15 min |
+| 0 | 0 | 0 | 0 h e 0 min |
+| 59 | 0 | 59 | 0 h e 59 min |
+
+Também coincidem com o que o contrato previu. Se algum não coincidisse, procurava-se no trace a primeira linha onde um valor ficou diferente do esperado.
 
 ## Erros frequentes
 
 ### Usar uma variável antes da linha onde ela nasce
 
+Pode acontecer com a leitura escrita tarde demais, como aqui:
+
 ```text
 const MINUTOS_POR_HORA = 60
 int horas = totalMinutos div MINUTOS_POR_HORA
-int minutos = totalMinutos resto MINUTOS_POR_HORA
 Escreve: "Quantos minutos?"
 int totalMinutos = ler valor
-Escreve: horas, " h e ", minutos, " min"
 ```
 
-No primeiro passo do trace, a conta usa `totalMinutos`, e a coluna dessa variável diz "sem valor". Antes de escreveres uma conta, pergunta-te de onde vem cada valor que ela usa.
-
-### Fazer uma conta antes de ter todos os dados
+Ou com uma conta feita a meio das leituras:
 
 ```text
 float teste1 = ler valor
@@ -333,15 +330,11 @@ float media = (teste1 + teste2) / 2
 float teste2 = ler valor
 ```
 
-Na linha da conta, `teste2` ainda não nasceu. Leem-se primeiro todos os dados, e só depois se faz a conta.
+Na linha da conta, a coluna de `totalMinutos`, ou a de `teste2`, ainda diz "sem valor". Leem-se primeiro todos os dados, e só depois se fazem as contas. Antes de escreveres uma conta, pergunta-te de onde vem cada valor que ela usa.
 
 ### Usar `/` em vez de `div`
 
 Com `/`, 135 minutos dão `2.25`, e é tentador ler "2 horas e 25 minutos". Está errado, porque 2,25 horas são 2 horas e um quarto de hora. Pergunta-te se o resultado pode ter parte decimal.
-
-### Escrever o tipo outra vez
-
-Depois de `int horas = 2`, uma linha como `int horas = horas + 1` parece criar uma segunda caixa. Daí para baixo, escreve-se `horas = horas + 1`.
 
 ## Palavras novas deste guia
 

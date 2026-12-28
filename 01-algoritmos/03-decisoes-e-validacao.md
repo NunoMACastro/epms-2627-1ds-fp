@@ -23,7 +23,7 @@ Usas o contrato, a atribuição e a tabela de trace dos guias anteriores. Rever:
 
 ## Uma condição só responde `true` ou `false`
 
-Até agora, os teus algoritmos faziam sempre as mesmas contas. Mas uma loja cobra portes só nas encomendas pequenas, e um jogo acaba quando as vidas chegam a zero. O que se faz depende dos dados.
+Até agora, os teus algoritmos faziam sempre as mesmas contas. Mas um jogo só abre o nível seguinte a quem juntou estrelas suficientes, e acaba quando as vidas chegam a zero. O que se faz depende dos dados.
 
 Uma **condição** é uma pergunta cuja resposta só pode ser verdadeiro ou falso, `true` ou `false`. "A nota é maior ou igual a 10?" é uma condição. "Qual é a nota?" não é, porque a resposta é um número.
 
@@ -42,9 +42,9 @@ Nesta tabela, `nota` vale 10:
 | `>` | é maior do que? | `nota > 10` | `false` |
 | `>=` | é maior ou igual a? | `nota >= 10` | `true` |
 
-Na matemática escreves ≠, ≤ e ≥. Aqui usam-se as teclas que existem no teclado, e vais encontrar os seis operadores no Python e no C. O igual de uma condição é sempre `==`, porque aqui se está a perguntar.
+Na matemática escreves ≠, ≤ e ≥. Aqui usam-se as teclas que existem no teclado, e vais encontrar os seis operadores no Python e no C. O erro típico é escrever um só `=`. O igual de uma condição é sempre `==`, porque aqui se está a perguntar.
 
-A diferença entre `<` e `<=` está só no próprio limite. Para 9, `nota < 10` e `nota <= 10` dão os dois `true`. Para 11, dão os dois `false`. Só discordam no 10.
+A diferença entre `<` e `<=` está só no próprio limite. Com 9, `nota < 10` e `nota <= 10` dão as duas `true`. Com 11, dão as duas `false`. Só discordam no 10.
 
 Numa comparação com contas, como `a + b > 10`, as contas fazem-se primeiro.
 
@@ -61,7 +61,7 @@ Para entrares na piscina, tens de ter a entrada paga e trazer touca. Sendo A e B
 | `false` | `true` | `false` |
 | `false` | `false` | `false` |
 
-Na cantina, podes pagar com dinheiro ou com cartão. `A ou B` é verdadeira quando pelo menos uma é verdadeira, também quando são as duas:
+Num jogo, passas de nível com 100 moedas ou com a chave dourada. `A ou B` é verdadeira quando pelo menos uma é verdadeira, também quando são as duas:
 
 | A | B | A ou B |
 | --- | --- | --- |
@@ -95,6 +95,19 @@ Se temperatura < 12
 ```
 
 Com 8 graus, `8 < 12` dá `true`, e aparece a mensagem. Com 20, dá `false`, e não aparece nada. Nos dois casos, o algoritmo continua na primeira linha depois do bloco. O **bloco** são as linhas por baixo do `Se`, mais para dentro, que só se executam se a condição for verdadeira.
+
+O bloco também pode mudar uma variável que já existe. Escreve-se só o nome, sem o tipo. Num concurso, cada resposta certa vale 10 pontos, e quem acerta as 8 ganha mais 20:
+
+```text
+int pontos = certas * 10
+Se certas == 8
+    pontos = pontos + 20
+Escreve: "Tens ", pontos, " pontos"
+```
+
+Com 8 certas, aparece "Tens 100 pontos". Com 7, o bloco é saltado, e aparece "Tens 70 pontos".
+
+Nestes exemplos curtos, o limite vai escrito na própria condição. Num algoritmo completo, é uma constante, como vais ver no exemplo guiado.
 
 ## A indentação mostra o que está dentro
 
@@ -134,6 +147,8 @@ Senão
 
 Com 17, `17 >= 18` dá `false`, e executa-se o bloco do `Senão`. Com 18, executa-se o do `Se`. O `Senão` escreve-se na mesma margem do `Se`. Cada um dos caminhos de uma decisão chama-se **ramo**, e aqui executa-se sempre exatamente um.
 
+O erro típico é pôr uma condição a seguir ao `Senão`, como em `Senão idade < 18`. O `Senão` escreve-se sozinho, porque apanha todos os valores que sobraram.
+
 ## Seleção encadeada
 
 Às vezes há mais de duas possibilidades. Com 0 vidas, o jogo acabou. Com 1 ou 2, ainda se joga, mas com um aviso. Com 3 ou mais, o jogo continua. A **seleção encadeada** acrescenta condições com `Senão se`:
@@ -162,6 +177,21 @@ A cadeia segue três regras:
 Com 0 vidas, a segunda condição também seria verdadeira, mas nunca chega a ser avaliada. E, quando se pergunta `vidas < 3`, já se sabe que as vidas não são 0, porque senão o algoritmo não tinha chegado ali.
 
 O `Senão se` escreve-se também na margem do `Se`, porque é parte da mesma cadeia.
+
+### Uma variável pode nascer dentro de um ramo
+
+Num jogo, cada ponto vale 2 moedas até ao nível 10, e 3 moedas a partir do nível 11. A conta é diferente em cada ramo, e a variável das moedas nasce lá dentro:
+
+```text
+Se nivel <= 10
+    int moedas = pontos * 2
+    Escreve: "Ganhaste ", moedas, " moedas"
+Senão
+    int moedas = pontos * 3
+    Escreve: "Ganhaste ", moedas, " moedas"
+```
+
+Com 20 pontos, aparece "Ganhaste 40 moedas" no nível 4 e "Ganhaste 60 moedas" no nível 12. A linha onde a variável nasce, com o tipo à frente, escreve-se em cada ramo que a usa. Como só um ramo se executa, a variável nasce uma só vez.
 
 ## Intervalos
 
@@ -196,11 +226,11 @@ No C, `0 <= nota <= 20` compara primeiro `0 <= nota`, que dá verdadeiro ou fals
 
 Quando uma seleção separa os valores em grupos, confirmam-se duas coisas.
 
-Nenhum valor pode pertencer a dois grupos. Com "negativa até 10" e "positiva a partir de 10", o 10 ficava nos dois. A condições que não se sobrepõem chama-se **mutuamente exclusivas**.
+Nenhum valor pode pertencer a dois grupos. Com "negativa até 10" e "positiva a partir de 10", o 10 ficava nos dois.
 
 Todos os valores têm de pertencer a algum grupo. Com "negativa abaixo de 10" e "positiva acima de 10", o 10 ficava sem resposta.
 
-A forma mais segura de o verificar é desenhar uma reta com os valores e marcar os grupos. A seleção encadeada não resolve uma sobreposição, esconde-a: o valor vai, sem aviso, para o grupo que estiver escrito primeiro.
+A forma mais segura de o verificar é desenhar uma reta com os valores e marcar os grupos. A seleção encadeada não resolve uma sobreposição do enunciado, esconde-a: o valor vai, sem aviso, para o grupo que estiver escrito primeiro. Na cadeia das vidas não há esse problema. O 0 cumpre as duas condições, mas o enunciado põe-no num só grupo, o do fim do jogo.
 
 ## Fronteiras e casos de teste
 
@@ -226,7 +256,11 @@ Nesta fase, assume-se que, numa linha como `int nota = ler valor`, a pessoa escr
 
 ### O contrato
 
-A entrada é a nota, um número inteiro de 0 a 20. Uma nota fora da escala é inválida, e o algoritmo tem de a recusar. A saída é uma de três mensagens: "Positiva", "Negativa" ou "Nota inválida". A escala inclui o 0 e o 20, e "igual ou superior a 10" quer dizer que o 10 já é positiva.
+| Parte do contrato | Na classificação da nota |
+| --- | --- |
+| Entradas | A nota, um número inteiro. É válida de 0 a 20, incluindo o 0 e o 20 |
+| Saídas | Uma de três mensagens: "Positiva", "Negativa" ou "Nota inválida" |
+| Restrições | O 10 já é positiva, porque o enunciado diz "igual ou superior a 10". Uma nota fora da escala não se classifica |
 
 Sabes da escola que um 9,5 às vezes se arredonda para 10. Este enunciado não fala disso, e usar uma regra que ele não dá é inventar regras.
 
@@ -273,16 +307,7 @@ Se nota < NOTA_MINIMA ou nota > NOTA_MAXIMA
     Escreve: "Nota inválida"
 ```
 
-A condição de positiva não precisa de confirmar que a nota não passa de 20. Quando o algoritmo lá chega, já sabe que a nota é válida. A negativa não precisa de condição nenhuma, porque é o que sobra:
-
-```text
-Senão se nota >= LIMIAR_POSITIVA
-    Escreve: "Positiva"
-Senão
-    Escreve: "Negativa"
-```
-
-O algoritmo completo:
+Faltam os outros dois ramos. A condição de positiva não precisa de confirmar que a nota não passa de 20. Quando o algoritmo lá chega, já sabe que a nota é válida. A negativa não precisa de condição nenhuma, porque é o que sobra. O algoritmo completo:
 
 ```text
 const NOTA_MINIMA = 0
@@ -337,25 +362,16 @@ Numa linha com uma condição, a coluna "Condição e resultado" mostra a condi�
 
 No passo 3, a condição da validação é falsa, ou seja, a nota é válida, e o bloco do `Se` é saltado. Depois do passo 5, o algoritmo salta para o fim da cadeia, e por isso o `Senão` não aparece. O `Senão` não pergunta nada, e nunca tem linha própria no trace.
 
-Cada linha desta tabela resume o trace de uma entrada:
+Para comparar vários casos, chega uma linha por entrada. Estes quatro passam pelos três ramos, e três deles são os valores das fronteiras:
 
 | nota | Fora da escala? | `nota >= LIMIAR_POSITIVA` | Ramo executado | Ecrã |
 | ---: | --- | --- | --- | --- |
-| -1 | `true` | não é avaliada | o do `Se` | Nota inválida |
-| 0 | `false` | `false` | o do `Senão` | Negativa |
-| 1 | `false` | `false` | o do `Senão` | Negativa |
-| 9 | `false` | `false` | o do `Senão` | Negativa |
-| 10 | `false` | `true` | o do `Senão se` | Positiva |
-| 11 | `false` | `true` | o do `Senão se` | Positiva |
-| 19 | `false` | `true` | o do `Senão se` | Positiva |
-| 20 | `false` | `true` | o do `Senão se` | Positiva |
-| 21 | `true` | não é avaliada | o do `Se` | Nota inválida |
+| -1 | `true`, porque `-1 < 0` | não é avaliada | o do `Se` | Nota inválida |
+| 0 | `false`, porque `0 < 0` é falso | `false` | o do `Senão` | Negativa |
+| 10 | `false` | `true`, porque `10 >= 10` | o do `Senão se` | Positiva |
+| 20 | `false`, porque `20 > 20` é falso | `true` | o do `Senão se` | Positiva |
 
-O 0 é negativa, e não inválida, porque `0 < 0` é falso. O 10 é positiva porque o operador é `>=`, e `10 >= 10` é verdadeiro. O 20 é positiva, e não inválida, porque `20 > 20` é falso.
-
-### Comparar com o previsto
-
-A coluna "Ecrã" coincide com o "Resultado esperado" nos nove casos. Se algum não coincidisse, o trace mostrava a condição que deu um resultado diferente do que devia.
+Compara a coluna "Ecrã" com o "Resultado esperado" da tabela dos casos: coincidem. Os outros cinco casos seguem-se da mesma maneira. Se algum não coincidisse, o trace mostrava a condição que deu um resultado diferente do que devia.
 
 ## Erros frequentes
 
@@ -396,7 +412,6 @@ Com 21, aparecem "Nota inválida" e "Positiva". Um `Se` encostado à margem come
 - Ramo: cada um dos caminhos de uma decisão.
 - Seleção encadeada: um `Se` seguido de um ou mais `Senão se`, em que a primeira condição verdadeira ganha.
 - Intervalo: o conjunto dos valores entre dois limites.
-- Condições mutuamente exclusivas: condições que não se sobrepõem, porque nenhum valor pertence a dois grupos.
 - Fronteira: o sítio onde a resposta de um algoritmo muda.
 - Limiar: o valor a partir do qual a resposta muda.
 - Validar: verificar se uma entrada cumpre o contrato antes de a usar.

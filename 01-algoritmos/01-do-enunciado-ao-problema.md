@@ -2,7 +2,7 @@
 
 # Do enunciado ao problema delimitado
 
-Neste guia, aprendes a olhar para um enunciado e a transformá-lo num problema bem delimitado, antes de pensares em qualquer solução. Não precisas de computador: faz-se com papel, lápis e atenção.
+Neste guia, aprendes o que é um algoritmo. Aprendes também a ler um enunciado até saberes ao certo o que ele pede, antes de pensares em qualquer solução. Não precisas de computador: faz-se com papel, lápis e atenção.
 
 Precisas das contas de dividir com resto, do ensino básico. Para praticar: [ficha de exercícios](exercicios/01-do-enunciado-ao-problema-exercicios.md).
 
@@ -32,9 +32,17 @@ Uma receita de bolo parte de ingredientes, segue passos por ordem e chega a um b
 - claro quer dizer que dois colegas fazem o mesmo ao ler o passo;
 - possível de executar quer dizer que quem o segue consegue fazê-lo com o que tem.
 
+Por exemplo, os jogadores de um jogo esperam em fila, e é preciso dividi-los em duas equipas:
+
+1. Se houver alguém na fila, a primeira pessoa vai para a equipa A.
+2. Se ainda houver alguém na fila, a primeira pessoa vai para a equipa B.
+3. Se ainda houver alguém na fila, volta ao passo 1. Se não, as equipas estão feitas.
+
+Com 5 jogadores, a equipa A fica com 3 e a B com 2, seja quem for a cumprir os passos.
+
 O teste é simples. Dá os passos a outra pessoa, e vê se ela chega ao mesmo resultado sem te perguntar nada.
 
-O erro típico é escrever passos vagos, como "junta farinha quanto baste" ou "arruma os livros pelas caixas". Têm a forma de instruções, mas dependem do que está na cabeça de quem os escreveu.
+O erro típico é escrever passos vagos, como "junta farinha quanto baste" ou "divide bem os jogadores". Têm a forma de instruções, mas dependem do que está na cabeça de quem os escreveu.
 
 ## Primeiro os passos, depois a linguagem
 
@@ -54,21 +62,23 @@ O **enunciado** é o texto que te dão. O problema é o que ele pede: de onde se
 
 > A Rita anda no 10.º ano e gosta de basquetebol. Compra um sumo de 80 cêntimos no bar da escola, em cada um dos 5 dias de aulas da semana. Quer saber quanto gasta por semana.
 
-O nome, o ano e o desporto não mudam o que ela gasta. O preço e o número de dias mudam. A pergunta que os separa é esta: se este pormenor fosse diferente, a resposta mudava? Se muda, é um **dado relevante**. Se não muda, é **contexto**.
+O nome, o ano e o desporto não mudam o que ela gasta. O preço e o número de dias mudam: são 5 vezes 80 cêntimos, ou seja, 4 euros por semana. A pergunta que os separa é esta: se este pormenor fosse diferente, a resposta mudava? Se muda, é um **dado relevante**. Se não muda, é **contexto**.
 
-Há dois erros opostos. Um é deitar fora uma frase que parece decoração e afinal é uma regra. O outro é guardar tudo e perder-te no meio dos pormenores. Às vezes, falta informação: o enunciado não diz uma coisa de que precisas. Nesse caso, não inventes. Pergunta a quem escreveu, ou escreve a decisão que tomaste.
+Há dois erros opostos. Um é deitar fora uma frase que parece decoração e afinal é uma regra. O outro é guardar tudo e perder-te no meio dos pormenores.
+
+Às vezes, falta informação: o enunciado não diz uma coisa de que precisas. Nesse caso, não inventes. Pergunta a quem escreveu, ou escreve a decisão que tomaste.
 
 ## O pensamento computacional tem quatro ideias
 
-O pensamento computacional é uma forma de pensar que torna a solução possível de executar por outra pessoa ou por uma máquina. Tem quatro ideias, que se usam em conjunto.
+O pensamento computacional é trabalhar um problema até ter uma solução que outra pessoa, ou uma máquina, consiga seguir. Tem quatro ideias, que se usam em conjunto.
 
 **Decompor** é partir um problema grande em partes mais pequenas, cada uma simples de resolver e de verificar sozinha. Organizar uma festa parte-se em convidados, comida e música. O erro típico é parar cedo de mais, com uma parte que continua a ser o problema inteiro.
 
 Reconhecer padrões é reparar no que se repete, para resolver uma vez e aproveitar muitas. Numa soma em coluna, repetes o mesmo processo em cada coluna. Um padrão ajuda a pensar, mas não dispensa a verificação.
 
-**Abstrair** é ficar só com o que interessa para a decisão, na forma mais simples possível. O mapa do metro não mostra as ruas, só as estações e as linhas. O erro típico é deitar fora uma coisa de que precisas.
+**Abstrair** é ficar só com o que interessa para resolver o problema, na forma mais simples possível. O mapa do metro não mostra as ruas, só as estações e as linhas. O erro típico é deitar fora uma coisa de que precisas.
 
-A quarta ideia é o próprio algoritmo: depois de decompor, de reparar nos padrões e de abstrair, sobra escrever os passos. Neste guia, escrevem-se em português, numerados.
+A quarta ideia é o próprio algoritmo: depois de decompor, de reparar nos padrões e de abstrair, falta escrever os passos. Neste guia, escrevem-se em português, numerados.
 
 ## O estado é uma fotografia, e a ação muda-o
 
@@ -83,18 +93,26 @@ Numa máquina de venda automática, não precisas de saber como funciona por den
 - as restrições: as regras que têm de ser respeitadas;
 - os exemplos concretos: entradas escolhidas com cuidado, cada uma com a saída esperada, calculada à mão.
 
-> A biblioteca da escola vai arrumar os livros em caixas. Cada caixa leva no máximo 12 livros. A biblioteca quer saber de quantas caixas vai precisar e quantos livros vão ficar na última caixa.
+> Num torneio online, os jogadores distribuem-se por salas. Cada sala leva no máximo 12 jogadores, e só se abre uma sala quando a anterior está cheia. A organização quer saber de quantas salas vai precisar e quantos jogadores vão ficar na última.
 
-As entradas são duas. Uma é o número de livros, um inteiro igual ou maior do que zero. A outra é a capacidade da caixa, em número de livros, um inteiro maior do que zero. A capacidade fica como entrada para o mesmo algoritmo servir para caixas de outro tamanho. As saídas são o número de caixas e os livros da última. As restrições são que nenhuma caixa passa da capacidade, que todos os livros ficam numa caixa e que não há caixas vazias.
+| Parte do contrato | No torneio online |
+| --- | --- |
+| Entradas | O número de jogadores, um inteiro igual ou maior do que zero. A capacidade da sala, em número de jogadores, um inteiro maior do que zero |
+| Saídas | O número de salas. O número de jogadores da última sala |
+| Restrições | Nenhuma sala passa da capacidade. Só se abre uma sala quando a anterior está cheia. Todos os jogadores ficam numa sala. Não há salas vazias |
 
-| Livros | Capacidade | Caixas | Livros na última caixa | Que caso é |
+A capacidade fica como entrada para o mesmo algoritmo servir para salas de outro tamanho. Os exemplos concretos escrevem-se noutra tabela:
+
+| Jogadores | Capacidade | Salas | Jogadores na última sala | Que caso é |
 | ---: | ---: | ---: | --- | --- |
-| 30 | 12 | 3 | 6 | Caso normal: duas caixas cheias e uma incompleta |
-| 24 | 12 | 2 | 12 | Caso no limite de uma regra: a última caixa fica cheia |
-| 5 | 12 | 1 | 5 | **Caso extremo**: nem uma caixa se enche |
-| 0 | 12 | 0 | não há última caixa | Caso extremo: não há nada para arrumar |
+| 30 | 12 | 3 | 6 | Caso normal: duas salas cheias e uma incompleta |
+| 24 | 12 | 2 | 12 | Caso no limite de uma regra: a última sala fica cheia |
+| 5 | 12 | 1 | 5 | **Caso extremo**: nem uma sala se enche |
+| 0 | 12 | 0 | não há última sala | Caso extremo: não há ninguém para distribuir |
 
-Com 30 livros, 30 a dividir por 12 dá 2 e sobram 6, que vão numa terceira caixa. Um caso no limite fica exatamente em cima do limite que uma regra põe. Um caso extremo fica nas pontas do problema, como o zero ou o muito pouco. O zero obriga a uma decisão que o enunciado não tomou, e o contrato escreve-a. Os exemplos servem para duas coisas: antes do algoritmo, mostram se percebeste o problema, e depois, servem de teste.
+Com 30 jogadores, 30 a dividir por 12 dá 2 e sobram 6, que vão para uma terceira sala.
+
+Um caso no limite fica exatamente em cima do limite que uma regra põe. Um caso extremo fica nas pontas do problema, como o zero ou o muito pouco. O zero obriga a uma decisão que o enunciado não tomou, e o contrato escreve-a. Os exemplos servem para duas coisas. Antes do algoritmo, mostram se percebeste o problema. Depois, servem para o testar. O erro típico é escrever só o caso normal.
 
 ## Exemplo guiado: os Missionários e Canibais
 
@@ -116,7 +134,13 @@ Numa margem sem nenhum missionário, não há ninguém para atacar. Só há peri
 
 ### O contrato e o estado
 
-A entrada é a situação inicial, e a saída é uma lista de travessias que acaba com as seis pessoas na margem direita. As restrições são que vão uma ou duas pessoas em cada travessia, que o barco parte da margem onde está, e a regra de segurança. Como exemplos, levar dois canibais na primeira travessia é permitido. Levar dois missionários não é, porque a margem esquerda ficava com 1 missionário e 3 canibais.
+| Parte do contrato | No jogo |
+| --- | --- |
+| Entradas | A situação inicial: três missionários, três canibais e o barco, todos na margem esquerda |
+| Saídas | Uma lista de travessias, que acaba com as seis pessoas na margem direita |
+| Restrições | Em cada travessia vão uma ou duas pessoas. O barco parte da margem onde está. Cumpre-se a regra de segurança |
+
+Como exemplos, levar dois canibais na primeira travessia é permitido. Levar dois missionários não é, porque a margem esquerda ficava com 1 missionário e 3 canibais.
 
 O estado escreve-se com três valores: os missionários na esquerda, os canibais na esquerda e o lado do barco. O início é (3, 3, esquerda), e o objetivo é (0, 0, direita). A margem direita não é precisa, porque se deduz da esquerda. Cada travessia é uma ação que muda o estado.
 
@@ -129,6 +153,8 @@ O problema decompõe-se em travessias, e cada uma faz sempre o mesmo:
 3. Verificar a regra de segurança nas duas margens. Se falhar, escolher outra hipótese.
 4. Confirmar que a situação ainda não aconteceu, contando também o lado do barco. Se já aconteceu, escolher outra hipótese, porque é andar para trás.
 5. Se nenhuma hipótese servir, desfazer a travessia anterior e escolher outra hipótese nessa.
+
+Repetem-se estes passos até as seis pessoas estarem na margem direita.
 
 ### A solução
 
@@ -159,18 +185,19 @@ Em todas as travessias vão uma ou duas pessoas, os sentidos alternam, a regra c
 
 ### Unidade de medida ambígua
 
-Se o enunciado dissesse "cada caixa leva no máximo 10", seriam 10 livros ou 10 quilos? O mesmo enunciado dava duas respostas. No contrato, cada entrada leva a sua unidade por extenso, e quando o enunciado não a diz, pergunta-se.
+Se o enunciado dissesse "cada sala leva no máximo 10", seriam 10 jogadores ou 10 equipas? O mesmo enunciado dava duas respostas. No contrato, cada entrada leva a sua unidade por extenso, e quando o enunciado não a diz, pergunta-se.
 
 ### Etapa omitida
 
-É um passo que falta e não se nota enquanto se testa só o caso que se tinha em mente. Nos livros, quem só divide e fica com a parte inteira obtém 2 caixas para 30 livros, e os 6 que sobram ficam no chão. Segue os passos com os exemplos do contrato, incluindo os casos extremos.
+É um passo que falta e não se nota enquanto se testa só o caso que se tinha em mente. No torneio, quem só divide e fica com a parte inteira obtém 2 salas para 30 jogadores, e os 6 que sobram ficam sem jogar. Segue os passos com os exemplos do contrato, incluindo os casos extremos.
 
 ### Reproduzir a falha com um exemplo mínimo
 
-O exemplo mínimo é a entrada mais pequena que ainda mostra a falha. No erro da caixa incompleta, 1 livro dá 0 caixas, o que é evidentemente absurdo. Depois de corrigires o erro, é o primeiro caso que voltas a experimentar.
+O exemplo mínimo é a entrada mais pequena que ainda mostra a falha. No erro da sala incompleta, 1 jogador dá 0 salas. O contrato diz que todos os jogadores ficam numa sala, e este ficou sem nenhuma. Depois de corrigires o erro, é o primeiro caso que voltas a experimentar.
 
 ## Palavras novas deste guia
 
+- Programa: um conjunto de instruções que um computador executa, pela ordem em que estão escritas.
 - Algoritmo: uma sequência finita de passos, cada um claro e possível de executar, que parte de uns dados e chega a um resultado.
 - Algoritmia: o trabalho de pensar, escrever e verificar algoritmos.
 - Programação: o trabalho de passar um algoritmo para uma linguagem que o computador executa.
@@ -180,7 +207,7 @@ O exemplo mínimo é a entrada mais pequena que ainda mostra a falha. No erro da
 - Contexto: um pormenor que não muda a resposta.
 - Decompor: partir um problema grande em partes mais pequenas.
 - Reconhecer padrões: reparar no que se repete, para resolver uma vez e aproveitar muitas.
-- Abstrair: ficar só com o que interessa para a decisão.
+- Abstrair: ficar só com o que interessa para resolver o problema.
 - Estado: o conjunto de valores que descrevem a situação num dado momento.
 - Ação: um passo que muda o estado.
 - Contrato de entrada e saída: as entradas, as saídas, as restrições e os exemplos de um problema, escritos antes de haver algoritmo.

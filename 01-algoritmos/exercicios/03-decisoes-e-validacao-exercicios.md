@@ -2,9 +2,11 @@
 
 # Ficha de exercícios: Decisões e validação
 
-Avalias comparações, juntas condições, prevês o ramo de uma seleção e escreves intervalos. Testas fronteiras, validas uma entrada e procuras a entrada que mostra um erro. Os exercícios 1 a 6 são obrigatórios, e as respostas ficam em papel ou num ficheiro de texto, com a tabela de casos de teste. Nos algoritmos, a indentação mostra o que está dentro de cada ramo, e as frases claras também valem. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
+Nesta ficha, avalias condições, escreves seleções e validas uma entrada, com os casos de teste nas fronteiras. Os exercícios 1 a 11 são obrigatórios. Trabalha em papel. Podes escrever os algoritmos em frases claras, que digam o que acontece em cada caso, e os limites podem ir na condição ou numa constante. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
 
-## Exercício 1: Verdadeiro ou falso
+## Condições
+
+### Exercício 1: Verdadeiro ou falso
 
 A variável `idade` vale 16. Para cada condição, diz se dá `true` ou `false`:
 
@@ -31,7 +33,7 @@ Substitui `idade` por 16 e lê cada condição por palavras: "dezasseis é maior
 
 </details>
 
-## Exercício 2: Juntar condições
+### Exercício 2: Juntar condições
 
 Num parque de diversões, a montanha-russa tem duas regras: só entra quem tiver pelo menos 12 anos e pelo menos 1,40 metros de altura.
 
@@ -42,7 +44,7 @@ a) A variável `idade` vale 15 e a variável `altura` vale `1.45`. Diz se cada c
 - `idade >= 12 ou altura >= 1.40`
 - `não (idade >= 18)`
 
-b) Qual das quatro é a regra da montanha-russa? Para cada uma das outras três, dá uma pessoa, com idade e altura, a quem ela dá um resultado errado.
+b) Qual das quatro é a regra da montanha-russa? Para cada uma das outras três, inventa uma pessoa, com idade e altura, com quem a condição se engana. Pode deixar entrar quem não devia, ou deixar de fora quem devia entrar.
 
 Rever: [Operadores lógicos: `e`, `ou` e `não`](../03-decisoes-e-validacao.md#operadores-lógicos-e-ou-e-não).
 
@@ -53,7 +55,9 @@ Avalia primeiro cada comparação sozinha, e só depois junta com a tabela de ve
 
 </details>
 
-## Exercício 3: Prever o ramo
+## Seleções
+
+### Exercício 3: Prever o ramo
 
 Lê este algoritmo de um cinema:
 
@@ -81,83 +85,103 @@ Para cada idade, começa na primeira condição e desce, uma de cada vez.
 
 </details>
 
-## Exercício 4: A estufa
+### Exercício 4: O aviso da energia
+
+Escreve um algoritmo que lê a energia de uma personagem e escreve "Energia baixa" quando ela está abaixo de 15. Com 15 ou mais, não escreve nada. Segue-o com 14, 15 e 16. Aqui e nos exercícios seguintes, chega uma linha por valor, com o que dá cada condição e o que aparece no ecrã.
+
+Rever: [A seleção simples executa um bloco ou salta-o](../03-decisoes-e-validacao.md#a-seleção-simples-executa-um-bloco-ou-salta-o).
+
+### Exercício 5: O empate
+
+Escreve um algoritmo que lê os golos de duas equipas e escreve "Empate" ou "Há um vencedor". Segue-o com 2 e 2, com 3 e 1, e com 0 e 0.
+
+Rever: [A seleção composta escolhe entre dois blocos](../03-decisoes-e-validacao.md#a-seleção-composta-escolhe-entre-dois-blocos).
+
+### Exercício 6: A sala de escape
+
+Numa sala de escape, cada pessoa paga 10 euros. Um grupo de 5 pessoas ou mais tem um desconto de 8 euros no total. Escreve um algoritmo que lê o número de pessoas e mostra quanto paga o grupo. Com 4, 5 e 6 pessoas, são 40, 42 e 52 euros.
+
+Rever: [A seleção simples executa um bloco ou salta-o](../03-decisoes-e-validacao.md#a-seleção-simples-executa-um-bloco-ou-salta-o) e [A indentação mostra o que está dentro](../03-decisoes-e-validacao.md#a-indentação-mostra-o-que-está-dentro).
+
+### Exercício 7: A medalha
+
+No fim de um jogo, quem tem 500 pontos ou mais ganha a medalha de ouro. Quem tem de 100 a 499 ganha a de prata, e quem tem menos de 100 ganha a de bronze. Escreve um algoritmo que lê os pontos e escreve a medalha. Segue-o com 99, 100, 499 e 500.
+
+Rever: [Seleção encadeada](../03-decisoes-e-validacao.md#seleção-encadeada).
+
+## Intervalos e validação
+
+### Exercício 8: A estufa
 
 Numa estufa de tomates, a temperatura está boa a partir de 18 graus, incluindo os 18, e abaixo de 26 graus. Com 26 graus já está demasiado quente, e é preciso abrir as janelas. As temperaturas são números inteiros.
 
 a) Escreve a condição que diz se a temperatura está boa.
 
-b) Escreve a condição que diz se a temperatura está fora do bom, sem usar `não`.
+b) Escreve a condição contrária, a que dá `true` quando a temperatura não está boa. Não uses o operador `não`.
 
-c) Para as temperaturas 17, 18, 25, 26 e 27, diz se a temperatura está boa ou fora. Confirma que as tuas duas condições dão sempre respostas contrárias.
+c) Para as temperaturas 17, 18, 25, 26 e 27, diz se a temperatura está boa ou não. Confirma que as tuas duas condições dão sempre respostas contrárias.
 
 Rever: [Intervalos](../03-decisoes-e-validacao.md#intervalos).
 
 <details>
 <summary>Pista</summary>
 
-Para cada extremo, pergunta-te se ele pertence ao bom ou ao fora.
+Para cada extremo, pergunta-te se ele ainda é uma temperatura boa.
 
 </details>
 
-## Exercício 5: O preço das fotocópias
+### Exercício 9: O nível
 
-Lê o enunciado:
+Os níveis de um jogo vão de 1 a 50. Escreve um algoritmo que lê um nível e escreve "Nível aceite" ou "Nível inválido". Segue-o com 0, 1, 2, 49, 50 e 51.
 
-> A papelaria da escola cobra as fotocópias por esta tabela. De 1 a 10 cópias, cada cópia custa 0,10 euros. De 11 a 50 cópias, cada cópia custa 0,08 euros. Com mais de 50 cópias, cada cópia custa 0,05 euros. O preço de cada cópia aplica-se a todas as cópias do pedido: 20 cópias custam 20 vezes 0,08 euros. Um pedido com 0 cópias, ou com um número negativo, é inválido, e o algoritmo escreve "Pedido inválido" em vez de um preço.
+Rever: [Validar é verificar uma entrada antes de a usar](../03-decisoes-e-validacao.md#validar-é-verificar-uma-entrada-antes-de-a-usar) e [Intervalos](../03-decisoes-e-validacao.md#intervalos).
 
-Usa só as regras da tabela. Não acrescentes descontos, arredondamentos nem outras regras que conheças de lojas verdadeiras.
+## Tudo junto
 
-a) A reta dos números de cópias já tem duas regiões marcadas: a dos pedidos inválidos e a das cópias a 0,10 euros. Copia-a e completa-a, como no exemplo guiado do guia. Marca as regiões que faltam e a fronteira que falta.
+### Exercício 10: Os créditos do salão de jogos
+
+> Num salão de jogos, as máquinas funcionam com créditos, e quem compra mais paga menos por cada um. De 1 a 10 créditos, cada crédito custa 0,50 euros. De 11 a 50, custa 0,40 euros. Com mais de 50, custa 0,30 euros. O preço aplica-se a todos os créditos do pedido: 20 créditos custam 20 vezes 0,40 euros. Um pedido com 0 créditos, ou com um número negativo, é inválido, e o algoritmo escreve "Pedido inválido" em vez de um preço.
+
+a) Copia a reta e completa-a, com as regiões e a fronteira que faltam.
 
 ```text
-   inválido  |      0,10 cada      |
+   inválido  |      0,50 cada      |
   ...  -1  0 |  1  2  ...  9  10   |  11  12  ...
              ↑                     ↑
         entre 0 e 1          entre 10 e 11
 ```
 
-b) Completa a tabela de casos de teste, com o resultado esperado calculado à mão. Para cada fronteira, segue a regra do guia. As três linhas da fronteira entre 10 e 11 já estão feitas. Nessa fronteira, o enunciado escreve os dois números, o 10 e o 11, e escolheu-se o 10. Acrescenta as linhas das outras duas fronteiras.
+b) Completa a tabela dos casos de teste com as outras duas fronteiras, três casos em cada uma. Calcula os preços à mão.
 
-| Cópias | Resultado esperado | Porque é que este caso foi escolhido |
+| Créditos | Resultado esperado | Porque é que este caso foi escolhido |
 | ---: | --- | --- |
-| 9 | 9 × 0,10 = 0,90 euros | Imediatamente abaixo do 10 |
-| 10 | 10 × 0,10 = 1,00 euros | O valor da fronteira, o último que custa 0,10 euros cada |
-| 11 | 11 × 0,08 = 0,88 euros | Imediatamente acima do 10 |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| 9 | 9 × 0,50 = 4,50 euros | Imediatamente abaixo do 10 |
+| 10 | 10 × 0,50 = 5,00 euros | O valor da fronteira, o último que custa 0,50 euros cada |
+| 11 | 11 × 0,40 = 4,40 euros | Imediatamente acima do 10 |
 
-c) Escreve o algoritmo. O princípio já está feito: as constantes dos preços e dos limites, a leitura e a validação. Continua a cadeia a partir daí, com um ramo para cada preço.
+c) Escreve o algoritmo. Começa assim:
 
 ```text
-const PRECO_ATE_10 = 0.10
-const PRECO_ATE_50 = 0.08
-const PRECO_ACIMA_50 = 0.05
-const MINIMO_COPIAS = 1
+const PRECO_ATE_10 = 0.50
+const PRECO_ATE_50 = 0.40
+const PRECO_ACIMA_50 = 0.30
+const MINIMO_CREDITOS = 1
 const MAXIMO_PEDIDO_PEQUENO = 10
 const MAXIMO_PEDIDO_MEDIO = 50
-Escreve: "Quantas cópias?"
-int copias = ler valor
-Se copias < MINIMO_COPIAS
-    Escreve: "Pedido inválido"
+Escreve: "Quantos créditos?"
+int creditos = ler valor
 ```
 
-Cada ramo com preço guarda-o numa variável. Uma variável pode nascer dentro de um ramo. Nesse caso, a linha onde ela nasce, com o tipo à frente, escreve-se em cada ramo que a usa. Como só um ramo se executa, a variável nasce uma vez em cada execução.
-
-Rever: [Exemplo guiado: validar e classificar uma nota](../03-decisoes-e-validacao.md#exemplo-guiado-validar-e-classificar-uma-nota) e [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
+Rever: [Exemplo guiado: validar e classificar uma nota](../03-decisoes-e-validacao.md#exemplo-guiado-validar-e-classificar-uma-nota), [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste) e [Uma variável pode nascer dentro de um ramo](../03-decisoes-e-validacao.md#uma-variável-pode-nascer-dentro-de-um-ramo).
 
 <details>
 <summary>Pista</summary>
 
-Para encontrares a fronteira que falta, pergunta-te qual é o último número de cópias de cada região e o primeiro da região seguinte. Na alínea c), repara que, depois de cada `Senão se`, já sabes que as condições de cima foram falsas.
+Para encontrares a fronteira que falta, pergunta-te qual é o último número de créditos de cada região e o primeiro da região seguinte. Na alínea c), repara que, depois de cada `Senão se`, já sabes que as condições de cima foram falsas.
 
 </details>
 
-## Exercício 6: Encontrar o erro
+### Exercício 11: Encontrar o erro
 
 Cada um destes bocados de algoritmo tem um erro. Para cada um, escreve a entrada que mostra o erro, o que devia aparecer, tirado do enunciado, e o que aparece. Depois corrige o bocado, mudando o mínimo possível.
 
@@ -172,15 +196,15 @@ Senão se dia < 5
     Escreve: "Dia de aulas"
 ```
 
-b) A papelaria dá desconto conforme o número de cadernos. Quem compra menos de 3 não tem desconto, quem compra de 3 a 9 tem 10% e quem compra 10 ou mais tem 20%:
+b) Num jogo, as vitórias seguidas dão um bónus de pontos. Com menos de 3 vitórias não há bónus, com 3 a 9 há 10%, e com 10 ou mais há 20%:
 
 ```text
-Se quantidade >= 3
-    Escreve: "Desconto de 10%"
-Senão se quantidade >= 10
-    Escreve: "Desconto de 20%"
+Se vitorias >= 3
+    Escreve: "Bónus de 10%"
+Senão se vitorias >= 10
+    Escreve: "Bónus de 20%"
 Senão
-    Escreve: "Sem desconto"
+    Escreve: "Sem bónus"
 ```
 
 Rever: [Seleção encadeada](../03-decisoes-e-validacao.md#seleção-encadeada), [Cada valor cai num grupo, e num só](../03-decisoes-e-validacao.md#cada-valor-cai-num-grupo-e-num-só) e [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
@@ -206,31 +230,29 @@ c) Qual destes quatro anos mostra que a regra dos 100 faz falta? E qual mostra q
 
 Rever: [Operadores aritméticos](../02-estado-sequencia-representacoes.md#operadores-aritméticos) e [Operadores lógicos: `e`, `ou` e `não`](../03-decisoes-e-validacao.md#operadores-lógicos-e-ou-e-não).
 
-### Desafio 2: O trace das fotocópias nas fronteiras
+### Desafio 2: O trace dos créditos nas fronteiras
 
-Continua o exercício 5: usa o teu algoritmo da alínea c) e a tua tabela de casos de teste da alínea b).
+Continua o exercício 10. Faz o trace do teu algoritmo com dois casos de fronteira da tua tabela. O primeiro é o 11, e os passos 0 a 2 já estão feitos. O segundo escolhes tu. Se a tua variável do preço tiver outro nome, usa-o na coluna `preco`.
 
-Faz o trace de dois casos de fronteira. O primeiro é o 11, e as três primeiras linhas já estão feitas. Continua-o com as linhas do teu algoritmo. Se a tua variável do preço tiver outro nome, usa-o na coluna `preco`. O segundo caso escolhes tu, da tua tabela.
-
-| Passo | Instrução executada | copias | preco | Condição e resultado | Ecrã |
+| Passo | Instrução executada | creditos | preco | Condição e resultado | Ecrã |
 | ---: | --- | ---: | ---: | --- | --- |
 | 0 | antes de começar | sem valor | sem valor | nenhuma | nada |
-| 1 | `Escreve: "Quantas cópias?"` | sem valor | sem valor | nenhuma | Quantas cópias? |
-| 2 | `int copias = ler valor` | 11 | sem valor | nenhuma | a pessoa escreve 11 |
-| 3 | `Se copias < MINIMO_COPIAS` | 11 | sem valor | `11 < 1` dá `false` | nada |
+| 1 | `Escreve: "Quantos créditos?"` | sem valor | sem valor | nenhuma | Quantos créditos? |
+| 2 | `int creditos = ler valor` | 11 | sem valor | nenhuma | a pessoa escreve 11 |
 
-Confirma que os dois casos dão, no trace, o resultado que previste na tabela antes de escreveres o algoritmo.
+Confirma que os dois casos dão o resultado que previste na tabela.
 
 Rever: [O trace](../03-decisoes-e-validacao.md#o-trace).
 
 ## Critérios de conclusão
 
 - No exercício 1, avaliaste as seis condições e explicaste a diferença que o igual faz.
-- No exercício 2, avaliaste as quatro condições, e deste uma pessoa concreta para cada uma das que estão erradas.
+- No exercício 2, avaliaste as quatro condições, e inventaste uma pessoa concreta para cada uma das que se enganam.
 - No exercício 3, paraste na primeira condição verdadeira, e explicaste a alínea b) com a regra da seleção encadeada.
-- No exercício 4, cada extremo ficou do lado que o enunciado diz. As duas condições, a segunda sem `não`, dão respostas contrárias nos cinco casos.
-- No exercício 5, completaste a reta e a tabela antes do algoritmo, e o algoritmo continua a validação com um ramo para cada preço.
-- No exercício 6, mostraste em cada alínea a entrada que revela o erro, o que devia aparecer e o que aparece, e corrigiste o bocado.
+- Os algoritmos dos exercícios 4 a 7 e do 9 dão o que o enunciado pede, em todos os casos.
+- No exercício 8, cada extremo ficou do lado que o enunciado diz. As duas condições, a segunda sem `não`, dão respostas contrárias nos cinco casos.
+- No exercício 10, completaste a reta e a tabela antes do algoritmo. O algoritmo começa pela validação e tem um ramo para cada preço.
+- No exercício 11, mostraste em cada alínea a entrada que revela o erro, o que devia aparecer e o que aparece, e corrigiste o bocado.
 - Usaste só as regras que os enunciados deram.
 
 ![Rodapé](../../imagens/rodape.png)
