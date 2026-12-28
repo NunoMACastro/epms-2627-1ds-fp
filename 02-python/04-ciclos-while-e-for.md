@@ -2,9 +2,9 @@
 
 # Ciclos while e for
 
-Neste guia, passas para Python os ciclos do pseudocódigo, o `Enquanto` e o `Para`, e é o computador que dá as voltas. Vês o `while`, a sentinela, o contador e o acumulador, e o `for` com `range`.
+Neste guia, passas para Python os ciclos do pseudocódigo, o `Enquanto` e o `Para`, e é o computador que dá as voltas. Os padrões são os que já conheces: a validação repetida, a sentinela, o contador e o acumulador. São novos o `range`, as linhas de observação e a forma de parar um programa que não acaba.
 
-Usa os ciclos da algoritmia. Rever: [Enquanto](../01-algoritmos/04-repeticao-e-arrays.md#enquanto-repetir-enquanto-a-condição-for-verdadeira), [Para: o ciclo contado](../01-algoritmos/04-repeticao-e-arrays.md#para-o-ciclo-contado), [Contadores e acumuladores](../01-algoritmos/04-repeticao-e-arrays.md#contadores-e-acumuladores) e [A sentinela](../01-algoritmos/04-repeticao-e-arrays.md#a-sentinela-ler-até-aparecer-o-valor-que-diz-acabou). Para praticar: [laboratório](laboratorios/04-ciclos-while-e-for-laboratorio.md) e [ficha de exercícios](exercicios/04-ciclos-while-e-for-exercicios.md).
+Usas os ciclos da algoritmia. Rever: [Enquanto](../01-algoritmos/04-repeticao-e-arrays.md#enquanto-repetir-enquanto-a-condição-for-verdadeira), [Para: o ciclo contado](../01-algoritmos/04-repeticao-e-arrays.md#para-o-ciclo-contado), [Contadores e acumuladores](../01-algoritmos/04-repeticao-e-arrays.md#contadores-e-acumuladores) e [A sentinela](../01-algoritmos/04-repeticao-e-arrays.md#a-sentinela-ler-até-aparecer-o-valor-que-diz-acabou). Para praticar: [laboratório](laboratorios/04-ciclos-while-e-for-laboratorio.md) e [ficha de exercícios](exercicios/04-ciclos-while-e-for-exercicios.md).
 
 ## Neste guia
 
@@ -25,7 +25,7 @@ Usa os ciclos da algoritmia. Rever: [Enquanto](../01-algoritmos/04-repeticao-e-a
 
 ## Repetir com `while`
 
-Para escrever a tabuada do 7, precisavas de uma linha por cada multiplicação. Um ciclo repete as mesmas instruções, e o `while` é o `Enquanto` do pseudocódigo: repete o corpo enquanto a condição for verdadeira. A linha acaba em dois pontos, como a de um `if`, e o corpo fica quatro espaços para dentro.
+O `Enquanto` do pseudocódigo escreve-se `while`. A linha acaba em dois pontos, como a de um `if`, e o corpo fica quatro espaços para dentro. Esta é a tabuada do 7 da algoritmia:
 
 ```python
 # tabuada_while.py: escreve a tabuada do 7, de 7 x 1 a 7 x 3, com um ciclo while.
@@ -46,7 +46,7 @@ print("Fim da tabuada")
 Fim da tabuada
 ```
 
-A tabela de iterações mostra as voltas, com uma linha por cada teste da condição.
+A tabela de iterações é a mesma, com uma linha por cada teste da condição:
 
 | Teste | `vezes` | Condição | Durante a volta |
 | --- | ---: | --- | --- |
@@ -55,11 +55,11 @@ A tabela de iterações mostra as voltas, com uma linha por cada teste da condi�
 | 3.º | 3 | `3 <= 3` dá `True` | escreve `7 x 3 = 21` |
 | 4.º | 4 | `4 <= 3` dá `False` | o ciclo termina |
 
-Depois da última linha do corpo, o Python não continua para baixo: volta à linha do `while` e testa outra vez a condição. Podes pensar no `while` como um `if` que, quando acaba o seu bloco, volta a perguntar. A primeira linha que volta à margem já está fora do ciclo, e só se executa quando ele termina.
+Depois da última linha do corpo, o programa volta à linha do `while` e testa outra vez a condição. A primeira linha encostada à margem já está fora do ciclo, e só se executa quando ele termina.
 
 ## As três peças de um ciclo
 
-Um ciclo que termina tem as três peças do pseudocódigo, e quando falha é quase sempre numa delas.
+Um ciclo que termina tem as três peças do pseudocódigo, e quando falha é quase sempre numa delas. Rever: [As três peças de um ciclo](../01-algoritmos/04-repeticao-e-arrays.md#as-três-peças-de-um-ciclo).
 
 | Peça | O que faz | Na tabuada |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Um ciclo que termina tem as três peças do pseudocódigo, e quando falha é qua
 
 A atualização escreve-se sempre por extenso: o `vezes++` do pseudocódigo não existe em Python.
 
-Se a condição der `False` logo no primeiro teste, o ciclo dá zero voltas. Às vezes é um erro. Com `while vezes > ULTIMO:`, aparece só `Fim da tabuada`, porque `1 > 3` dá `False`. Quem pensa em quando o ciclo deve parar, e não em quando deve continuar, escreve a condição ao contrário. Outras vezes é o que deve acontecer: um dia sem vendas não dá nenhuma volta, e a resposta certa é 0. Por isso, testa sempre zero voltas, uma volta e várias voltas.
+O erro típico é escrever a condição de parar no lugar da de continuar. Com `while vezes > ULTIMO:`, aparece só `Fim da tabuada`, porque `1 > 3` dá `False` logo no primeiro teste. O ciclo dá zero voltas, e não há nenhuma mensagem de erro. Outras vezes, zero voltas é o resultado certo, como num dia sem vendas. Por isso, testa sempre com zero voltas, uma volta e várias. Rever: [Zero voltas e voltas sem fim](../01-algoritmos/04-repeticao-e-arrays.md#zero-voltas-e-voltas-sem-fim).
 
 ## Ver as voltas com linhas de observação
 
@@ -130,7 +130,7 @@ Se o programa parecer parado, olha para o cursor. À frente de uma pergunta, o p
 
 ## A validação repetida pede o valor outra vez
 
-No tema anterior, um valor inválido fazia o programa avisar e acabar. Com um ciclo, o programa pede o valor outra vez, até ele ser válido. Cada `Escreve:` e `ler valor` do pseudocódigo junta-se num `input`, e o aviso passa a ser a própria pergunta.
+Com um ciclo, o programa pede o valor outra vez, até ele ser válido, em vez de avisar e acabar. Cada `Escreve:` e `ler valor` do pseudocódigo junta-se num `input`, e o aviso passa a ser a própria pergunta. Rever: [A validação repetida insiste até o valor servir](../01-algoritmos/04-repeticao-e-arrays.md#a-validação-repetida-insiste-até-o-valor-servir).
 
 ```python
 # validar_nota.py: pede a nota de um teste até ela estar na escala de 0 a 20.
@@ -151,11 +151,9 @@ Nota inválida. Escreve um inteiro de 0 a 20: 14
 Nota aceite: 14
 ```
 
-A primeira leitura é a inicialização, e a leitura do corpo é a atualização. Quando o programa chega ao `print`, a condição acabou de dar `False`, e por isso a nota está de certeza entre 0 e 20. Se a pessoa escrever logo 14, o ciclo dá zero voltas.
+Depois do ciclo, a nota está de certeza entre 0 e 20. Para testar, usa um valor válido à primeira, as fronteiras e valores inválidos dos dois lados.
 
-Para testar, usa um valor válido à primeira e valores inválidos dos dois lados. Usa também as fronteiras: o 0 e o 20 são aceites, e o -1 e o 21 recusados.
-
-As duas leituras levam o `int`. Se te esqueceres dele na leitura do corpo, o primeiro valor inválido faz o corpo guardar um texto, e o programa para com `TypeError: '<' not supported between instances of 'str' and 'int'`. Quer dizer que o `<` não funciona entre um texto e um número. A mensagem aponta a linha do `while`, mas a causa está na leitura do corpo.
+O erro típico é esquecer o `int` numa das leituras, porque as duas têm de o levar. Se faltar na do corpo, o primeiro valor inválido faz o corpo guardar um texto, e o programa para com `TypeError: '<' not supported between instances of 'str' and 'int'`. Quer dizer que o `<` não funciona entre um texto e um número. A mensagem aponta a linha do `while`, mas a causa está na leitura do corpo.
 
 <details>
 <summary>Para ires mais longe: um ciclo dentro de outro</summary>
@@ -166,9 +164,7 @@ Uma validação repetida pode ficar dentro do corpo de outro ciclo, como no proj
 
 ## Ler até à sentinela
 
-A bilheteira de um cinema regista os bilhetes de cada venda, e quando o ciclo começa ninguém sabe quantas vendas vão ser. Combina-se um valor que quer dizer "acabou", a sentinela, que nenhum dado verdadeiro pode ter. Nenhuma venda tem 0 bilhetes, e por isso o 0 serve.
-
-Lê-se o primeiro valor antes do ciclo. A condição é "o valor não é a sentinela", com `!=`. O corpo trata o valor e, na última linha, lê o seguinte.
+A bilheteira do cinema da algoritmia lê os bilhetes de cada venda até aparecer o 0, a sentinela. Lê-se o primeiro valor antes do ciclo, e o seguinte na última linha do corpo. Aqui, o programa só conta as vendas.
 
 ```python
 # bilheteira.py: conta as vendas da bilheteira de um cinema até aparecer a sentinela 0.
@@ -191,13 +187,13 @@ Bilhetes desta venda (0 para terminar)? 0
 Vendas: 3
 ```
 
-O valor lido vai sempre direto para o teste do `while`. A sentinela faz a condição dar `False` sem ser contada. Com o 0 logo à primeira, o ciclo dá zero voltas e escreve `Vendas: 0`.
+Com o 0 logo à primeira, o ciclo dá zero voltas e escreve `Vendas: 0`.
 
-O erro típico é ler no princípio do corpo. Como a condição precisa de um valor, inventa-se um para entrar no ciclo, como `bilhetes_da_venda = 1`. Com os mesmos valores, o programa conta 4 vendas, porque conta o 0 antes de o testar. Um valor inventado que não vem de lado nenhum é um sinal de alarme.
+O erro típico é ler só no princípio do corpo, com um valor inventado para entrar no ciclo, como `bilhetes_da_venda = 1`. Com os mesmos valores, o programa conta 4 vendas, porque conta o 0 antes de o testar.
 
 ## O contador e o acumulador
 
-A variável `vendas` é um contador: começa em 0, antes do ciclo, e aumenta 1 em cada volta. Falta saber quantos bilhetes se venderam, e para isso é preciso um acumulador, que soma o valor de cada volta.
+A variável `vendas` é um contador. Para saber quantos bilhetes se venderam, junta-se um acumulador, que soma o valor de cada volta. Rever: [Contadores e acumuladores](../01-algoritmos/04-repeticao-e-arrays.md#contadores-e-acumuladores).
 
 ```python
 # bilheteira_total.py: conta as vendas e soma os bilhetes, até aparecer a sentinela 0.
@@ -223,7 +219,7 @@ Com 2, 4, 1 e o 0, o fim do ecrã é `Vendas: 3` e `Bilhetes vendidos: 7`. A tab
 | 3.º | 1 | 2 | 6 | `1 != 0` dá `True` | conta, soma 1 e lê 0 |
 | 4.º | 0 | 3 | 7 | `0 != 0` dá `False` | o ciclo termina |
 
-O contador soma sempre 1, e o acumulador soma o próprio valor. Os dois começam antes do ciclo. Se `bilhetes = 0` passar para dentro do corpo, o total recomeça em cada volta, e o programa escreve `Bilhetes vendidos: 1`.
+O contador e o acumulador começam em 0, antes do ciclo. Se `bilhetes = 0` passar para dentro do corpo, o total recomeça em cada volta, e o programa escreve `Bilhetes vendidos: 1`.
 
 ## Contar só algumas voltas
 
@@ -281,7 +277,7 @@ Com 2, 4, 3 e o 0, a média é `3.0`. Com o 0 logo à primeira, aparece a mensag
 
 ## Contar voltas com `for` e `range`
 
-Na tabuada, sabe-se antes de começar quantas voltas vai haver. Com o `while`, escreves as três peças à mão, com três oportunidades de errar. O `Para` do pseudocódigo passa a `for`, com o **`range`**, uma função que produz uma sequência de inteiros: `range(1, 4)` dá 1, 2 e 3. O primeiro número entra, e o segundo não entra.
+Na tabuada, sabe-se antes de começar quantas voltas vai haver. O `Para` do pseudocódigo passa a `for`, com o **`range`**, uma função que produz uma sequência de inteiros: `range(1, 4)` dá 1, 2 e 3. O primeiro número entra, e o segundo não entra.
 
 ```python
 # tabuada_for.py: escreve a tabuada do 7, de 7 x 1 a 7 x 3, com um ciclo for.
@@ -311,7 +307,7 @@ Em cada volta, `vezes` recebe o número seguinte do `range`. O `in` quer dizer "
 
 Num ciclo contado, o `for` é mais seguro, porque não há atualização para esquecer. Depois do ciclo, `vezes` vale 3, e não 4 como no `while`. Com zero voltas, nem chega a existir. Por isso, não se usa depois do ciclo.
 
-O erro típico é esquecer que o fim não entra. Com `range(1, 3)`, a tabuada acaba em `7 x 2 = 14`, sem nenhuma mensagem. Testa sempre a primeira e a última volta.
+O erro típico é esquecer que o fim não entra. Com `range(1, 3)`, a tabuada acaba em `7 x 2 = 14`, sem nenhuma mensagem de erro. Testa sempre a primeira e a última volta.
 
 ## As duas formas do `Para` e o `range`
 
@@ -354,18 +350,11 @@ Pontos da ronda 3? 15
 Total de pontos: 35
 ```
 
-O `input` só aceita um texto entre os parênteses, e por isso aqui não dá para usar vírgulas, como no `print`. O número junta-se com `str` e `+`, como no tema 02. Com 0 rondas, o `range(1, 1)` não dá nenhum número, e o total fica a 0.
+O `input` só aceita um texto entre os parênteses. Por isso, aqui não se podem usar as vírgulas que usas no `print`. O número junta-se com `str` e `+`, como no tema 02. Com 0 rondas, o `range(1, 1)` não dá nenhum número, e o total fica a 0.
 
 ## Escolher entre `while` e `for`
 
-Quando o programa chega ao ciclo, já se sabe quantas voltas vai dar? Se sim, usa-se `for`. Se não, usa-se `while`.
-
-| Situação | Ciclo | Porquê |
-| --- | --- | --- |
-| Escrever a tabuada do 7, de 1 a 10 | `for` | Sabe-se antes de começar: são 10 |
-| Pedir os pontos das rondas, depois de perguntar quantas são | `for` | O número é lido antes do ciclo |
-| Ler vendas até aparecer o 0 | `while` | Só se sabe que acabou quando o 0 aparece |
-| Pedir uma nota até ela ser válida | `while` | Depende do que a pessoa escrever |
+A regra é a da algoritmia. Quando o programa chega ao ciclo, já se sabe quantas voltas vai dar? Se sim, usa-se `for`, como na tabuada, ou nas rondas depois de perguntar quantas são. Se não, usa-se `while`, como para ler vendas até ao 0, ou pedir uma nota até ela ser válida. Rever: [Escolher entre `Enquanto` e `Para`](../01-algoritmos/04-repeticao-e-arrays.md#escolher-entre-enquanto-e-para).
 
 ## Exemplo guiado: a tabuada à escolha
 

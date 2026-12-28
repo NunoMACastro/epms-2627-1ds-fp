@@ -2,11 +2,13 @@
 
 # Ficha de exercícios: Dados e interação
 
-Nesta ficha, praticas os tipos e as contas, o trace de uma variável que muda, as funções predefinidas e a leitura com conversão. Os exercícios 1 a 6 são obrigatórios. Guarda os scripts na pasta `fp-python`, cada um com um comentário no início a dizer o que faz. Em cada caso de teste, calcula o resultado à mão antes de correres o script. Para rever: o [guia do tema](../02-dados-e-interacao.md) e o [laboratório](../laboratorios/02-dados-e-interacao-laboratorio.md).
+Nesta ficha, prevês contas e tipos, e escreves programas que leem do teclado, fazem contas e mostram o resultado. Os exercícios 1 a 11 são obrigatórios. Trabalha na pasta `fp-python`, e calcula à mão o resultado de cada caso antes de correres o programa. Para rever: o [guia do tema](../02-dados-e-interacao.md) e o [laboratório](../laboratorios/02-dados-e-interacao-laboratorio.md).
 
-## Exercício 1: Prever na consola
+## Guardar e calcular
 
-Abre a consola do Python, no terminal, com `python`, ou `python3` no macOS. Para cada uma destas linhas, prevê o valor que ela dá e o tipo desse valor, e confirma-os na consola. Os tipos possíveis são `int`, `float` e `str`. Para confirmares o tipo, podes usar o `type`, como em `type(25 / 4)`.
+### Exercício 1: Prever na consola
+
+Para cada uma destas linhas, prevê o valor que ela dá e o tipo desse valor, e só depois a escreves na consola do Python. Os tipos possíveis são `int`, `float` e `str`. Para confirmares o tipo, podes usar o `type`, como em `type(25 / 4)`.
 
 - `25 / 4`
 - `25 // 4`
@@ -18,7 +20,7 @@ Abre a consola do Python, no terminal, com `python`, ou `python3` no macOS. Para
 - `int(9.87)`
 - `int("7") / 2`
 
-Para cada linha em que te enganaste, explica numa frase o que o Python fez. Escreve as frases num ficheiro `prever_na_consola.py`, só com comentários, um por linha. Se acertaste em todas, o ficheiro fica só com o comentário do início.
+Se te enganares numa, procura no guia a explicação antes de passares à seguinte.
 
 Rever: [Parte 3: As contas](../02-dados-e-interacao.md#parte-3-as-contas) e [Parte 5: Ler do teclado](../02-dados-e-interacao.md#parte-5-ler-do-teclado).
 
@@ -29,44 +31,66 @@ Em cada linha, decide primeiro o tipo e só depois o valor. Pergunta-te se a con
 
 </details>
 
-## Exercício 2: A energia da personagem
+### Exercício 2: A energia da personagem
 
-Num jogo de aventura, a energia de uma personagem muda ao longo de um combate. Este script mostra a energia com que ela acaba:
+Num jogo de aventura, a energia de uma personagem muda ao longo de um combate. Copia este script para o ficheiro `energia.py`:
 
 ```python
 # energia.py: a energia de uma personagem ao longo de um combate.
-energia = 100
-energia = energia - 35
-pocoes = 2
-energia = energia + pocoes * 15
-energia = energia - 40
-print("Energia no fim:", energia)
+energia = 100  # energia 100, pocoes sem valor
+energia = energia - 35  # energia 65, pocoes sem valor
+pocoes = 2  #
+energia = energia + pocoes * 15  #
+energia = energia - 40  #
+print("Energia no fim:", energia)  #
 ```
 
-Sem correres o script, faz o trace dele: o valor de `energia` e de `pocoes` depois de cada instrução, e o que aparece no ecrã. As primeiras linhas já estão preenchidas, para veres como se faz. O resto do trace escreve-se no `energia.py`, como se diz a seguir à tabela.
-
-| Passo | Linha | Instrução executada | `energia` | `pocoes` | Ecrã |
-| ---: | ---: | --- | ---: | ---: | --- |
-| 0 | | antes de começar | sem valor | sem valor | nada |
-| 1 | 2 | `energia = 100` | 100 | sem valor | nada |
-| 2 | 3 | `energia = energia - 35` | 65 | sem valor | nada |
-| 3 | 4 | `pocoes = 2` | | | |
-| 4 | 5 | `energia = energia + pocoes * 15` | | | |
-| 5 | 6 | `energia = energia - 40` | | | |
-| 6 | 7 | `print("Energia no fim:", energia)` | | | |
-
-Copia o script para o ficheiro `energia.py` e escreve lá o trace, num comentário no fim de cada instrução, como em `energia = 100  # energia 100, pocoes sem valor`. No `print`, o comentário diz também o que aparece no ecrã. Só depois corre o script: o ecrã tem de coincidir com a última linha do teu trace.
+Sem o correres, completa os comentários com o valor das duas variáveis depois de cada linha. No `print`, escreve o que aparece no ecrã. Depois corre-o e compara.
 
 Rever: [Atribuir outra vez apaga o valor antigo](../02-dados-e-interacao.md#atribuir-outra-vez-apaga-o-valor-antigo) e [A ordem das contas é a da matemática](../02-dados-e-interacao.md#a-ordem-das-contas-é-a-da-matemática).
 
 <details>
 <summary>Pista</summary>
 
-Em cada instrução, parte dos valores da linha de cima e muda só a variável que está à esquerda do `=`.
+Em cada linha, parte dos valores da linha de cima e muda só a variável que está à esquerda do `=`.
 
 </details>
 
-## Exercício 3: As pontuações de dois amigos
+### Exercício 3: As fatias de pizza
+
+Cada pizza tem 8 fatias. Escreve o script `fatias.py`, com esse número numa constante e o número de pizzas numa variável, a valer 3. Mostra `Fatias: 24`. Depois muda só a variável para 5 e confirma que passam a ser 40.
+
+Rever: [Uma variável guarda um valor com um nome](../02-dados-e-interacao.md#uma-variável-guarda-um-valor-com-um-nome) e [As constantes têm o nome em maiúsculas](../02-dados-e-interacao.md#as-constantes-têm-o-nome-em-maiúsculas).
+
+### Exercício 4: As equipas
+
+Numa aula de Educação Física, fazem-se equipas de 5. Escreve o script `equipas.py`, com o número de alunos numa variável, a valer 23. Mostra quantas equipas completas se formam e quantos alunos ficam de fora. Com 23, são 4 e 3. Experimenta-o também com 20 e com 4.
+
+Rever: [A divisão inteira e o resto](../02-dados-e-interacao.md#a-divisão-inteira-e-o-resto).
+
+## Ler do teclado
+
+### Exercício 5: As horas de jogo
+
+Escreve o script `horas_semana.py`, que pergunta quantas horas jogas por dia, um número inteiro, e mostra quantas são numa semana. Com 2, mostra `Horas por semana: 14`. Experimenta-o também com 0 e com 3.
+
+Rever: [Converter o texto lido num número](../02-dados-e-interacao.md#converter-o-texto-lido-num-número).
+
+### Exercício 6: A conta do lanche
+
+Um grupo de amigos divide a conta do lanche em partes iguais. Escreve o script `lanche.py`, que pergunta o valor da conta, em euros, e quantos amigos são. Mostra quanto paga cada um, arredondado aos cêntimos. Com 25.60 e 5, mostra `Cada um paga 5.12 euros`. Experimenta-o também com 20 e 3, que dá 6.67.
+
+Rever: [Um número com parte decimal lê-se com `float`](../02-dados-e-interacao.md#um-número-com-parte-decimal-lê-se-com-float) e [O `round` arredonda um número](../02-dados-e-interacao.md#o-round-arredonda-um-número).
+
+### Exercício 7: Os parabéns
+
+Escreve o script `parabens.py`, que pergunta o nome de quem faz anos hoje e a idade que tinha ontem. Com Rita e 14, mostra exatamente `Parabéns, Rita! Já tens 15 anos.`, sem espaço antes do ponto de exclamação.
+
+Rever: [Juntar textos com `+` e `str`](../02-dados-e-interacao.md#juntar-textos-com--e-str).
+
+## Juntar ideias
+
+### Exercício 8: As pontuações de dois amigos
 
 Dois amigos jogaram o mesmo nível de um jogo e querem comparar as pontuações. Escreve o script `pontuacoes.py`, que pergunta os pontos do primeiro jogador e os do segundo, dois números inteiros. Depois mostra a melhor pontuação, a pior e a diferença entre as duas. A diferença diz quantos pontos separam os dois amigos, seja qual for o que fez mais.
 
@@ -84,7 +108,7 @@ Experimenta-o também com 800 e 1500, e com 1000 e 1000.
 
 Rever: [Uma função predefinida já vem com o Python](../02-dados-e-interacao.md#uma-função-predefinida-já-vem-com-o-python) e [O `max` e o `min` dão o maior e o menor](../02-dados-e-interacao.md#o-max-e-o-min-dão-o-maior-e-o-menor).
 
-## Exercício 4: A temperatura do jogo
+### Exercício 9: A temperatura do jogo
 
 Num jogo de sobrevivência feito nos Estados Unidos, a temperatura aparece em graus Fahrenheit, e não em graus Celsius, como em Portugal. Para converter, tira-se 32 à temperatura em Fahrenheit, multiplica-se o resultado por 5 e divide-se por 9.
 
@@ -97,7 +121,7 @@ Em graus Celsius: 10.0
 
 Experimenta-o também com 32, 212, 98.6 e 0 graus Fahrenheit.
 
-Rever: [A ordem das contas é a da matemática](../02-dados-e-interacao.md#a-ordem-das-contas-é-a-da-matemática) , [Um número com parte decimal lê-se com `float`](../02-dados-e-interacao.md#um-número-com-parte-decimal-lê-se-com-float) e [O `round` arredonda um número](../02-dados-e-interacao.md#o-round-arredonda-um-número).
+Rever: [A ordem das contas é a da matemática](../02-dados-e-interacao.md#a-ordem-das-contas-é-a-da-matemática), [Um número com parte decimal lê-se com `float`](../02-dados-e-interacao.md#um-número-com-parte-decimal-lê-se-com-float) e [O `round` arredonda um número](../02-dados-e-interacao.md#o-round-arredonda-um-número).
 
 <details>
 <summary>Pista</summary>
@@ -106,9 +130,9 @@ Calcula à mão o caso 50, pela ordem do enunciado, e confirma que a tua conta f
 
 </details>
 
-## Exercício 5: A loja do jogo
+### Exercício 10: A loja do jogo
 
-Num jogo, há moedas de ouro e moedas de prata, e uma moeda de ouro vale 100 moedas de prata. Na loja do jogo, uma espada custa 250 moedas de prata. Escreve o script `loja.py`, que pergunta quantas moedas de ouro e quantas moedas de prata o jogador tem. Depois diz quantas espadas ele pode comprar com esse dinheiro, e quanto dinheiro lhe sobra, contado em moedas de prata.
+Num jogo, há moedas de ouro e moedas de prata, e uma moeda de ouro vale 100 moedas de prata. Na loja do jogo, uma espada custa 250 moedas de prata. Escreve o script `loja.py`, que pergunta quantas moedas de ouro e quantas moedas de prata o jogador tem. Depois diz quantas espadas ele pode comprar com esse dinheiro, e quanta prata já tem para a espada seguinte. Guarda em duas constantes o preço da espada e o valor de uma moeda de ouro em prata.
 
 Com 3 moedas de ouro e 20 de prata, o ecrã fica assim:
 
@@ -116,12 +140,14 @@ Com 3 moedas de ouro e 20 de prata, o ecrã fica assim:
 Moedas de ouro? 3
 Moedas de prata? 20
 Espadas que podes comprar: 1
-Moedas de prata que sobram: 70
+Prata para a espada seguinte: 70/250
 ```
+
+A última linha tem de ficar exatamente assim, sem espaços à volta da barra.
 
 Experimenta-o também com estas moedas de ouro e de prata: 5 e 0, 2 e 49, e 0 e 250.
 
-Rever: [A divisão inteira e o resto](../02-dados-e-interacao.md#a-divisão-inteira-e-o-resto).
+Rever: [A divisão inteira e o resto](../02-dados-e-interacao.md#a-divisão-inteira-e-o-resto), [As constantes têm o nome em maiúsculas](../02-dados-e-interacao.md#as-constantes-têm-o-nome-em-maiúsculas) e [Juntar textos com `+` e `str`](../02-dados-e-interacao.md#juntar-textos-com--e-str).
 
 <details>
 <summary>Pista</summary>
@@ -130,7 +156,9 @@ Começa pelas contas que farias à mão para o caso 3 e 20, por ordem. Cada cont
 
 </details>
 
-## Exercício 6: Encontrar o erro
+## Tudo junto
+
+### Exercício 11: Encontrar o erro
 
 O script `quiz.py` devia mostrar o resultado de um quiz: quantas respostas foram erradas e que percentagem das respostas foi certa, arredondada às unidades. Tem três erros, de propósito.
 
@@ -154,11 +182,17 @@ Respostas erradas: 5
 Percentagem de certas: 75
 ```
 
-Copia o script para o ficheiro `quiz.py` e corrige-o até mostrar este resultado, mudando o mínimo possível. O Python para no primeiro erro que encontra. Num comentário no fim do script, escreve a rotina de cada erro. Diz o que aconteceu e o tipo de erro, a causa que suspeitas e como a confirmaste. Diz também a linha que mudaste e o que apareceu ao voltares a correr o script.
+Com 12 perguntas e 5 certas, são 7 erradas e 42 por cento de certas.
 
-Quando o script mostrar o resultado certo com 20 e 15, experimenta-o também com 12 perguntas e 5 certas.
+Copia o script para o ficheiro `quiz.py` e corrige-o, mudando o mínimo possível, até dar o resultado certo nos dois casos. O Python para no primeiro erro que encontra. No fim do ficheiro, escreve só sobre o erro que não dá mensagem, em três linhas:
 
-Rever: [Os três tipos de erro](../01-do-pseudocodigo-ao-python.md#os-três-tipos-de-erro) , [Parte 4: As funções predefinidas](../02-dados-e-interacao.md#parte-4-as-funções-predefinidas) e [Parte 5: Ler do teclado](../02-dados-e-interacao.md#parte-5-ler-do-teclado).
+```python
+# Caso: o que devia aparecer e o que apareceu.
+# Causa: porque é que acontece.
+# Mudei: a linha, antes e depois.
+```
+
+Rever: [Os três tipos de erro](../01-do-pseudocodigo-ao-python.md#os-três-tipos-de-erro), [Parte 4: As funções predefinidas](../02-dados-e-interacao.md#parte-4-as-funções-predefinidas) e [Parte 5: Ler do teclado](../02-dados-e-interacao.md#parte-5-ler-do-teclado).
 
 <details>
 <summary>Pista</summary>
@@ -233,9 +267,9 @@ Segue o que o nome `max` quer dizer antes e depois da linha 5.
 
 ## Critérios de conclusão
 
-- O `prever_na_consola.py` tem uma frase para cada linha do exercício 1 em que te enganaste.
-- O `energia.py` tem o trace completo, e o ecrã coincide com a última linha do trace.
-- Os scripts `pontuacoes.py`, `temperatura.py` e `loja.py` correm e dão o resultado certo em todos os casos do enunciado.
-- O `quiz.py` dá os resultados certos nos dois casos, e o comentário do fim tem a rotina de cada um dos três erros.
+- No exercício 1, confirmaste as nove linhas na consola.
+- O `energia.py` tem os comentários completos, e o ecrã é igual ao que escreveste no último.
+- Os scripts dos exercícios 3 a 10 dão o resultado certo em todos os casos do enunciado.
+- O `quiz.py` dá os resultados certos nos dois casos e tem as três linhas sobre o erro que não dá mensagem.
 
 ![Rodapé](../../imagens/rodape.png)

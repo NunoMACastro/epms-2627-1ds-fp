@@ -2,31 +2,33 @@
 
 # Do pseudocódigo ao Python
 
-Neste guia, ficas a saber onde se escreve um programa e com que ferramentas, e escreves e corres os teus primeiros scripts em Python. Na algoritmia, quem executava os algoritmos eras tu. A partir de agora, é o computador.
+Neste guia, escreves e corres os teus primeiros scripts em Python, e ficas a saber com que ferramentas se programa. Na algoritmia, quem executava os algoritmos eras tu. A partir de agora, é o computador.
 
-Usa o pseudocódigo da algoritmia. Rever: [Entrada e saída](../01-algoritmos/02-estado-sequencia-representacoes.md#entrada-e-saída-ler-valor-e-escreve) e [Tabela de trace](../01-algoritmos/02-estado-sequencia-representacoes.md#tabela-de-trace). Para praticar: [laboratório](laboratorios/01-do-pseudocodigo-ao-python-laboratorio.md) e [ficha de exercícios](exercicios/01-do-pseudocodigo-ao-python-exercicios.md).
+Usas o pseudocódigo da algoritmia. Rever: [Entrada e saída](../01-algoritmos/02-estado-sequencia-representacoes.md#entrada-e-saída-ler-valor-e-escreve) e [Tabela de trace](../01-algoritmos/02-estado-sequencia-representacoes.md#tabela-de-trace). Para praticar: [laboratório](laboratorios/01-do-pseudocodigo-ao-python-laboratorio.md) e [ficha de exercícios](exercicios/01-do-pseudocodigo-ao-python-exercicios.md).
 
 ## Neste guia
 
-**As ferramentas**
+**O primeiro script**
 
 1. [Um programa é um algoritmo que o computador executa](#um-programa-é-um-algoritmo-que-o-computador-executa)
 2. [Um script escreve-se em texto simples](#um-script-escreve-se-em-texto-simples)
-3. [Um editor de código ajuda enquanto escreves](#um-editor-de-código-ajuda-enquanto-escreves)
-4. [Um IDE junta as ferramentas numa janela](#um-ide-junta-as-ferramentas-numa-janela)
-5. [As ferramentas do VS Code](#as-ferramentas-do-vs-code)
-6. [Correr um script](#correr-um-script)
+3. [Correr um script](#correr-um-script)
+4. [A consola do Python experimenta uma linha](#a-consola-do-python-experimenta-uma-linha)
+
+**As ferramentas**
+
+5. [Um IDE junta as ferramentas numa janela](#um-ide-junta-as-ferramentas-numa-janela)
+6. [As ferramentas do VS Code](#as-ferramentas-do-vs-code)
 7. [O botão de correr escreve o comando por ti](#o-botão-de-correr-escreve-o-comando-por-ti)
-8. [A consola do Python experimenta uma linha](#a-consola-do-python-experimenta-uma-linha)
-9. [Quando é preciso um IDE, e quando não](#quando-é-preciso-um-ide-e-quando-não)
+8. [Quando é preciso um IDE, e quando não](#quando-é-preciso-um-ide-e-quando-não)
 
 **O Python**
 
-10. [Escrever no ecrã com `print`](#escrever-no-ecrã-com-print)
-11. [Os comentários são notas para quem lê o código](#os-comentários-são-notas-para-quem-lê-o-código)
-12. [Os três tipos de erro](#os-três-tipos-de-erro)
-13. [O Python 3 e o código antigo](#o-python-3-e-o-código-antigo)
-14. [Exemplo guiado: o ecrã das regras do duelo de dados](#exemplo-guiado-o-ecrã-das-regras-do-duelo-de-dados)
+9. [Escrever no ecrã com `print`](#escrever-no-ecrã-com-print)
+10. [Os comentários são notas para quem lê o código](#os-comentários-são-notas-para-quem-lê-o-código)
+11. [Os três tipos de erro](#os-três-tipos-de-erro)
+12. [O Python 3 e o código antigo](#o-python-3-e-o-código-antigo)
+13. [Exemplo guiado: o ecrã das regras do duelo de dados](#exemplo-guiado-o-ecrã-das-regras-do-duelo-de-dados)
 
 ## Um programa é um algoritmo que o computador executa
 
@@ -51,55 +53,15 @@ SyntaxError: invalid character '“' (U+201C)
 
 A mensagem lê-se de baixo para cima. A última linha diz o que correu mal, um erro de sintaxe, isto é, nas regras de escrita. O `^` aponta para a primeira aspa curva. Se copiares código de um documento, confirma as aspas.
 
-## Um editor de código ajuda enquanto escreves
-
-O Bloco de Notas não ajuda em nada. Um **editor de código** guarda o ficheiro da mesma maneira, mas mostra-o de outra forma e ajuda enquanto escreves:
-
-- pinta as partes do código com cores diferentes, o que se chama realce de sintaxe;
-- mostra o número de cada linha;
-- fecha sozinho as aspas e os parênteses;
-- mantém a indentação quando carregas em Enter.
-
-Se uma aspa ficar por fechar, o resto da linha fica todo da cor dos textos, e vês o erro antes de correres o programa. Nas aulas, o editor é o VS Code, de Visual Studio Code.
-
-## Um IDE junta as ferramentas numa janela
-
-Para fazer um programa, não basta escrevê-lo: é preciso guardá-lo, corrê-lo, ler as mensagens e corrigi-lo. Um **IDE**, das iniciais em inglês de ambiente de desenvolvimento integrado, junta numa só janela o que é preciso para isso. Tem um editor de código, um explorador de ficheiros e ajuda para escrever e para encontrar erros. Tem um terminal, uma janela onde escreves ordens, os comandos, uma por linha. Tem também um depurador, que corre o programa linha a linha.
-
-"Integrado" quer dizer que as ferramentas trabalham em conjunto. O botão de correr sabe que ficheiro tens aberto, e o terminal abre-se na pasta do projeto.
-
-O VS Code ganha estas ferramentas com **extensões**, programas pequenos que se lhe acrescentam. Com a extensão Python, da Microsoft, funciona como um IDE para Python. O IDE não é o Python: um computador com o VS Code e sem o Python deixa-te escrever scripts, mas não os consegue correr.
-
-## As ferramentas do VS Code
-
-Não precisas de as decorar. Precisas de saber que existem e para que servem.
-
-| Ferramenta | Onde está | Para que serve |
-| --- | --- | --- |
-| Explorador (Explorer) | Painel da esquerda | Ver os ficheiros da pasta e criar ficheiros novos |
-| Editor e separadores | Ao centro | Escrever o código; cada ficheiro aberto tem um separador |
-| Números das linhas e cores | Na margem e no texto do editor | Encontrar a linha de que uma mensagem fala |
-| Sugestões | Uma lista que aparece enquanto escreves | Escrever mais depressa e sem erros nos nomes |
-| Sublinhado dos erros e painel dos problemas (Problems) | No editor e no painel de baixo | Ver um erro de escrita antes de correres |
-| Terminal integrado | No painel de baixo | Correr o programa e ver o que ele escreve |
-| Botão de correr | No canto de cima, à direita do editor | Correr o ficheiro aberto, sem escreveres o comando |
-| Depurador (Run and Debug) | Nos ícones da esquerda | Correr o programa linha a linha e ver os valores |
-| Extensões (Extensions) | Nos ícones da esquerda | Acrescentar ferramentas ao VS Code |
-| Barra de estado | Na faixa de baixo da janela | Ver a linha do cursor e que versão do Python o VS Code vai usar |
-
-A pasta do projeto, que vais criar no laboratório, abre-se uma vez, no menu File, com a opção Open Folder... Quando há alterações por guardar, aparece uma bola cheia no separador, no lugar do X. Guarda-se com Ctrl+S, ou Cmd+S no macOS.
-
-O VS Code encontra os erros de escrita, e não os de raciocínio. As sugestões propõem o que existe, e não o que está certo para o teu problema.
-
 ## Correr um script
 
-O terminal abre-se no menu Terminal, com a opção New Terminal, já dentro da pasta que tens aberta. Para correr um script, escreve-se `python`, um espaço e o nome do ficheiro:
+Um script corre-se no **terminal**, uma janela onde escreves ordens, os comandos, uma por linha. O laboratório mostra [como se abre](laboratorios/01-do-pseudocodigo-ao-python-laboratorio.md#fase-1-correr-um-script). Escreve-se `python`, um espaço e o nome do ficheiro:
 
 ```bash
 python ola.py
 ```
 
-Se o Windows não conhecer o `python`, experimenta `py ola.py`. No macOS e no Linux, o comando é `python3 ola.py`.
+Se o Windows não conhecer o `python`, experimenta `py ola.py`. No macOS e no Linux, o comando é `python3 ola.py`. Este é o script:
 
 ```python
 # ola.py: o primeiro script, para confirmar que o Python corre neste computador.
@@ -107,19 +69,20 @@ print("Olá, Python!")
 print("O meu primeiro script correu.")
 ```
 
-Aparecem `Olá, Python!` e `O meu primeiro script correu.`, por esta ordem. O interpretador desce pelas linhas, e a primeira, com `#`, é um comentário, que ele ignora. As aspas não aparecem no ecrã.
+E este é o resultado, no terminal:
 
-O interpretador lê o ficheiro que está guardado no disco, e não o que está no ecrã. Guarda sempre antes de correr.
+```text
+Olá, Python!
+O meu primeiro script correu.
+```
 
-## O botão de correr escreve o comando por ti
+O interpretador desce pelas linhas, da primeira para a última. A primeira, com `#`, é um comentário, que ele ignora. O `print` faz o trabalho do `Escreve:` do pseudocódigo. As aspas não aparecem no ecrã.
 
-Com a extensão Python, o triângulo no canto de cima corre o ficheiro do separador ativo, e o resultado aparece no terminal. Antes do resultado, aparece uma linha comprida que tu não escreveste: é o mesmo comando, com o sítio completo do Python e do ficheiro. No Windows, começa por `&`.
-
-As duas formas dão o mesmo resultado. O botão é mais rápido, e o comando funciona em qualquer computador com o Python.
+O erro típico é esqueceres-te de guardar. O interpretador lê o ficheiro que está guardado no disco, e não o que está no ecrã. Sem guardares, corre a versão antiga.
 
 ## A consola do Python experimenta uma linha
 
-Escreve no terminal só o teu comando do Python, sem nome de ficheiro. Abre-se a consola, que mostra `>>>` e fica à espera de uma linha.
+Para saber o que faz uma linha, não precisas de criar um ficheiro. Escreve no terminal só o teu comando do Python, sem nome de ficheiro. Abre-se a consola, que mostra `>>>` e fica à espera de uma linha.
 
 ```text
 >>> print("Olá da consola")
@@ -132,6 +95,51 @@ As linhas com `>>>` foram escritas por ti, e as outras foram escritas pelo Pytho
 
 O que escreves na consola não fica guardado. Para sair, escreve `exit()`. Se escreveres `python ola.py` a seguir ao `>>>`, aparece `SyntaxError: invalid syntax`. Com `>>>`, escreves Python. Sem `>>>`, escreves comandos.
 
+## Um IDE junta as ferramentas numa janela
+
+Para fazer um programa, não basta escrevê-lo: é preciso guardá-lo, corrê-lo, ler as mensagens e corrigi-lo. Há três tipos de ferramenta, e cada um faz o que faz o anterior e mais alguma coisa:
+
+| Ferramenta | O que faz | Exemplo |
+| --- | --- | --- |
+| Editor de texto simples | Escreve e guarda o ficheiro, sem nenhuma ajuda | O Bloco de Notas |
+| **Editor de código** | Pinta as partes do código com cores diferentes, o que se chama realce de sintaxe. Mostra o número de cada linha. Fecha sozinho as aspas e os parênteses, e mantém a indentação quando carregas em Enter | O VS Code, de Visual Studio Code |
+| **IDE** | Junta ao editor um explorador de ficheiros, um terminal e ajuda para escrever e para encontrar erros. Tem também um depurador, que corre o programa linha a linha | O VS Code com a extensão Python |
+
+As cores ajudam a ver um erro antes de correres o programa. Se uma aspa ficar por fechar, o resto da linha fica todo da cor dos textos. As cores não estão guardadas no ficheiro, que continua a ser texto simples: é o editor que as mostra.
+
+IDE são as iniciais em inglês de ambiente de desenvolvimento integrado. "Integrado" quer dizer que as ferramentas trabalham em conjunto. O botão de correr sabe que ficheiro tens aberto, e o terminal abre-se na pasta do projeto.
+
+O erro típico é achar que o IDE é o Python. São dois programas diferentes. Um computador com o VS Code e sem o Python deixa-te escrever scripts, mas não os consegue correr.
+
+## As ferramentas do VS Code
+
+Nas aulas, usas o VS Code. Uma **extensão** é um programa pequeno que se lhe acrescenta, para lhe dar ferramentas novas. Com a extensão Python, da Microsoft, o VS Code funciona como um IDE para Python.
+
+A tabela mostra as ferramentas dele. Não precisas de as decorar. Precisas de saber que existem e para que servem. O laboratório mostra [onde se carrega](laboratorios/01-do-pseudocodigo-ao-python-laboratorio.md#fase-3-as-ferramentas-do-vs-code) em todas, menos no depurador, que não usas neste tema.
+
+| Ferramenta | Onde está | Para que serve |
+| --- | --- | --- |
+| Explorador (Explorer) | Painel da esquerda | Ver os ficheiros da pasta e criar ficheiros novos |
+| Editor e separadores | Ao centro | Escrever o código. Cada ficheiro aberto tem um separador, com uma bola cheia quando há alterações por guardar |
+| Números das linhas e cores | Na margem e no texto do editor | Encontrar a linha de que uma mensagem fala |
+| Sugestões | Uma lista que aparece enquanto escreves | Escrever mais depressa e sem erros nos nomes |
+| Sublinhado dos erros e painel dos problemas (Problems) | No editor e no painel de baixo | Ver um erro de escrita antes de correres |
+| Terminal integrado | No painel de baixo | Correr o programa e ver o que ele escreve |
+| Botão de correr | No canto de cima, à direita do editor | Correr o ficheiro aberto, sem escreveres o comando |
+| Depurador (Run and Debug) | Nos ícones da esquerda | Correr o programa linha a linha e ver os valores |
+| Extensões (Extensions) | Nos ícones da esquerda | Acrescentar ferramentas ao VS Code |
+| Barra de estado | Na faixa de baixo da janela | Ver a linha do cursor e que versão do Python o VS Code vai usar |
+
+O VS Code encontra os erros de escrita, e não os de raciocínio: um programa sem nada sublinhado pode estar errado. As sugestões propõem o que existe, e não o que está certo para o teu problema.
+
+## O botão de correr escreve o comando por ti
+
+Com a extensão Python, o triângulo no canto de cima corre o ficheiro do separador ativo, e o resultado aparece no terminal. Antes do resultado, aparece uma linha comprida que tu não escreveste: é o mesmo comando, com o sítio completo do Python e do ficheiro. No Windows, começa por `&`.
+
+As duas formas correm o mesmo ficheiro. O botão é mais rápido, e guarda o ficheiro antes de o correr. O comando não o guarda, mas funciona em qualquer computador com o Python.
+
+O erro típico é correr outro ficheiro, quando há dois abertos. Confirma sempre que separador está à frente.
+
 ## Quando é preciso um IDE, e quando não
 
 | O que vais fazer | O que te chega |
@@ -142,11 +150,11 @@ O que escreves na consola não fica guardado. Para sair, escreve `exit()`. Se es
 | Escrever e testar um programa | Um IDE, como o VS Code com a extensão Python |
 | Encontrar um erro num programa grande | Um IDE, com o depurador |
 
-Um programa não precisa de um IDE para correr: um script escrito no Bloco de Notas dá o mesmo resultado. Um IDE é pesado, e demora mais a abrir. E não pensa por ti: um programa sem nada sublinhado pode estar errado.
+Um programa não precisa de um IDE para correr: um script escrito no Bloco de Notas dá o mesmo resultado. Um IDE é pesado, e demora mais a abrir.
 
 ## Escrever no ecrã com `print`
 
-O `Escreve:` do pseudocódigo passa a `print`, com o que se quer mostrar entre parênteses. Os parênteses estão lá porque o `print` é uma função que já vem com o Python. Chama-se como as funções da algoritmia, e o trabalho dela é escrever no ecrã.
+O `Escreve:` do pseudocódigo passa a `print`, com o que se quer mostrar entre parênteses. Os parênteses estão lá porque o `print` é uma função que já vem com o Python. Usa-se como as funções da algoritmia, e o trabalho dela é escrever no ecrã.
 
 Um texto entre aspas, a que também se chama string, aparece tal e qual. Um número escreve-se sem aspas. Para mostrar vários valores, separam-se por vírgulas, e o `print` põe sozinho um espaço entre cada dois. No pseudocódigo, eras tu que punhas os espaços.
 
@@ -167,7 +175,7 @@ Passaram  2  horas
 Fim do jogo
 ```
 
-Na segunda linha, os textos já trazem espaços, e o `print` acrescenta os seus. O `print()` vazio escreve uma linha em branco. Cada `print` acaba a linha.
+A segunda linha tem o erro típico de quem vem do pseudocódigo. Os textos já trazem espaços, o `print` acrescenta os seus, e ficam dois. O `print()` vazio escreve uma linha em branco. Cada `print` acaba a linha.
 
 ## Os comentários são notas para quem lê o código
 
@@ -235,12 +243,12 @@ NameError: name 'prnt' is not defined. Did you mean: 'print'?
 
 A esta mensagem chama-se **traceback**, e lê-se de baixo para cima: o tipo de erro, a instrução, e o ficheiro e a linha. Para o Python, um nome com uma letra a menos, ou com uma maiúscula trocada, como `Print`, é outro nome, que não existe.
 
-Num erro de lógica, o programa corre até ao fim, mas o resultado está errado. O Python não dá por nada, e só encontras o erro se comparares o ecrã com o que devia mostrar.
+Num erro de lógica, o programa corre até ao fim, mas o resultado está errado. O Python não dá por nada, e só encontras o erro se comparares o ecrã com o que devia mostrar. Há um caso destes no [exemplo guiado](#exemplo-guiado-o-ecrã-das-regras-do-duelo-de-dados).
 
 Quando um programa falha, segue sempre a mesma rotina:
 
 1. Observa o erro: o resultado esperado, o obtido e o tipo de erro.
-2. Escreve numa frase o que achas que o causa.
+2. Pensa numa causa possível, e di-la numa frase.
 3. Confirma, com a mensagem e a linha que ela aponta, ou comparando o ecrã linha a linha.
 4. Corrige a causa, e não o sítio onde o erro se vê.
 5. Volta a testar o ecrã inteiro.

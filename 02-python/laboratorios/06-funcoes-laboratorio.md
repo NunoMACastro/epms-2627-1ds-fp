@@ -28,18 +28,19 @@ Partidas acima da média: 2
 5. [Fase 5: Uma função sem `return` devolve `None`](#fase-5-uma-função-sem-return-devolve-none)
 6. [Fase 6: As funções que calculam devolvem, e a parte principal escreve](#fase-6-as-funções-que-calculam-devolvem-e-a-parte-principal-escreve)
 7. [Fase 7: Os argumentos passam pela ordem dos parâmetros](#fase-7-os-argumentos-passam-pela-ordem-dos-parâmetros)
-8. [Fase 8: A ordem no ficheiro: constantes, funções e parte principal](#fase-8-a-ordem-no-ficheiro-constantes-funções-e-parte-principal)
+8. [Fase 8: Uma função também pode só mostrar, ou só perguntar](#fase-8-uma-função-também-pode-só-mostrar-ou-só-perguntar)
+9. [Fase 9: A ordem no ficheiro: constantes, funções e parte principal](#fase-9-a-ordem-no-ficheiro-constantes-funções-e-parte-principal)
 
 ## O que precisas
 
-- A pasta `fp-python`, aberta no VS Code, e um terminal, que se abre no menu Terminal, com a opção New Terminal. Se não a tiveres, faz primeiro [Preparar o projeto](01-do-pseudocodigo-ao-python-laboratorio.md#preparar-o-projeto), no laboratório do tema 01.
+- A pasta `fp-python`, aberta no VS Code, e o terminal a trabalhar nela.
 - O comando que corre o Python no teu computador, `python`, `py` ou `python3`. Onde o texto diz `python`, usa o teu.
 
 ## Fase 1: Escrever uma função com `def` e `return`
 
 Crias o programa, com uma função que soma os pontos de todas as partidas. A `Função` do pseudocódigo passa a `def`, e o `devolver` passa a `return`. Rever: [Escrever uma função com `def` e `return`](../06-funcoes.md#escrever-uma-função-com-def-e-return) e [Chamar uma função: parâmetros e argumentos](../06-funcoes.md#chamar-uma-função-parâmetros-e-argumentos).
 
-1. No painel Explorer, cria um ficheiro novo, com o nome `partidas.py`, e escreve nele:
+1. Cria o ficheiro `partidas.py`:
 
    ```python
    # partidas.py: o resumo das partidas de uma semana num jogo online.
@@ -64,7 +65,7 @@ Crias o programa, com uma função que soma os pontos de todas as partidas. A `F
    print("Total da semana:", total_de_pontos(pontuacoes))
    ```
 
-2. Guarda e corre o programa:
+2. Corre o programa:
 
    ```bash
    python partidas.py
@@ -79,13 +80,13 @@ Crias o programa, com uma função que soma os pontos de todas as partidas. A `F
 
    A lista passou para o parâmetro, a função devolveu 7200, e o 7200 ficou no sítio da chamada. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-3. Confirma que o `def` sozinho não faz nada. Seleciona as três linhas abaixo do comentário `# A parte principal`. No menu Edit, escolhe a opção Toggle Line Comment, que põe um `#` no início de cada linha. Guarda e corre. O que deves ver: nada, e nenhum erro. Ninguém chamou a função. Com as três linhas ainda selecionadas, escolhe outra vez Toggle Line Comment, para tirar os `#`, e guarda.
+3. Confirma que o `def` sozinho não faz nada. Desliga com `#` as três linhas de código da parte principal e corre. O que deves ver: nada, e nenhum erro, porque ninguém chamou a função. Volta a ligar as três linhas.
+
+4. Tenta ver na parte principal uma variável da função. No fim do ficheiro, acrescenta `print(total)` e corre. O que deves ver no fim: `NameError: name 'total' is not defined`. O `total` só existe dentro da função, e o que sai dela é o valor do `return`. Apaga essa linha. Rever: [As variáveis de uma função são locais](../06-funcoes.md#as-variáveis-de-uma-função-são-locais).
 
 ### Paragem 1
 
 O `partidas.py` tem uma função documentada, e a parte principal mostra o total.
-
-Pensa antes de continuares: se escreveres `print(total)` no fim do ficheiro, o que acontece? A resposta: o programa para com `NameError`, porque o `total` só existe dentro da função. Rever: [As variáveis de uma função são locais](../06-funcoes.md#as-variáveis-de-uma-função-são-locais).
 
 ## Fase 2: Testar cada função sozinha
 
@@ -93,7 +94,7 @@ Confirmas que a função está certa antes de confiares nela. Cada teste é uma 
 
 1. Calcula de cabeça o que a função deve devolver com `[]`, com `[500]` e com `[1200, 850, 2000]`.
 
-2. Clica na linha em branco mesmo por cima do comentário `# A parte principal` e carrega em Enter. Na linha nova, escreve:
+2. Entre a função e a parte principal, acrescenta os testes, com duas linhas em branco antes e duas depois:
 
    ```python
    # Testes das funções sozinhas: o valor devolvido e o que se esperava.
@@ -102,9 +103,7 @@ Confirmas que a função está certa antes de confiares nela. Cada teste é uma 
    print(total_de_pontos([1200, 850, 2000]), "esperado: 4050")
    ```
 
-   Depois da última linha, carrega em Enter duas vezes, para ficarem duas linhas em branco antes da parte principal.
-
-3. Guarda e corre. O que deves ver:
+3. Corre. O que deves ver:
 
    ```text
    0 esperado: 0
@@ -116,7 +115,7 @@ Confirmas que a função está certa antes de confiares nela. Cada teste é uma 
 
    Nas três primeiras linhas, o devolvido bate com o esperado.
 
-4. Provoca um erro: acrescenta quatro espaços ao início da linha `return total`, para ela ficar dentro do `for`. Guarda e corre. O que deves ver no início:
+4. Provoca um erro: acrescenta quatro espaços ao início da linha `return total`, para ela ficar dentro do `for`, e corre. O que deves ver no início:
 
    ```text
    None esperado: 0
@@ -124,23 +123,21 @@ Confirmas que a função está certa antes de confiares nela. Cada teste é uma 
    1200 esperado: 4050
    ```
 
-   Não há mensagem de erro, e dois testes falham. O `return` terminou a função na primeira volta. Com a lista vazia, o ciclo não deu voltas, e a função nunca chegou ao `return`. O teste com uma só partida passou por acaso, e é por isso que se testa com os três tipos de lista.
+   Não há mensagem de erro, e dois testes falham. O `return` terminou a função na primeira volta. Com a lista vazia, o ciclo não deu voltas, e a função nunca chegou ao `return`. O teste com uma só partida passou por acaso, e é por isso que se testa com os três tipos de lista. Nem todas as listas com vários elementos apanhavam este erro. Com `[500, 0, 0]`, a primeira volta já dá 500, que é também o total.
 
-5. Tira os quatro espaços. Guarda e corre, e confirma que os três testes batem certo.
+5. Tira os quatro espaços, corre e confirma que os três testes batem certo.
 
-6. Seleciona as três linhas com `print` dos testes e escolhe Toggle Line Comment, no menu Edit, para as desligar. Guarda e corre. O que deves ver: só as duas linhas da parte principal.
+6. Desliga os três testes com `#`, com a opção Toggle Line Comment, e corre. O que deves ver: só as duas linhas da parte principal.
 
 ### Paragem 2
 
 A função `total_de_pontos` está testada, e os testes ficam no ficheiro, desligados.
 
-Pensa antes de continuares: que lista com vários elementos não apanharia o `return` dentro do ciclo? A resposta: uma em que os outros elementos são todos 0, como `[500, 0, 0]`. A função devolvia 500 na primeira volta, que é também o total.
-
 ## Fase 3: Uma função pode chamar outra
 
 Acrescentas a média por partida, que usa a função do total e o `len`. O Python faz primeiro as chamadas que estão dentro da conta. Rever: [Uma função pode chamar outra](../06-funcoes.md#uma-função-pode-chamar-outra).
 
-1. Clica na linha em branco mesmo por cima do comentário `# Testes das funções sozinhas` e carrega em Enter. Na linha nova, escreve:
+1. A seguir à `total_de_pontos`, antes dos testes, acrescenta a função nova:
 
    ```python
    def media_de_pontos(pontuacoes):
@@ -153,9 +150,7 @@ Acrescentas a média por partida, que usa a função do total e o `len`. O Pytho
        return total_de_pontos(pontuacoes) / len(pontuacoes)
    ```
 
-   Depois da última linha, carrega em Enter duas vezes, para ficarem duas linhas em branco antes dos testes.
-
-2. Põe o cursor no fim da última linha de teste e carrega em Enter. Na linha nova, escreve:
+2. Por baixo dos testes que já lá estão, acrescenta os da média:
 
    ```python
    print(media_de_pontos([500]), "esperado: 500.0")
@@ -163,7 +158,7 @@ Acrescentas a média por partida, que usa a função do total e o `len`. O Pytho
    print(media_de_pontos([1200, 850, 2000, 400, 1750, 1000]), "esperado: 1200.0")
    ```
 
-   A lista vazia não entra, porque a documentação diz que a função não a aceita. Guarda e corre. O que deves ver no início:
+   A lista vazia não entra, porque a documentação diz que a função não a aceita. Corre. O que deves ver no início:
 
    ```text
    500.0 esperado: 500.0
@@ -177,7 +172,7 @@ Acrescentas a média por partida, que usa a função do total e o `len`. O Pytho
    print(media_de_pontos([]), "esperado: erro")
    ```
 
-   Guarda e corre. O que deves ver no fim:
+   Corre. O que deves ver no fim:
 
    ```text
    Traceback (most recent call last):
@@ -192,7 +187,7 @@ Acrescentas a média por partida, que usa a função do total e o `len`. O Pytho
 
    A linha `File` de baixo diz onde o Python parou, dentro da função. A de cima diz quem a chamou. Quem lhe deu a lista vazia foi a chamada. Apaga esta linha de teste.
 
-4. Desliga os três testes da média, com Toggle Line Comment. No fim do ficheiro, acrescenta:
+4. Desliga os três testes da média. No fim do ficheiro, acrescenta:
 
    ```python
    # A média guarda-se numa variável, porque faz falta outra vez mais à frente.
@@ -200,13 +195,13 @@ Acrescentas a média por partida, que usa a função do total e o `len`. O Pytho
    print("Média por partida:", media_da_semana)
    ```
 
-   Guarda e corre. O que deves ver: `Pontos das partidas`, `Total da semana: 7200` e `Média por partida: 1200.0`.
+   Corre. O que deves ver: `Pontos das partidas`, `Total da semana: 7200` e `Média por partida: 1200.0`. O total já estava testado, e por isso, se a média desse errado, o erro só podia estar na linha nova.
 
 ### Paragem 3
 
 O programa mostra o total e a média, calculados por duas funções testadas.
 
-O ficheiro `partidas.py` completo, como deve estar agora:
+O `partidas.py` completo, nesta altura:
 
 ```python
 # partidas.py: o resumo das partidas de uma semana num jogo online.
@@ -253,13 +248,11 @@ media_da_semana = media_de_pontos(pontuacoes)
 print("Média por partida:", media_da_semana)
 ```
 
-Pensa antes de continuares: porque é que valeu a pena testar o total antes da média? A resposta: se a média desse errado, o erro só podia estar na linha nova.
-
 ## Fase 4: O `return` entrega o valor e termina a função
 
 Classificas cada partida: com 2000 pontos ou mais é excelente, de 1000 a 1999 é boa, e abaixo de 1000 é fraca. Há um `return` em cada caminho, e em cada chamada executa-se só um deles. Rever: [O `return` entrega o valor e termina a função](../06-funcoes.md#o-return-entrega-o-valor-e-termina-a-função).
 
-1. Os 2000 e os 1000 são regras do jogo, e por isso ficam em constantes. Põe o cursor no fim da linha 1 e carrega em Enter. Na linha nova, escreve:
+1. Os 2000 e os 1000 são regras do jogo, e por isso ficam em constantes. A seguir ao comentário do topo, acrescenta:
 
    ```python
    # As constantes: os pontos que separam as classificações das partidas.
@@ -267,7 +260,7 @@ Classificas cada partida: com 2000 pontos ou mais é excelente, de 1000 a 1999 �
    PONTOS_BOA = 1000
    ```
 
-2. Clica na linha em branco mesmo por cima dos testes e carrega em Enter. Na linha nova, escreve:
+2. A seguir às outras funções, antes dos testes, acrescenta:
 
    ```python
    def classificar_partida(pontos):
@@ -285,9 +278,9 @@ Classificas cada partida: com 2000 pontos ou mais é excelente, de 1000 a 1999 �
            return "fraca"
    ```
 
-   Depois da última linha, carrega em Enter duas vezes.
+   A ordem das condições conta. Uma partida de 2000 pontos também tem 1000 ou mais, e com o `PONTOS_BOA` primeiro ficava boa. O "excelente" nunca aparecia.
 
-3. Há duas fronteiras, e cada uma testa-se com o valor de baixo, o da fronteira e o de cima. Põe o cursor no fim da última linha de teste, carrega em Enter e, na linha nova, escreve:
+3. Há duas fronteiras, e cada uma testa-se com o valor de baixo, o da fronteira e o de cima. Por baixo dos outros testes, acrescenta:
 
    ```python
    print(classificar_partida(999), "esperado: fraca")
@@ -298,7 +291,7 @@ Classificas cada partida: com 2000 pontos ou mais é excelente, de 1000 a 1999 �
    print(classificar_partida(2001), "esperado: excelente")
    ```
 
-   Guarda e corre. O que deves ver no início:
+   Corre. O que deves ver no início:
 
    ```text
    fraca esperado: fraca
@@ -315,13 +308,11 @@ Classificas cada partida: com 2000 pontos ou mais é excelente, de 1000 a 1999 �
 
 A função `classificar_partida` dá o resultado certo nas duas fronteiras.
 
-Pensa antes de continuares: o que acontecia se a condição do `PONTOS_BOA` viesse primeiro? A resposta: uma partida de 2000 pontos também tem 1000 ou mais, e ficava boa. O "excelente" nunca aparecia.
-
 ## Fase 5: Uma função sem `return` devolve `None`
 
 Provocas o erro mais frequente com funções, o `return` esquecido. Os testes mostram-no, sem nenhuma mensagem de erro. Rever: [Uma função sem `return` devolve `None`](../06-funcoes.md#uma-função-sem-return-devolve-none).
 
-1. Na linha `return "boa"`, apaga a palavra `return` e o espaço, para ficar só `"boa"`, com os oito espaços. Guarda e corre. O que deves ver no início:
+1. Na linha `return "boa"`, apaga a palavra `return` e o espaço, para ficar só `"boa"`, com os oito espaços, e corre. O que deves ver no início:
 
    ```text
    fraca esperado: fraca
@@ -332,17 +323,15 @@ Provocas o erro mais frequente com funções, o `return` esquecido. Os testes mo
    excelente esperado: excelente
    ```
 
-   Nos casos de 1000 a 1999, a função passa pelo `"boa"` sem o entregar, e chega ao fim do corpo. Quando vires `None` onde esperavas um valor, procura um `return` em falta no caminho desse caso.
+   Nos casos de 1000 a 1999, a função passa pelo `"boa"` sem o entregar, e chega ao fim do corpo. Quando vires `None` onde esperavas um valor, procura um `return` em falta no caminho desse caso. Só com os testes do 999 e do 2000, não davas pelo erro, porque nenhum dos dois entra no bloco do `elif`.
 
-2. Volta a pôr `return "boa"`. Guarda e corre, e confirma os seis testes.
+2. Volta a pôr `return "boa"`, corre e confirma os seis testes.
 
-3. Desliga os seis testes da classificação, com Toggle Line Comment. Guarda.
+3. Desliga os seis testes da classificação.
 
 ### Paragem 5
 
 A função voltou a devolver um texto em todos os caminhos, e os testes dela estão desligados.
-
-Pensa antes de continuares: se só tivesses testado o 999 e o 2000, davas pelo erro? A resposta: não, porque nenhum dos dois entra no bloco do `elif`.
 
 ## Fase 6: As funções que calculam devolvem, e a parte principal escreve
 
@@ -357,7 +346,7 @@ Usas a classificação no resumo. A função devolve o texto, e é a parte princ
        print("Partida", i + 1, "teve", pontos, "pontos:", classificar_partida(pontos))
    ```
 
-   Guarda e corre. O que deves ver no fim:
+   Corre. O que deves ver no fim:
 
    ```text
    Partida 1 teve 1200 pontos: boa
@@ -368,7 +357,9 @@ Usas a classificação no resumo. A função devolve o texto, e é a parte princ
    Partida 6 teve 1000 pontos: boa
    ```
 
-2. Provoca um erro: na função, troca a linha `return "excelente"` por `print("excelente")`, com os mesmos oito espaços. Guarda e corre. O que deves ver na zona da partida 3:
+   A parte principal passou a ter uma variável `pontos`, e duas funções também têm uma. Não há problema: as das funções são locais, e só têm o mesmo nome.
+
+2. Provoca um erro: na função, troca a linha `return "excelente"` por `print("excelente")`, com os mesmos oito espaços, e corre. O que deves ver na zona da partida 3:
 
    ```text
    Partida 2 teve 850 pontos: fraca
@@ -377,13 +368,13 @@ Usas a classificação no resumo. A função devolve o texto, e é a parte princ
    Partida 4 teve 400 pontos: fraca
    ```
 
-   O texto aparece no ecrã, mas não volta para a parte principal. Volta a pôr `return "excelente"`, guarda e corre.
+   O texto aparece no ecrã, mas não volta para a parte principal. Volta a pôr `return "excelente"` e corre.
 
 ### Paragem 6
 
 Cada partida aparece com a sua classificação, dada por uma função testada.
 
-O ficheiro `partidas.py` completo, como deve estar agora:
+O `partidas.py` completo, com a classificação:
 
 ```python
 # partidas.py: o resumo das partidas de uma semana num jogo online.
@@ -458,13 +449,11 @@ for i in range(0, len(pontuacoes)):
     print("Partida", i + 1, "teve", pontos, "pontos:", classificar_partida(pontos))
 ```
 
-Pensa antes de continuares: a parte principal tem uma variável `pontos`, e duas funções também. Isto dá algum problema? A resposta: não, porque as variáveis de cada função são locais, e só têm o mesmo nome.
-
 ## Fase 7: Os argumentos passam pela ordem dos parâmetros
 
 Contas as partidas acima da média, com uma função que recebe a lista e um limite. O primeiro argumento vai para o primeiro parâmetro, e o segundo para o segundo. Rever: [Os argumentos passam pela ordem dos parâmetros](../06-funcoes.md#os-argumentos-passam-pela-ordem-dos-parâmetros).
 
-1. Como nas fases 3 e 4, a função nova fica por cima dos testes. Clica na linha em branco mesmo antes deles, carrega em Enter e escreve na linha nova:
+1. A seguir às outras funções, acrescenta:
 
    ```python
    def contar_acima(pontuacoes, limite):
@@ -481,9 +470,7 @@ Contas as partidas acima da média, com uma função que recebe a lista e um lim
        return acima
    ```
 
-   No fim, carrega em Enter duas vezes.
-
-2. Põe o cursor no fim da última linha de teste, carrega em Enter e, na linha nova, escreve estes quatro testes:
+2. Por baixo dos outros testes, acrescenta estes quatro:
 
    ```python
    print(contar_acima([], 1000), "esperado: 0")
@@ -492,7 +479,7 @@ Contas as partidas acima da média, com uma função que recebe a lista e um lim
    print(contar_acima([1200, 850, 2000], 1000), "esperado: 2")
    ```
 
-   Guarda e corre. O que deves ver no início:
+   Corre. O que deves ver no início:
 
    ```text
    0 esperado: 0
@@ -503,15 +490,15 @@ Contas as partidas acima da média, com uma função que recebe a lista e um lim
 
    O segundo confirma a documentação: uma partida igual ao limite não conta.
 
-3. Desliga os quatro testes. No fim do ficheiro, encostada à margem, acrescenta esta linha:
+3. Desliga os quatro testes. No fim do ficheiro, fora do ciclo, acrescenta esta linha:
 
    ```python
    print("Partidas acima da média:", contar_acima(pontuacoes, media_da_semana))
    ```
 
-   Guarda e corre. O que deves ver no fim: `Partidas acima da média: 2`. A partida 1, com 1200, é igual à média e não conta.
+   Corre. O que deves ver no fim: `Partidas acima da média: 2`. A partida 1, com 1200, é igual à média e não conta.
 
-4. Provoca um erro: nessa linha, troca a ordem, para ficar `contar_acima(media_da_semana, pontuacoes)`. Guarda e corre. O que deves ver no fim:
+4. Provoca um erro: nessa linha, troca a ordem, para ficar `contar_acima(media_da_semana, pontuacoes)`, e corre. O que deves ver no fim:
 
    ```text
    Traceback (most recent call last):
@@ -524,19 +511,52 @@ Contas as partidas acima da média, com uma função que recebe a lista e um lim
    TypeError: 'float' object is not iterable
    ```
 
-   O parâmetro `pontuacoes` recebeu a média, e o `for` não consegue percorrer um número. A causa está na ordem dos argumentos, na linha `File` de cima. Volta a pôr `contar_acima(pontuacoes, media_da_semana)`, guarda e corre.
+   O parâmetro `pontuacoes` recebeu a média, e o `for` não consegue percorrer um número. A causa está na ordem dos argumentos, na linha `File` de cima. Volta a pôr `contar_acima(pontuacoes, media_da_semana)` e corre.
 
 ### Paragem 7
 
 O programa mostra as dez linhas de "O que vais construir".
 
-Pensa antes de continuares: e se os dois parâmetros fossem números, como no `preco_com_desconto` do guia? A resposta: o Python não dava erro nenhum, e só um teste mostrava o resultado errado.
+## Fase 8: Uma função também pode só mostrar, ou só perguntar
 
-## Fase 8: A ordem no ficheiro: constantes, funções e parte principal
+Passas para uma função o ciclo que escreve as partidas, sem mudar o que aparece no ecrã. Rever: [Uma função também pode só mostrar, ou só perguntar](../06-funcoes.md#uma-função-também-pode-só-mostrar-ou-só-perguntar).
+
+1. A seguir às outras funções, acrescenta:
+
+   ```python
+   def mostrar_partidas(pontuacoes):
+       """Mostra os pontos e a classificação de cada partida, uma por linha.
+
+       Recebe a lista com os pontos de cada partida. Não devolve nada:
+       só escreve no ecrã.
+       """
+       for i in range(0, len(pontuacoes)):
+           pontos = pontuacoes[i]
+           # O i + 1 faz com que a partida de índice 0 seja, para as pessoas, a partida 1.
+           print("Partida", i + 1, "teve", pontos, "pontos:", classificar_partida(pontos))
+   ```
+
+2. Na parte principal, apaga as quatro linhas do ciclo, do `for` até ao `print`, e escreve no lugar delas:
+
+   ```python
+   mostrar_partidas(pontuacoes)
+   ```
+
+   Corre. O que deves ver: as mesmas dez linhas de antes.
+
+3. Troca essa linha por `print(mostrar_partidas(pontuacoes))` e corre. A seguir às partidas, aparece uma linha com `None`. A função só escreve no ecrã, e o `print` de fora mostrou o que ela devolveu, que é nada. Volta a pôr `mostrar_partidas(pontuacoes)`.
+
+   Esta função não leva linha de teste, porque não há valor para comparar. Confirma-se a olhar para o ecrã.
+
+### Paragem 8
+
+A parte principal tem uma linha por cada parte do resumo, e o ecrã ficou igual.
+
+## Fase 9: A ordem no ficheiro: constantes, funções e parte principal
 
 Vês porque é que as funções ficam antes da parte principal. É a linha do `def` que cria a função, e o Python lê o ficheiro de cima para baixo. Rever: [A ordem no ficheiro: constantes, funções e parte principal](../06-funcoes.md#a-ordem-no-ficheiro-constantes-funções-e-parte-principal).
 
-1. Provoca um erro: seleciona desde o comentário `# A parte principal` até à última linha do ficheiro, e corta com Ctrl+X, ou Cmd+X no macOS. Clica na primeira linha em branco a seguir a `PONTOS_BOA = 1000` e cola com Ctrl+V, ou Cmd+V. Guarda e corre. O que deves ver:
+1. Provoca um erro: corta a parte principal toda, desde o comentário `# A parte principal`, e cola-a a seguir à linha `PONTOS_BOA = 1000`, antes das funções. Corre. O que deves ver:
 
    ```text
    Pontos das partidas: [1200, 850, 2000, 400, 1750, 1000]
@@ -549,13 +569,26 @@ Vês porque é que as funções ficam antes da parte principal. É a linha do `d
 
    A função está escrita no ficheiro, mas o Python ainda não chegou ao `def` dela.
 
-2. Desfaz a alteração com Ctrl+Z, ou Cmd+Z, até a parte principal voltar ao fim do ficheiro. Guarda e corre, e confirma que o resumo completo volta a aparecer.
+2. Desfaz a alteração, até a parte principal voltar ao fim do ficheiro. Corre e confirma que o resumo completo volta a aparecer.
 
-### Paragem 8
+3. Muda a lista para `[2500, 900]`, com uma semana de duas partidas. Calcula de cabeça o total, a média, a classificação de cada partida e quantas ficam acima da média, e corre. O que deves ver:
+
+   ```text
+   Pontos das partidas: [2500, 900]
+   Total da semana: 3400
+   Média por partida: 1700.0
+   Partida 1 teve 2500 pontos: excelente
+   Partida 2 teve 900 pontos: fraca
+   Partidas acima da média: 1
+   ```
+
+   As funções serviram para outra lista, sem mudares nenhuma. Volta a pôr as seis partidas.
+
+### Paragem 9
 
 O `partidas.py` está completo e arrumado, com as funções testadas.
 
-O ficheiro `partidas.py` completo, como deve estar no fim:
+O `partidas.py` completo, como fica no fim:
 
 ```python
 # partidas.py: o resumo das partidas de uma semana num jogo online.
@@ -616,6 +649,18 @@ def contar_acima(pontuacoes, limite):
     return acima
 
 
+def mostrar_partidas(pontuacoes):
+    """Mostra os pontos e a classificação de cada partida, uma por linha.
+
+    Recebe a lista com os pontos de cada partida. Não devolve nada:
+    só escreve no ecrã.
+    """
+    for i in range(0, len(pontuacoes)):
+        pontos = pontuacoes[i]
+        # O i + 1 faz com que a partida de índice 0 seja, para as pessoas, a partida 1.
+        print("Partida", i + 1, "teve", pontos, "pontos:", classificar_partida(pontos))
+
+
 # Testes das funções sozinhas: o valor devolvido e o que se esperava.
 # print(total_de_pontos([]), "esperado: 0")
 # print(total_de_pontos([500]), "esperado: 500")
@@ -642,20 +687,16 @@ print("Total da semana:", total_de_pontos(pontuacoes))
 # A média guarda-se numa variável, porque faz falta outra vez mais à frente.
 media_da_semana = media_de_pontos(pontuacoes)
 print("Média por partida:", media_da_semana)
-for i in range(0, len(pontuacoes)):
-    pontos = pontuacoes[i]
-    # O i + 1 faz com que a partida de índice 0 seja, para as pessoas, a partida 1.
-    print("Partida", i + 1, "teve", pontos, "pontos:", classificar_partida(pontos))
+mostrar_partidas(pontuacoes)
 print("Partidas acima da média:", contar_acima(pontuacoes, media_da_semana))
 ```
-
-Pensa antes de continuares: se mudares a lista para `[2500, 900]`, o que esperas que o programa escreva? Calcula de cabeça e experimenta. A resposta: o total é 3400 e a média é 1700.0. A partida 1 é excelente, a 2 é fraca, e só uma fica acima da média. Volta a pôr a lista das seis partidas.
 
 ## Se alguma coisa falhar
 
 1. Guardaste o ficheiro? O Python corre o que está no disco, e não o que vês no ecrã.
 2. Estás na pasta certa? No terminal, o texto antes do cursor tem de ter `fp-python` no fim, antes do `>` ou do `%`.
 3. Desfizeste o que mudaste para experimentar? Antes de passares à fase seguinte, o programa tem de voltar a dar o resultado certo.
+4. Não tens a pasta `fp-python`, ou não te lembras de como se cria um ficheiro ou se abre o terminal ou a consola? Vê [Preparar o projeto](01-do-pseudocodigo-ao-python-laboratorio.md#preparar-o-projeto) e as fases 1 e 2 do laboratório 01.
 
 ### `NameError: name '...' is not defined`, com o nome de uma função
 
@@ -683,11 +724,11 @@ A linha a seguir ao cabeçalho do `def` ficou encostada à margem. A documentaç
 
 ### As linhas de teste continuam a aparecer no ecrã
 
-Falta o `#` no início de alguma linha de teste. Seleciona as linhas com `print` que ainda estão ligadas e escolhe Toggle Line Comment, no menu Edit.
+Falta o `#` no início de alguma linha de teste. Desliga as que ainda estão ligadas.
 
 ## Desafios
 
-Faz cada desafio num ficheiro novo, como `desafio_1.py`, com o código do programa copiado para lá. Cada função nova leva documentação e é testada sozinha antes de ser usada.
+Faz cada desafio num ficheiro novo, como `partidas_desafio_1.py`, com o código do programa copiado para lá. Cada função nova leva documentação e é testada sozinha antes de ser usada.
 
 1. Escreve a função `melhor_partida(pontuacoes)`, que devolve a posição, o índice, da partida com mais pontos. Se houver várias com o máximo, devolve a primeira. Pensa no que acontece com a lista vazia e escreve-o na documentação. A parte principal escreve uma linha como `Melhor partida: a 3 com 2000 pontos`. Pista: guarda a posição do maior até agora e compara cada partida com a que está nessa posição.
 2. Escreve a função `contar_classificacao(pontuacoes, classificacao)`, que conta quantas partidas têm a classificação dada, como `"boa"`. A parte principal escreve quantas partidas excelentes, boas e fracas houve. Pista: uma função pode chamar outra dentro de um ciclo.
@@ -696,8 +737,8 @@ Faz cada desafio num ficheiro novo, como `desafio_1.py`, com o código do progra
 ## Antes de terminares
 
 - [ ] O `partidas.py` mostra o ecrã completo de "O que vais construir".
-- [ ] As quatro funções têm documentação, com o que recebem e o que devolvem.
-- [ ] As linhas de teste das quatro funções estão no ficheiro, desligadas com `#`.
-- [ ] Nenhuma função tem um `print`.
+- [ ] As cinco funções têm documentação, com o que recebem e o que devolvem.
+- [ ] As linhas de teste das quatro funções que calculam estão no ficheiro, desligadas com `#`.
+- [ ] Das cinco funções, só a `mostrar_partidas` tem um `print`.
 
 ![Rodapé](../../imagens/rodape.png)

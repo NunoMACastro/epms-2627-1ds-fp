@@ -2,28 +2,21 @@
 
 # Funções
 
-Neste guia, passas para Python, com `def` e `return`, as funções que já escrevias em pseudocódigo, e testas cada função sozinha antes de a usar. A forma de pensar é a da algoritmia. O que é novo é a forma de escrever, a documentação e o computador a confirmar as contas.
+Neste guia, passas para Python, com `def` e `return`, as funções que já escrevias em pseudocódigo. Na primeira parte, escreves uma função, com a sua documentação, e confirmas que está certa antes de a usares. Na segunda, vês o que entra e o que sai de uma função, e como se arruma um programa com várias.
 
-Usa as funções da algoritmia e as listas do tema 05. Rever: [Escrever uma função](../01-algoritmos/05-funcoes-e-modelo-integrado.md#escrever-uma-função), [Chamar uma função](../01-algoritmos/05-funcoes-e-modelo-integrado.md#chamar-uma-função), [`devolver`](../01-algoritmos/05-funcoes-e-modelo-integrado.md#devolver) e [Percorrer a lista pelo valor, com `for`](05-listas.md#percorrer-a-lista-pelo-valor-com-for). Para praticar: [laboratório](laboratorios/06-funcoes-laboratorio.md) e [ficha de exercícios](exercicios/06-funcoes-exercicios.md).
+Usas as funções da algoritmia e as listas do tema 05. Rever: [Escrever uma função](../01-algoritmos/05-funcoes-e-modelo-integrado.md#escrever-uma-função), [Chamar uma função](../01-algoritmos/05-funcoes-e-modelo-integrado.md#chamar-uma-função), [`devolver`](../01-algoritmos/05-funcoes-e-modelo-integrado.md#devolver) e [Percorrer a lista pelo valor, com `for`](05-listas.md#percorrer-a-lista-pelo-valor-com-for). Para praticar: [laboratório](laboratorios/06-funcoes-laboratorio.md) e [ficha de exercícios](exercicios/06-funcoes-exercicios.md).
 
 ## Neste guia
 
-1. [Escrever uma função com `def` e `return`](#escrever-uma-função-com-def-e-return)
-2. [Chamar uma função: parâmetros e argumentos](#chamar-uma-função-parâmetros-e-argumentos)
-3. [A documentação diz o que a função recebe e devolve](#a-documentação-diz-o-que-a-função-recebe-e-devolve)
-4. [Testar cada função sozinha](#testar-cada-função-sozinha)
-5. [Uma função pode chamar outra](#uma-função-pode-chamar-outra)
-6. [O `return` entrega o valor e termina a função](#o-return-entrega-o-valor-e-termina-a-função)
-7. [Os argumentos passam pela ordem dos parâmetros](#os-argumentos-passam-pela-ordem-dos-parâmetros)
-8. [As variáveis de uma função são locais](#as-variáveis-de-uma-função-são-locais)
-9. [Uma função sem `return` devolve `None`](#uma-função-sem-return-devolve-none)
-10. [As funções que calculam devolvem, e a parte principal escreve](#as-funções-que-calculam-devolvem-e-a-parte-principal-escreve)
-11. [A ordem no ficheiro: constantes, funções e parte principal](#a-ordem-no-ficheiro-constantes-funções-e-parte-principal)
-12. [Exemplo guiado: o resumo das notas de um teste](#exemplo-guiado-o-resumo-das-notas-de-um-teste)
+1. [Parte 1: Escrever, chamar e testar uma função](#parte-1-escrever-chamar-e-testar-uma-função)
+2. [Parte 2: O que entra, o que sai e a ordem no ficheiro](#parte-2-o-que-entra-o-que-sai-e-a-ordem-no-ficheiro)
+3. [Exemplo guiado: o resumo das notas de um teste](#exemplo-guiado-o-resumo-das-notas-de-um-teste)
 
-## Escrever uma função com `def` e `return`
+## Parte 1: Escrever, chamar e testar uma função
 
-Com a mesma conta em dois sítios do programa, trabalhas a dobrar, e um erro tem de ser corrigido nos dois. Uma função escreve a conta uma vez, com um nome, e cada uso passa a ser uma chamada. O pseudocódigo passa para Python quase palavra a palavra:
+### Escrever uma função com `def` e `return`
+
+Com a mesma conta em dois sítios do programa, trabalhas a dobrar, e um erro tem de ser corrigido nos dois. Numa função, escreves a conta uma só vez e dás-lhe um nome. Sempre que precisas dela, chamas a função. O pseudocódigo passa para Python quase palavra a palavra:
 
 | Pseudocódigo | Python |
 | --- | --- |
@@ -80,7 +73,7 @@ print("Média do Rui:", media(pontos_rui))
 
 Aparecem `Média da Ana: 11.0` e `Média do Rui: 10.0`. O ciclo está escrito uma só vez. Para um terceiro jogador, basta outra chamada, e um erro na conta corrige-se num sítio só.
 
-## Chamar uma função: parâmetros e argumentos
+### Chamar uma função: parâmetros e argumentos
 
 Como na algoritmia, os parâmetros são os nomes que estão no cabeçalho, como `comprimento` e `largura`. Os argumentos são os valores que se escrevem na chamada, como o 3 e o 2. Uma chamada executa-se em quatro fases. Em `area = area_retangulo(3, 2)`, são estas:
 
@@ -89,11 +82,19 @@ Como na algoritmia, os parâmetros são os nomes que estão no cabeçalho, como 
 3. O `return comprimento * largura` calcula 6 e termina a função.
 4. O programa volta à linha da chamada, e a chamada é trocada pelo 6: a linha passa a ser `area = 6`.
 
+```mermaid
+graph LR
+    P["parte principal<br>area = area_retangulo(3, 2)"] -- "1. o 3 e o 2 entram<br>em comprimento e largura" --> F["2. area_retangulo<br>executa o corpo"]
+    F -- "3. o return entrega o 6" --> P
+```
+
+O valor só sai da função pelo `return`, e volta sempre ao sítio de onde ela foi chamada.
+
 Por causa da fase 4, uma chamada pode aparecer onde caberia um valor: numa atribuição, numa conta, num `print` ou numa condição. Já o fazias com o `len` e o `abs`. As funções que escreves usam-se da mesma maneira.
 
-Os argumentos podem ser valores, variáveis ou contas, e o nome de uma variável não tem de ser igual ao do parâmetro. Em `media(pontos_ana)`, a lista passa para o parâmetro `valores`, e dentro da função só existe o nome `valores`.
+Os argumentos podem ser valores, variáveis ou contas, e o nome de uma variável não tem de ser igual ao do parâmetro. Em `media(pontos_ana)`, a lista passa para o parâmetro `valores`, e, dentro da função, é com o nome `valores` que a usas.
 
-## A documentação diz o que a função recebe e devolve
+### A documentação diz o que a função recebe e devolve
 
 Quem usa uma função precisa de saber o que ela faz, que valores lhe dar e o que ela devolve. Em Python, isso escreve-se logo por baixo do cabeçalho, entre aspas triplas. A esse texto chama-se **docstring**, do inglês *documentation string*, texto de documentação. Nas aulas, tem sempre esta forma:
 
@@ -105,9 +106,9 @@ Quem usa uma função precisa de saber o que ela faz, que valores lhe dar e o qu
 
 A documentação da `media` avisa que a lista tem de ter pelo menos um número. Com a lista vazia, a conta seria 0 a dividir por 0.
 
-Um comentário, com `#`, explica uma linha a quem lê o código. A documentação explica a função inteira a quem a vai usar, e por isso fica indentada, como o corpo. "Faz a conta" não serve. Um colega que só leia a documentação tem de conseguir escrever uma chamada certa e prever o resultado. Nos exemplos com erros deste guia, as funções têm só a primeira linha da documentação, para o erro se ver melhor.
+Um comentário, com `#`, explica uma linha a quem lê o código. A documentação explica a função inteira a quem a vai usar. Faz parte da função, e por isso fica indentada, como o corpo. "Faz a conta" não serve. Um colega que só leia a documentação tem de conseguir escrever uma chamada certa e prever o resultado. Nos exemplos com erros deste guia, as funções têm só a primeira linha da documentação, para o erro se ver melhor.
 
-## Testar cada função sozinha
+### Testar cada função sozinha
 
 Um programa com três funções e uma parte principal pode falhar em quatro sítios. Testar cada função sozinha, antes de a usar, diz-te onde procurar. Chamas a função com valores escolhidos e comparas o que ela devolve com o que calculaste à mão.
 
@@ -144,11 +145,11 @@ O resultado é este:
 
 Cada linha mostra o devolvido e o esperado, lado a lado. Quando todas batem certo, a função está pronta a usar, e escreve-se a parte principal.
 
-As linhas de teste guardam-se para quando mudares a função. Desligam-se com um `#` no início de cada uma. No VS Code, selecionas as linhas e escolhes a opção Toggle Line Comment, no menu Edit. Essa opção põe ou tira o `#` de todas ao mesmo tempo.
+As linhas de teste guardam-se para quando mudares a função. Desligam-se com um `#` no início de cada uma, com a opção Toggle Line Comment do VS Code.
 
 Quando uma linha não bate certo, ou a função está errada, ou o esperado foi mal calculado. Refaz a conta à mão. Se estiver certa, procura o erro dentro da função, com a rotina de depuração e o caso que falhou.
 
-## Uma função pode chamar outra
+### Uma função pode chamar outra
 
 Para fazer uma chamada, o Python calcula primeiro os argumentos. Se um argumento for outra chamada, faz essa primeiro. Antes de leres o resultado, faz de cabeça as contas das duas últimas linhas, de dentro para fora.
 
@@ -230,7 +231,7 @@ ZeroDivisionError: division by zero
 
 Lê-se de baixo para cima. A linha `File` de baixo diz onde o Python parou, dentro da `media`. A de cima, com `in <module>`, diz quem chamou a função, a linha 23, na parte principal. O erro vê-se na função, mas a causa está na chamada, que lhe deu uma lista que ela não aceita.
 
-## O `return` entrega o valor e termina a função
+### O `return` entrega o valor e termina a função
 
 O `return` faz duas coisas: entrega o valor e termina a função. As linhas que estiverem por baixo dele, no mesmo caminho, já não se executam. Por isso, uma função pode ter vários `return`, um em cada caminho de um `if`.
 
@@ -280,7 +281,45 @@ print(pode_jogar(13), "esperado: True")
 
 As três linhas batem certo. A condição já dá `True` ou `False`, e por isso a função devolve-a diretamente, sem `if`. O 12 é o caso que mais interessa, porque apanha um `>` escrito no lugar do `>=`. Uma chamada destas usa-se no sítio de uma condição, como em `if pode_jogar(idade):`.
 
-## Os argumentos passam pela ordem dos parâmetros
+Com uma lista, o `return` pode estar dentro do ciclo, para parar logo que se sabe a resposta. No tema 05, usaste uma bandeira para saber se houve algum nível com mais de 20 moedas, e viste o `break`, que para a pesquisa. Numa função, o `return` faz o trabalho dos dois.
+
+```python
+# nivel_rico_testes.py: diz se houve algum nível com mais de 20 moedas, com uma função.
+LIMITE = 20
+
+
+def tem_nivel_rico(moedas):
+    """Diz se algum nível passou das 20 moedas.
+
+    Recebe a lista com as moedas de cada nível, ints. Devolve True se
+    algum tiver mais de 20, e False se não. Com a lista vazia, devolve False.
+    """
+    for quantidade in moedas:
+        if quantidade > LIMITE:
+            return True
+    # Só aqui se sabe que não houve nenhum: a lista já foi toda vista.
+    return False
+
+
+# Testes da função sozinha: o valor devolvido e o que se esperava.
+print(tem_nivel_rico([15, 8, 22, 0, 25]), "esperado: True")
+print(tem_nivel_rico([15, 8]), "esperado: False")
+print(tem_nivel_rico([]), "esperado: False")
+```
+
+As três linhas batem certo. Em cada chamada, a função acaba num sítio diferente:
+
+| Lista | O que o ciclo vê | Onde acaba |
+| --- | --- | --- |
+| `[15, 8, 22, 0, 25]` | 15, 8 e 22 | no `return True`, na 3.ª volta; o 0 e o 25 já não se veem |
+| `[15, 8]` | 15 e 8 | no `return False`, depois do ciclo |
+| `[]` | nada, porque o ciclo não dá voltas | no `return False` |
+
+O `return False` fica fora do ciclo, com quatro espaços. Se estivesse num `else`, dentro do ciclo, a função acabava logo no 15, sem ver o 22.
+
+## Parte 2: O que entra, o que sai e a ordem no ficheiro
+
+### Os argumentos passam pela ordem dos parâmetros
 
 O primeiro argumento vai para o primeiro parâmetro, e o segundo para o segundo, sejam quais forem os nomes. Esta função calcula o preço de um jogo depois de um desconto.
 
@@ -303,7 +342,7 @@ print(preco_com_desconto(10, 50))
 
 Aparecem `45.0` e `5.0`. Na primeira chamada, a função tira 10% a 50 euros. Na segunda, tira 50% a 10 euros. As duas contas são possíveis, e por isso o Python não avisa. Antes de escreveres uma chamada, confirma a ordem no cabeçalho ou na documentação.
 
-## As variáveis de uma função são locais
+### As variáveis de uma função são locais
 
 Pode haver uma variável com o mesmo nome dentro de uma função e na parte principal.
 
@@ -328,13 +367,30 @@ print("Resultado da soma:", resultado)
 print("O total da parte principal:", total)
 ```
 
-Aparecem 50 e 100. São duas variáveis diferentes, com o mesmo nome, em sítios diferentes. Os parâmetros e as variáveis que nascem dentro de uma função são as suas variáveis locais. Nascem em cada chamada e desaparecem quando a função acaba.
+Aparecem 50 e 100. São duas variáveis diferentes, com o mesmo nome, em sítios diferentes:
+
+```mermaid
+graph LR
+    subgraph funcao["soma, enquanto a chamada dura"]
+        N["numeros: 20 e 30"]
+        T2["total: 50"]
+    end
+    subgraph principal["parte principal"]
+        R["resultado: 50"]
+        T1["total: 100"]
+    end
+    T2 -- "return" --> R
+```
+
+O `return` leva o 50 para o `resultado`, e ninguém toca no `total` da parte principal.
+
+Os parâmetros e as variáveis que nascem dentro de uma função são as suas variáveis locais. Nascem em cada chamada e desaparecem quando a função acaba.
 
 Uma variável local não se vê fora da função. Com `print(numero)` na parte principal, o programa para com `NameError: name 'numero' is not defined`. O que sai da função é só o valor do `return`, e guarda-se onde a chamada está, como em `resultado = soma([20, 30])`.
 
 Nas aulas, uma função só usa os seus parâmetros, as suas variáveis locais, as constantes e outras funções. O Python deixa-a ler uma variável da parte principal, mas assim ela deixa de se poder testar sozinha.
 
-## Uma função sem `return` devolve `None`
+### Uma função sem `return` devolve `None`
 
 Um erro frequente é a função que calcula, mas não devolve.
 
@@ -367,7 +423,7 @@ A função calcula 6, mas chega ao fim do corpo sem entregar nada. Nesse caso, o
 
 Quando vires `None` no ecrã, onde esperavas um valor, ou uma mensagem com `NoneType`, procura uma função que não chegou a um `return`. A linha apontada é a da conta, mas a causa está na função. A correção é acrescentar `return resultado` no fim do corpo.
 
-## As funções que calculam devolvem, e a parte principal escreve
+### As funções que calculam devolvem, e a parte principal escreve
 
 Uma função que escreve o resultado com `print`, em vez de o devolver, parece certa, mas não entrega nada.
 
@@ -383,27 +439,69 @@ def media(valores):
     print("Média:", total / len(valores))
 
 
-media_do_teste = media([12, 15, 9])
-if media_do_teste >= 10:
-    print("A turma passou")
+media_da_semana = media([1200, 850, 950])
+if media_da_semana >= 1000:
+    print("Boa semana")
 ```
 
-O resultado é este:
-
-```text
-Média: 12.0
-Traceback (most recent call last):
-  File "C:\Users\aluno\Documents\fp-python\escreve.py", line 13, in <module>
-    if media_do_teste >= 10:
-       ^^^^^^^^^^^^^^^^^^^^
-TypeError: '>=' not supported between instances of 'NoneType' and 'int'
-```
-
-A média aparece no ecrã, mas o valor não volta para a parte principal. A função devolve `None`, e a comparação não se consegue fazer. O `print` dá lugar a `return total / len(valores)`.
+Aparece `Média: 1000.0`, e a seguir o programa para, na linha do `if`, com `TypeError: '>=' not supported between instances of 'NoneType' and 'int'`. A média aparece no ecrã, mas o valor não volta para a parte principal. A função devolve `None`, e a comparação não se consegue fazer. O `print` dá lugar a `return total / len(valores)`.
 
 É a regra da algoritmia: as funções que calculam devolvem, e quem escreve no ecrã é a parte principal. Uma função que devolve serve para escrever, comparar ou fazer outra conta. Pela mesma razão, uma função que calcula não lê do teclado. É a parte principal que pergunta, com o `input`, e passa o valor como argumento.
 
-## A ordem no ficheiro: constantes, funções e parte principal
+### Uma função também pode só mostrar, ou só perguntar
+
+Nem todas as funções calculam. A tabela das moedas, do tema 05, mostra-se com um ciclo, e pedir um número que sirva leva outro. Com os dois ciclos na parte principal, custa a ver o que o programa faz. Cada um pode ir para uma função:
+
+```python
+# escolher_amigo.py: mostra as moedas de três amigos e deixa escolher um.
+
+
+def mostrar_moedas(tabela):
+    """Mostra as moedas de cada amigo, uma linha por amigo.
+
+    Recebe a tabela das moedas, uma lista de listas de ints.
+    Não devolve nada: só escreve no ecrã.
+    """
+    for i in range(0, len(tabela)):
+        print("Amigo", i + 1, "apanhou", tabela[i])
+
+
+def pedir_amigo(quantos):
+    """Pede o número de um amigo até ele existir.
+
+    Recebe quantos amigos há, um int. Devolve o número escolhido,
+    um int de 1 até esse valor.
+    """
+    numero = int(input("Que amigo? "))
+    while numero < 1 or numero > quantos:
+        print("Esse amigo não existe.")
+        numero = int(input("Que amigo? "))
+    return numero
+
+
+moedas_amigos = [[15, 8, 22], [10, 12, 18], [20, 3, 25]]
+mostrar_moedas(moedas_amigos)
+escolhido = pedir_amigo(len(moedas_amigos))
+print("Escolheste o amigo", escolhido)
+```
+
+Com `5` e depois `2`, o ecrã fica assim:
+
+```text
+Amigo 1 apanhou [15, 8, 22]
+Amigo 2 apanhou [10, 12, 18]
+Amigo 3 apanhou [20, 3, 25]
+Que amigo? 5
+Esse amigo não existe.
+Que amigo? 2
+Escolheste o amigo 2
+```
+
+A `mostrar_moedas` chama-se sozinha numa linha, sem guardar nada. Também devolve `None`, mas aqui não é um erro, porque ninguém esperava um valor. A `pedir_amigo` pergunta e devolve a resposta já confirmada.
+
+O que não se mistura são os papéis. Uma função que calcula ou verifica devolve, e não escreve nem pergunta: só assim se testa com linhas de teste. Uma função que só mostra ou só pergunta diz isso na documentação, e experimenta-se a correr o programa.
+
+### A ordem no ficheiro: constantes, funções e parte principal
 
 Um script com funções arruma-se sempre por esta ordem:
 
@@ -591,7 +689,7 @@ Com as funções, traduziste para Python tudo o que a algoritmia deu.
 
 ### O `return` dentro do ciclo
 
-Com o `return` indentado oito espaços, dentro do `for`, a função termina na primeira volta, sem nenhuma mensagem. Na `contar_positivas`, `[14, 9, 17]` dá 1 em vez de 2, e a lista vazia dá `None`. O `return` fica com quatro espaços, alinhado com o `for`.
+Uma função que conta ou soma só sabe o resultado depois de ver a lista toda. Com o `return` indentado oito espaços, dentro do `for`, termina na primeira volta, sem nenhuma mensagem. Na `contar_positivas`, `[14, 9, 17]` dá 1 em vez de 2, e a lista vazia dá `None`. O `return` fica com quatro espaços, alinhado com o `for`.
 
 ### A chamada sem parênteses
 

@@ -2,9 +2,9 @@
 
 # Dados e interação
 
-Neste guia, os teus programas passam a guardar valores com um nome, a fazer contas e a ler o que a pessoa escreve no teclado. É o que fizeste no guia 02 da algoritmia, agora em Python. Ainda não há decisões nem repetições: cada linha executa-se uma vez, de cima para baixo.
+Neste guia, os teus programas passam a guardar valores com um nome, a fazer contas e a ler o que a pessoa escreve no teclado. As ideias são as do guia 02 da algoritmia. São novos os nomes com traço baixo, a divisão que dá sempre um `float` e as funções que já vêm com o Python. Também é nova a conversão do que se lê do teclado.
 
-Usa o pseudocódigo da algoritmia e o `print` do tema 01. Rever: [Atribuição](../01-algoritmos/02-estado-sequencia-representacoes.md#atribuição-dar-um-valor-não-é-perguntar-se-é-igual), [Operadores aritméticos](../01-algoritmos/02-estado-sequencia-representacoes.md#operadores-aritméticos), [Chamar uma função](../01-algoritmos/05-funcoes-e-modelo-integrado.md#chamar-uma-função) e [Escrever no ecrã com `print`](01-do-pseudocodigo-ao-python.md#escrever-no-ecrã-com-print). Para praticar: [laboratório](laboratorios/02-dados-e-interacao-laboratorio.md) e [ficha de exercícios](exercicios/02-dados-e-interacao-exercicios.md).
+Usas o pseudocódigo da algoritmia e o `print` do tema 01. Rever: [Atribuição](../01-algoritmos/02-estado-sequencia-representacoes.md#atribuição-dar-um-valor-não-é-perguntar-se-é-igual), [Operadores aritméticos](../01-algoritmos/02-estado-sequencia-representacoes.md#operadores-aritméticos), [Chamar uma função](../01-algoritmos/05-funcoes-e-modelo-integrado.md#chamar-uma-função) e [Escrever no ecrã com `print`](01-do-pseudocodigo-ao-python.md#escrever-no-ecrã-com-print). Para praticar: [laboratório](laboratorios/02-dados-e-interacao-laboratorio.md) e [ficha de exercícios](exercicios/02-dados-e-interacao-exercicios.md).
 
 ## Neste guia
 
@@ -19,17 +19,9 @@ Usa o pseudocódigo da algoritmia e o `print` do tema 01. Rever: [Atribuição](
 
 ### Uma variável guarda um valor com um nome
 
-No tema 01, um programa que escrevesse "Passaram 2 horas" tinha o 2 escrito no próprio `print`. Para mostrar outro número, era preciso mudar essa linha. Falta um sítio onde guardar o valor, com um nome, para o usar onde for preciso.
+Em Python, uma variável escreve-se sem o tipo à frente. O `int horas = 2` do pseudocódigo passa a `horas = 2`, e continua a ler-se "horas recebe 2". A variável nasce na primeira linha que lhe dá um valor. Rever: [Uma variável é uma caixa com etiqueta](../01-algoritmos/02-estado-sequencia-representacoes.md#uma-variável-é-uma-caixa-com-etiqueta).
 
-Esse sítio é a variável que conheces da algoritmia. Em Python, escreve-se sem o tipo à frente: o `int horas = 2` do pseudocódigo passa a ser só o nome, o `=` e o valor.
-
-```python
-horas = 2
-```
-
-O `=` é a atribuição, como no pseudocódigo: guarda o valor da direita na variável da esquerda. Lê-se "horas recebe 2". A variável nasce nesta linha, a primeira que lhe dá um valor.
-
-Para usar o valor, escreve-se o nome, sem aspas. Com aspas, é um texto, e aparece a palavra.
+Para usar o valor, escreve-se o nome, sem aspas:
 
 ```python
 # horas.py: o mesmo nome, com aspas e sem aspas.
@@ -45,9 +37,9 @@ horas
 Passaram 2 horas
 ```
 
-O primeiro `print` recebe um texto e escreve a palavra. O segundo recebe o nome da variável e escreve o valor dela. O terceiro recebe três valores, dois textos e a variável, e o `print` põe um espaço entre eles. Por isso, os espaços que no pseudocódigo escrevias dentro das aspas aqui não se escrevem.
+Com aspas, é um texto, e aparece a palavra. Sem aspas, aparece o valor da variável. No terceiro `print`, há três valores, e o Python põe um espaço entre eles. Os espaços que no pseudocódigo escrevias dentro das aspas aqui não se escrevem.
 
-Uma variável não se pode usar antes da linha onde nasce. O Python lê o programa de cima para baixo e, nessa linha, ainda não conhece o nome.
+O erro típico é usar uma variável antes da linha onde ela nasce:
 
 ```python
 # antes.py: usa uma variável antes da linha onde ela nasce.
@@ -67,9 +59,7 @@ A última linha quer dizer "erro de nome: o nome 'pontos' não está definido". 
 
 ### Atribuir outra vez apaga o valor antigo
 
-Num jogo, as moedas de um jogador mudam a toda a hora: apanha um baú e ganha, compra um escudo e gasta. O programa tem de mudar o valor da mesma variável muitas vezes.
-
-Muda-se com outra atribuição, com o mesmo nome à esquerda. Como no pseudocódigo, faz-se em duas fases. Primeiro calcula-se o lado direito, com os valores que as variáveis têm nesse momento. Depois guarda-se o resultado na variável, e o valor antigo perde-se.
+Como no pseudocódigo, uma atribuição calcula primeiro o lado direito, com os valores que as variáveis têm nesse momento. Depois guarda o resultado, e o valor antigo perde-se. Rever: [Atribuição](../01-algoritmos/02-estado-sequencia-representacoes.md#atribuição-dar-um-valor-não-é-perguntar-se-é-igual).
 
 ```python
 # moedas.py: as moedas de um jogador ao longo de um nível.
@@ -87,35 +77,18 @@ Depois do baú: 65
 Depois de comprar um escudo: 35
 ```
 
-A tabela de trace mostra porquê. Cada linha é uma instrução executada, com o valor de `moedas` depois dela e o que aparece no ecrã. A coluna "Linha" é o número que o VS Code mostra à esquerda. O comentário da linha 1 não se executa.
+| Linha | Instrução | Antes, `moedas` vale | Conta | Depois, `moedas` vale |
+| ---: | --- | ---: | --- | ---: |
+| 2 | `moedas = 40` | sem valor | nenhuma | 40 |
+| 4 | `moedas = moedas + 25` | 40 | `40 + 25` | 65 |
+| 6 | `moedas = moedas - 30` | 65 | `65 - 30` | 35 |
 
-| Passo | Linha | Instrução executada | `moedas` | Ecrã |
-| ---: | ---: | --- | ---: | --- |
-| 0 | | antes de começar | sem valor | nada |
-| 1 | 2 | `moedas = 40` | 40 | nada |
-| 2 | 3 | `print("No início:", moedas)` | 40 | No início: 40 |
-| 3 | 4 | `moedas = moedas + 25` | 65 | nada |
-| 4 | 5 | `print("Depois do baú:", moedas)` | 65 | Depois do baú: 65 |
-| 5 | 6 | `moedas = moedas - 30` | 35 | nada |
-| 6 | 7 | `print("Depois de comprar um escudo:", moedas)` | 35 | Depois de comprar um escudo: 35 |
-
-No passo 3, o lado direito usa o 40 que `moedas` tem nesse momento, e dá 65. Só depois o 65 fica guardado, e o 40 perde-se. Um `print` nunca muda uma variável: só escreve o valor que ela tem.
+Os `print` não estão na tabela, porque um `print` nunca muda uma variável: só escreve o valor que ela tem.
 
 <details>
 <summary>Para ires mais longe: trocar os valores de duas variáveis</summary>
 
-Este programa tenta trocar os valores de `a` e de `b`:
-
-```python
-# troca.py: uma tentativa de trocar os valores de duas variáveis.
-a = 4
-b = 9
-a = b
-b = a
-print(a, b)
-```
-
-Escreve `9 9`, e não `9 4`. Na linha 4, `a` recebe o 9 de `b`, e o 4 perde-se. Na linha 5, `b` recebe o valor que `a` tem nesse momento, que já é 9. Para trocar mesmo, guarda-se primeiro, numa terceira variável, o valor que se ia perder:
+Na algoritmia, viste que `a = b` seguido de `b = a` não troca os valores de duas variáveis, porque um deles se perde. Para os trocar mesmo, guarda-se primeiro, numa terceira variável, o valor que se ia perder:
 
 ```python
 # troca_certa.py: troca os valores de duas variáveis com uma variável auxiliar.
@@ -127,7 +100,7 @@ b = auxiliar
 print(a, b)
 ```
 
-Agora escreve `9 4`, porque o 4 ficou guardado em `auxiliar` antes de `a` mudar.
+Escreve `9 4`, porque o 4 ficou guardado em `auxiliar` antes de `a` mudar.
 
 </details>
 
@@ -143,7 +116,7 @@ O Python recusa os nomes que não cumprem estas regras:
 
 As maiúsculas contam: `moedas` e `Moedas` são duas variáveis diferentes.
 
-Além das regras, todo o código Python segue uma forma de escrever os nomes: tudo em minúsculas, com um traço baixo entre as palavras. É uma **convenção**, uma forma combinada entre as pessoas, que a linguagem não obriga a cumprir. Em pseudocódigo escrevias `totalPontos`, e em Python escreves `total_pontos`.
+Além das regras, há uma forma de escrever os nomes que quase toda a gente segue em Python. Fica tudo em minúsculas, com um traço baixo entre as palavras. É uma **convenção**, uma forma combinada entre as pessoas, que a linguagem não obriga a cumprir. Em pseudocódigo escrevias `totalPontos`, e em Python escreves `total_pontos`.
 
 | Pseudocódigo | Python |
 | --- | --- |
@@ -155,7 +128,7 @@ Os nomes escrevem-se sem acentos nem cedilhas, como `preco` e `vitorias`, para f
 
 Algumas palavras não podem ser nomes, porque já pertencem à linguagem. São as palavras reservadas, como `True` e `False`, o `true` e o `false` do pseudocódigo. O VS Code pinta-as de outra cor.
 
-Um nome com um espaço nem chega a correr.
+Um programa com um espaço num nome nem chega a correr.
 
 ```python
 # nome_com_espaco.py: um nome de variável com um espaço no meio.
@@ -173,9 +146,7 @@ Quer dizer "erro de sintaxe: escrita inválida". O Python leu `total` como um no
 
 ### As constantes têm o nome em maiúsculas
 
-Num jogo, cada estrela vale 50 pontos. Esse 50 é uma regra do jogo, e não muda enquanto o programa corre. Solto no meio de uma conta, quem lê não sabe de onde vem. E se a regra mudar, tens de o procurar em todos os sítios onde aparece.
-
-Na algoritmia, um valor destes era uma constante, com `const`. O Python não tem `const`: uma constante é uma variável com o nome todo em maiúsculas, que se combina não mudar. O `const PONTOS_POR_ESTRELA = 50` passa a `PONTOS_POR_ESTRELA = 50`. O Python não impede a mudança, mas o nome avisa quem lê. As constantes escrevem-se no início do programa, para se encontrarem depressa.
+O Python não tem `const`: uma constante é uma variável com o nome todo em maiúsculas, que se combina não mudar. O `const PONTOS_POR_ESTRELA = 50` passa a `PONTOS_POR_ESTRELA = 50`. O Python não impede a mudança, mas o nome avisa quem lê. As constantes escrevem-se no início do programa. Rever: [Uma constante dá nome a uma regra do problema](../01-algoritmos/02-estado-sequencia-representacoes.md#uma-constante-dá-nome-a-uma-regra-do-problema).
 
 ```python
 # estrelas.py: os pontos que um jogador ganha pelas estrelas de um nível.
@@ -186,13 +157,11 @@ pontos = estrelas * PONTOS_POR_ESTRELA
 print("Pontos:", pontos)
 ```
 
-O resultado é `Pontos: 350`, porque 7 vezes 50 dá 350. A linha 5 lê-se como uma frase: os pontos são as estrelas vezes os pontos de cada estrela. Se o jogo passar a dar 60 pontos por estrela, muda-se só a linha 2.
+O resultado é `Pontos: 350`. Se o jogo passar a dar 60 pontos por estrela, muda-se só a linha 2.
 
 ## Parte 2: Cada valor tem um tipo
 
-O `7` e o `"7"` parecem a mesma coisa, mas com o primeiro fazem-se contas e com o segundo não. O que se pode fazer com um valor depende do tipo dele.
-
-Na algoritmia, o tipo escrevia-se à frente da variável. Em Python, não se escreve: quando escreves `moedas = 40`, o Python vê que 40 é um inteiro. A isto chama-se **tipagem dinâmica**: o tipo está no valor, e não na variável, e o Python vê-o enquanto o programa corre.
+Os tipos são os da algoritmia, mas não se escrevem. Quando escreves `moedas = 40`, o Python vê que 40 é um inteiro. A isto chama-se **tipagem dinâmica**: o tipo está no valor, e não na variável, e o Python vê-o enquanto o programa corre.
 
 | Tipo | O que guarda | Exemplos |
 | --- | --- | --- |
@@ -287,7 +256,7 @@ No Python 2, a versão antiga da linguagem, `7 / 2` dava `3`, porque uma divisã
 
 ### A divisão inteira e o resto
 
-Tens 17 rebuçados para dar a 5 amigos, sem partir nenhum. Cada um recebe 3, e sobram 2. Na algoritmia, eram as contas `17 div 5` e `17 resto 5`. No Python, o `div` escreve-se `//` e o `resto` escreve-se `%`.
+O `div` escreve-se `//` e o `resto` escreve-se `%`. Com 17 jogadores e equipas de 5, formam-se 3 equipas, e sobram 2 jogadores. Rever: [Operadores aritméticos](../01-algoritmos/02-estado-sequencia-representacoes.md#operadores-aritméticos).
 
 ```text
 >>> 17 // 5
@@ -300,7 +269,7 @@ Tens 17 rebuçados para dar a 5 amigos, sem partir nenhum. Cada um recebe 3, e s
 1
 ```
 
-O `//` diz quantas vezes o 5 cabe inteiro no 17, e o `%` diz o que sobra. As duas últimas linhas mostram um uso frequente do resto. Um número a dividir por 2 tem resto 0 quando é par e resto 1 quando é ímpar.
+As duas últimas linhas mostram um uso frequente do resto. Um número a dividir por 2 tem resto 0 quando é par e resto 1 quando é ímpar.
 
 O `//` e o `%` usam-se quando as quantidades são inteiras, como pessoas, cartas, minutos ou moedas. Nas aulas, usam-se só com inteiros e com o divisor maior do que zero, como na algoritmia.
 
@@ -320,13 +289,11 @@ Cada jogador recebe 10 cartas
 Sobram 2 cartas
 ```
 
-O 5 cabe 10 vezes inteiras no 52, e sobram 2. Para confirmar: 5 vezes 10, mais 2, dá 52.
-
-Com `CARTAS_DO_BARALHO / jogadores`, em vez de `//`, cada jogador receberia `10.4` cartas, o que não existe. Pergunta-te sempre se o resultado pode ter parte decimal.
+O erro típico é usar `/` no lugar de `//`: cada jogador recebia `10.4` cartas, o que não existe. Pergunta-te sempre se o resultado pode ter parte decimal.
 
 ### A potência escreve-se com dois asteriscos
 
-Calcular 2 elevado a 10 com multiplicações obrigava a escrever dez vezes o 2. A potência escreve-se com dois asteriscos: `2 ** 10`.
+O pseudocódigo das aulas não tinha um sinal para a potência. Em Python, 2 elevado a 10 escreve-se `2 ** 10`.
 
 ```text
 >>> 2 ** 3
@@ -337,29 +304,18 @@ Calcular 2 elevado a 10 com multiplicações obrigava a escrever dez vezes o 2. 
 1024
 ```
 
-São as potências da matemática: 2 elevado a 3 é 2 vezes 2 vezes 2, e dá 8. Não confundas `**` com `*`: `2 * 3` é uma multiplicação e dá 6, e `2 ** 3` dá 8.
+Não confundas `**` com `*`: `2 * 3` é uma multiplicação e dá 6, e `2 ** 3` dá 8.
 
 ### A ordem das contas é a da matemática
 
-Numa conta com vários sinais, o resultado depende do que se faz primeiro. A ordem é a da matemática, como no pseudocódigo:
-
-1. primeiro, o que está entre parênteses;
-2. depois, as potências;
-3. depois, as multiplicações e as divisões, com `*`, `/`, `//` e `%`;
-4. por fim, as somas e as subtrações.
-
-Entre multiplicações e divisões, ou entre somas e subtrações, faz-se da esquerda para a direita.
+A ordem é a do pseudocódigo. Primeiro fazem-se os parênteses, depois as multiplicações e as divisões, incluindo o `//` e o `%`. As somas e as subtrações ficam para o fim. Entre contas do mesmo nível, faz-se da esquerda para a direita. A potência, que é nova, faz-se antes das multiplicações:
 
 ```text
 >>> 2 + 3 * 4
 14
->>> (2 + 3) * 4
-20
 >>> 2 * 3 ** 2
 18
 ```
-
-Na primeira linha, faz-se 3 vezes 4 antes da soma. Na segunda, os parênteses mudam a ordem. Na terceira, a potência vem antes da multiplicação: 3 ao quadrado dá 9, e 2 vezes 9 dá 18.
 
 Onde isto mais engana é na média. Antes de leres o resultado, prevê as duas linhas deste programa.
 
@@ -376,11 +332,11 @@ Sem parênteses: 22.5
 Com parênteses: 15.5
 ```
 
-Sem parênteses, só o segundo teste é dividido: 17 a dividir por 2 dá 8.5, e 14 mais 8.5 dá 22.5. Uma média de 22.5 em testes de 0 a 20 é impossível. É um erro de lógica: o programa corre até ao fim, sem mensagem nenhuma, e só o encontras se calculares à mão o resultado esperado. Na dúvida, põe parênteses.
+Sem parênteses, só o segundo teste é dividido, e uma média de 22.5 em testes de 0 a 20 é impossível. É um erro de lógica: não há mensagem nenhuma, e só o encontras se calculares à mão o resultado esperado. Na dúvida, põe parênteses.
 
 ### A divisão por zero para o programa
 
-Na matemática, uma divisão por zero não tem resultado. No Python também não, e o programa para nessa linha. Com `jogadores = 0` na linha 4 do `cartas.py`, aparece isto:
+Uma divisão por zero não tem resultado, e o programa para nessa linha. Com `jogadores = 0` na linha 4 do `cartas.py`, aparece isto:
 
 ```text
 Traceback (most recent call last):
@@ -416,7 +372,7 @@ O resultado é `Diferença de idades: 3 anos`. Na linha 4, calcula-se primeiro o
 
 ### O `max` e o `min` dão o maior e o menor
 
-Na algoritmia escreveste uma função `maior(a, b)`. O Python traz uma já feita, o `max`, que aceita dois ou mais valores. O `min` faz o contrário.
+Na algoritmia usaste uma função `maior(a, b)`. O Python traz uma já feita, o `max`, que aceita dois ou mais valores. O `min` faz o contrário.
 
 ```text
 >>> max(12, 30)
@@ -433,7 +389,7 @@ Os argumentos separam-se por vírgulas, e a ordem deles não muda a resposta.
 
 ### O `round` arredonda um número
 
-Uma média de pontos com dezasseis casas decimais, como `1.6666666666666667`, não ajuda ninguém. O `round` arredonda-a. Com um só argumento, arredonda às unidades e devolve um `int`. Com um segundo argumento, esse número diz quantas casas decimais ficam, e o resultado é um `float`.
+Uma média de pontos com dezasseis casas decimais, como `1.6666666666666667`, não ajuda ninguém. O `round` arredonda-a. Com um só argumento, arredonda às unidades e devolve um `int`. Com um segundo argumento, esse número diz quantas casas decimais ficam, no máximo, e o resultado é um `float`. Os zeros do fim não aparecem: `round(3.0, 2)` dá `3.0`, e não `3.00`.
 
 ```text
 >>> round(7.6)
@@ -449,7 +405,7 @@ As duas primeiras linhas vão para o inteiro mais próximo. Na terceira, o 2 diz
 <details>
 <summary>Para ires mais longe: um número exatamente a meio</summary>
 
-Quando o número está exatamente a meio entre dois inteiros, o `round` escolhe o inteiro par. Por isso, `round(2.5)` dá `2`, e `round(3.5)` dá `4`. Os outros números arredondam como na escola.
+Quando o número está exatamente a meio entre dois inteiros, o `round` escolhe o inteiro par. Por isso, `round(2.5)` dá `2`, e `round(3.5)` dá `4`. Às unidades, os outros números arredondam como na escola.
 
 </details>
 
@@ -470,9 +426,7 @@ Ficou guardado **`None`**, o valor que quer dizer "nenhum valor". É a diferenç
 
 ### O `input` lê sempre um texto
 
-Os programas até aqui dão sempre o mesmo resultado, porque os valores estão escritos dentro deles. Para o `cartas.py` repartir as cartas por 4 jogadores, era preciso mudar a linha 4. Um programa útil pergunta os valores a quem o usa.
-
-No pseudocódigo, uma leitura levava duas linhas. No Python, juntam-se numa só, com a função `input`. Ela escreve a pergunta, espera que a pessoa escreva e carregue em Enter, e devolve o que a pessoa escreveu.
+O `ler valor` do pseudocódigo é a função `input`. A pergunta e a leitura, que eram duas linhas, juntam-se numa só. O `input` escreve a pergunta, espera que a pessoa escreva e carregue em Enter, e devolve o que ela escreveu.
 
 | Pseudocódigo | Python |
 | --- | --- |
@@ -489,7 +443,7 @@ Que idade tens? 14
 <class 'str'>
 ```
 
-Na consola, escrever só o nome de uma variável mostra o valor dela. O `'14'` aparece com aspas porque é um texto, com dois algarismos, e o `type` confirma-o.
+Na consola, escrever só o nome de uma variável mostra o valor dela. O `'14'` aparece com aspas porque é um texto, com dois algarismos, e o `type` confirma-o. O Python mostra os textos com aspas simples, e quer dizer o mesmo que com as duplas.
 
 Quando um programa chega a um `input`, vês a pergunta e o cursor a piscar. O programa não está avariado: está à espera da tua resposta.
 
@@ -587,10 +541,10 @@ A última linha diz que o texto não é um número inteiro escrito na base 10, a
 O mesmo erro aparece noutros casos:
 
 - `int("2.5")`, porque 2.5 não é um número inteiro;
-- `float("2,5")`, por causa da vírgula: os números escrevem-se com ponto, também no teclado;
+- `float("2,5")`, por causa da vírgula: os números escrevem-se com ponto, também no teclado. Aqui, a última linha é `ValueError: could not convert string to float: '2,5'`;
 - o **texto vazio**, `""`, que o `input` devolve se a pessoa carregar em Enter sem escrever nada.
 
-Distingue este erro do anterior pela última linha. O `TypeError` diz que a conversão faltou: o programa tentou fazer contas com um texto. O `ValueError` diz que a conversão estava lá, mas o texto escrito não era um número.
+Distingue este erro do anterior pela última linha. O `TypeError` diz que a conversão faltou: o programa tentou fazer contas com um texto. Com um `-`, a mensagem tem outras palavras, `unsupported operand type(s) for -`, e a causa é a mesma. O `ValueError` diz que a conversão estava lá, mas o texto escrito não era um número.
 
 Os programas deste tema confiam que a pessoa escreve um número, no formato certo. Quando os testares, escreve números, e com ponto.
 
@@ -637,37 +591,11 @@ Usa as vírgulas na maior parte das mensagens, porque são mais simples. Usa o `
 
 ### O problema
 
-Um treinador regista o tempo de treino de cada atleta em minutos, mas os atletas preferem ver esse tempo em horas e minutos. O programa lê um número inteiro de minutos e mostra quantas horas completas e quantos minutos restantes são. Por exemplo, 135 minutos são 2 horas e 15 minutos.
-
-Este problema está resolvido em pseudocódigo no [guia 02 da algoritmia](../01-algoritmos/02-estado-sequencia-representacoes.md#exemplo-guiado-converter-minutos-em-horas-e-minutos). Agora passa-se para Python, e os casos de teste são os mesmos.
-
-### Os casos de teste, calculados à mão
-
-Os casos fazem-se antes do programa, a partir do enunciado. Se fossem tirados do código, concordavam sempre com ele, mesmo que ele estivesse errado.
-
-| Minutos | Horas | Minutos restantes | Porque se escolheu |
-| ---: | ---: | ---: | --- |
-| 135 | 2 | 15 | O caso do enunciado, um caso normal |
-| 0 | 0 | 0 | O valor mais pequeno permitido |
-| 59 | 0 | 59 | O maior valor que ainda não chega a uma hora |
-| 60 | 1 | 0 | O primeiro valor que completa uma hora |
-
-O 59 e o 60 ficam dos dois lados do sítio onde a resposta muda, a fronteira.
+É o problema do [exemplo guiado do guia 02 da algoritmia](../01-algoritmos/02-estado-sequencia-representacoes.md#exemplo-guiado-converter-minutos-em-horas-e-minutos). O programa lê um número inteiro de minutos de treino e mostra quantas horas completas e quantos minutos são. Com 135, são 2 horas e 15 minutos.
 
 ### Do pseudocódigo ao Python
 
-Este é o algoritmo, na forma das aulas:
-
-```text
-const MINUTOS_POR_HORA = 60
-Escreve: "Quantos minutos?"
-int totalMinutos = ler valor
-int horas = totalMinutos div MINUTOS_POR_HORA
-int minutos = totalMinutos resto MINUTOS_POR_HORA
-Escreve: horas, " h e ", minutos, " min"
-```
-
-Cada linha tem uma tradução, com o que viste neste guia:
+Cada linha do algoritmo tem uma tradução, com o que viste neste guia:
 
 | Pseudocódigo | Python | O que muda |
 | --- | --- | --- |
@@ -677,11 +605,9 @@ Cada linha tem uma tradução, com o que viste neste guia:
 | `int minutos = totalMinutos resto MINUTOS_POR_HORA` | `minutos = total_minutos % MINUTOS_POR_HORA` | sem o tipo, e o `resto` passa a `%` |
 | `Escreve: horas, " h e ", minutos, " min"` | `print(horas, "h e", minutos, "min")` | os espaços saem de dentro das aspas |
 
-Sem o `int(...)` à volta do `input`, `total_minutos` ficava um texto, e o `//` parava com um `TypeError`.
-
 ### O programa, parte a parte
 
-Começa-se pela leitura, para confirmar que o valor chega ao programa como número. A primeira versão só lê o valor:
+Começa-se pela leitura, para confirmar que o valor chega ao programa como número:
 
 ```python
 # minutos.py: converte um tempo de treino em minutos para horas e minutos.
@@ -691,15 +617,7 @@ total_minutos = int(input("Quantos minutos? "))
 print(total_minutos)
 ```
 
-Com 135, o programa escreve `135`. Falta a conta das horas, que substitui o `print` da linha 5:
-
-```python
-# As horas completas: quantas vezes 60 cabe inteiro no total.
-horas = total_minutos // MINUTOS_POR_HORA
-print(horas, "h")
-```
-
-Com 135, o programa escreve `2 h`. Por fim, acrescentam-se os minutos que sobram, e o `print` passa a mostrar as duas partes. O programa completo fica assim:
+Com 135, o programa escreve `135`. As contas substituem o `print` da linha 5, e o programa completo fica assim:
 
 ```python
 # minutos.py: converte um tempo de treino em minutos para horas e minutos.
@@ -712,22 +630,20 @@ minutos = total_minutos % MINUTOS_POR_HORA
 print(horas, "h e", minutos, "min")
 ```
 
-As linhas 6 e 7 usam o mesmo valor de `total_minutos`, que não muda, porque usar uma variável numa conta não a altera.
+### Os casos de teste, calculados à mão
 
-### Correr os casos de teste
+Os casos também são os da algoritmia. O esperado calcula-se antes de correr, a partir do enunciado. Se fosse copiado do ecrã, concordava sempre com o programa, mesmo que ele estivesse errado.
 
-Corre-se o programa quatro vezes, uma por caso, e compara-se com o que se calculou à mão:
-
-| Minutos | Esperado, calculado à mão | Obtido no computador | Coincide? |
-| ---: | --- | --- | --- |
-| 135 | 2 horas e 15 minutos | `2 h e 15 min` | sim |
-| 0 | 0 horas e 0 minutos | `0 h e 0 min` | sim |
-| 59 | 0 horas e 59 minutos | `0 h e 59 min` | sim |
-| 60 | 1 hora e 0 minutos | `1 h e 0 min` | sim |
+| Minutos | Esperado, calculado à mão | O que o programa mostra |
+| ---: | --- | --- |
+| 135 | 2 horas e 15 minutos | `2 h e 15 min` |
+| 0 | 0 horas e 0 minutos | `0 h e 0 min` |
+| 59 | 0 horas e 59 minutos | `0 h e 59 min` |
+| 60 | 1 hora e 0 minutos | `1 h e 0 min` |
 
 Os quatro casos coincidem. Se algum não coincidisse, seguias a rotina de cinco passos do tema 01.
 
-O programa confia que recebe um número inteiro, igual ou maior do que zero. Com -30, não dá erro e mostra `-1 h e 30 min`, um resultado sem sentido. Com `doze`, para com um `ValueError`. Os dois casos ficam fora do problema, como na algoritmia.
+O programa confia que recebe um número inteiro, igual ou maior do que zero. Com -30, não dá erro e mostra `-1 h e 30 min`, um resultado sem sentido. Com `doze`, para com um `ValueError`. O tema seguinte trata do primeiro caso.
 
 ## Erros frequentes
 
@@ -768,6 +684,10 @@ Preço: (2, 5)
 ```
 
 O programa não dá erro, e o que aparece não é um número. No Python, a vírgula separa valores: o 2 e o 5 ficaram guardados juntos, como um par, e os parênteses mostram-no. Só o apanhas se olhares para o resultado. Corrige-se com um ponto: `preco = 2.5`.
+
+### Falta a conversão, e não aparece erro nenhum
+
+Com `bilhetes = input("Quantos bilhetes? ")` e `print("Total:", bilhetes * 5)`, a resposta 2 dá `Total: 22222`. Um texto vezes 5 é o texto repetido cinco vezes, e o Python não avisa. Só o apanhas se souberes que deviam ser 10. Corrige-se com o `int` na leitura.
 
 ## Palavras novas deste guia
 

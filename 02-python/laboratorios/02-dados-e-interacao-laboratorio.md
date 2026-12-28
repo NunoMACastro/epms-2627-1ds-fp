@@ -35,14 +35,14 @@ Percentagem de vitórias: 44
 
 ## O que precisas
 
-- A pasta `fp-python`, aberta no VS Code, com o menu File e a opção `Open Folder...`. Deves ver `FP-PYTHON` no painel Explorer. Se não a tiveres, faz primeiro [Preparar o projeto](01-do-pseudocodigo-ao-python-laboratorio.md#preparar-o-projeto), no laboratório do tema 01.
-- O Python 3. No terminal, que se abre no menu Terminal, com a opção New Terminal, escreve `python --version`. Deve aparecer uma linha como `Python 3.13.2`, com o 3 em primeiro. No macOS, o comando é `python3 --version`. No Windows, se o `python` não funcionar, é `py --version`.
+- A pasta `fp-python`, aberta no VS Code, e o terminal a trabalhar nela. Se não a tiveres, faz primeiro [Preparar o projeto](01-do-pseudocodigo-ao-python-laboratorio.md#preparar-o-projeto), no laboratório do tema 01.
+- O comando que corre o Python no teu computador, `python`, `py` ou `python3`. Onde o texto diz `python`, usa o teu.
 
 ## Fase 1: Uma variável guarda um valor com um nome
 
-O programa guarda os resultados da equipa em variáveis e mostra-os. Em Python, uma variável escreve-se sem o tipo à frente. Rever: [Uma variável guarda um valor com um nome](../02-dados-e-interacao.md#uma-variável-guarda-um-valor-com-um-nome).
+O programa guarda os resultados da equipa em variáveis e mostra-os. Rever: [Uma variável guarda um valor com um nome](../02-dados-e-interacao.md#uma-variável-guarda-um-valor-com-um-nome).
 
-1. O resumo tem de se lembrar dos resultados da equipa, e começa pelo nome e pelas vitórias. No painel Explorer, passa o rato por cima de `FP-PYTHON` e carrega no ícone `New File...`. Escreve `resumo_equipa.py`, carrega em Enter e escreve no ficheiro esta primeira versão:
+1. O programa tem de guardar os resultados da equipa, e começa pelo nome e pelas vitórias. Cria o ficheiro `resumo_equipa.py`, com esta primeira versão:
 
    ```python
    # resumo_equipa.py: o resumo de uma equipa no torneio de futebol da escola.
@@ -54,13 +54,11 @@ O programa guarda os resultados da equipa em variáveis e mostra-os. Em Python, 
    print("Vitórias:", vitorias)
    ```
 
-2. Guarda com Ctrl+S, ou Cmd+S no macOS. Depois, no terminal, corre o programa:
+2. Corre o programa:
 
    ```bash
    python resumo_equipa.py
    ```
-
-   No macOS, o comando é `python3 resumo_equipa.py`. No Windows, se o `python` não funcionar, é `py resumo_equipa.py`. Ao longo do laboratório, usa sempre o comando que funcionou.
 
    O que deves ver:
 
@@ -69,7 +67,7 @@ O programa guarda os resultados da equipa em variáveis e mostra-os. Em Python, 
    Vitórias: 4
    ```
 
-   Isto quer dizer que as duas variáveis guardaram os valores. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   As duas variáveis guardaram os valores. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 3. Faltam os empates e as derrotas. Em `resumo_equipa.py`, a seguir à linha `vitorias = 4`, acrescenta:
 
@@ -85,13 +83,13 @@ O programa guarda os resultados da equipa em variáveis e mostra-os. Em Python, 
    print("Derrotas:", derrotas)
    ```
 
-   Guarda e corre outra vez. O que deves ver: as quatro linhas, com `Empates: 3` e `Derrotas: 2` no fim.
+   Corre outra vez. O que deves ver: as quatro linhas, com `Empates: 3` e `Derrotas: 2` no fim.
 
-4. Experimenta a diferença entre um texto e uma variável. Na linha 9, põe aspas à volta do nome da variável, para ficar `print("Vitórias:", "vitorias")`. Antes de correres, prevê o que aparece na segunda linha. Guarda e corre.
+4. Experimenta a diferença entre um texto e uma variável. Na linha 9, põe aspas à volta do nome da variável, para ficar `print("Vitórias:", "vitorias")`. Antes de correres, prevê o que aparece na segunda linha.
 
-   O que deves ver na segunda linha: `Vitórias: vitorias`. Com aspas, é um texto, e o `print` escreve as letras. Tira as aspas e guarda.
+   O que deves ver na segunda linha: `Vitórias: vitorias`. Com aspas, é um texto, e o `print` escreve as letras. Tira as aspas.
 
-5. Provoca um erro, para o reconheceres quando te acontecer. Na linha 9, apaga o `s` do fim do nome, para ficar `print("Vitórias:", vitoria)`. Guarda e corre. O que deves ver:
+5. Provoca um erro, para o reconheceres quando te acontecer. Na linha 9, apaga o `s` do fim do nome, para ficar `print("Vitórias:", vitoria)`, e corre. O que deves ver:
 
    ```text
    Equipa: 10.º DS
@@ -102,13 +100,11 @@ O programa guarda os resultados da equipa em variáveis e mostra-os. Em Python, 
    NameError: name 'vitoria' is not defined. Did you mean: 'vitorias'?
    ```
 
-   Para o Python, `vitoria` é outra variável, que nunca nasceu. A linha 8 correu, e o programa parou na 9. Volta a pôr o `s`, guarda e corre outra vez.
+   Para o Python, `vitoria` é outra variável, que nunca nasceu. A linha 8 correu, e o programa parou na 9. Volta a pôr o `s`.
 
 ### Paragem 1
 
 O programa mostra o nome e os resultados da equipa, em quatro linhas.
-
-Pensa antes de continuares: em pseudocódigo, como se escrevia a linha 4? A resposta: `int vitorias = 4`, com o tipo à frente. Em Python, o tipo não se escreve, porque o Python o vê no valor.
 
 ## Fase 2: A ordem das contas é a da matemática
 
@@ -126,7 +122,7 @@ O programa passa a calcular quantos jogos a equipa fez e quantos pontos tem. As 
    print("Jogos:", jogos)
    ```
 
-   Guarda e corre. O que deves ver: uma linha nova, `Jogos: 9`, a seguir à da equipa. A conta tem de vir depois das linhas onde nascem os valores que usa.
+   Corre. O que deves ver: uma linha nova, `Jogos: 9`, a seguir à da equipa. A conta tem de vir depois das linhas onde nascem os valores que usa.
 
 2. Os pontos são as vitórias vezes 3, mais os empates vezes 1. A seguir à linha `jogos = vitorias + empates + derrotas`, acrescenta:
 
@@ -141,17 +137,15 @@ O programa passa a calcular quantos jogos a equipa fez e quantos pontos tem. As 
    print("Pontos:", pontos)
    ```
 
-   Guarda e corre. O que deves ver no fim: `Pontos: 15`. Isto quer dizer que a conta está certa: 4 vezes 3, mais 3 vezes 1, dá 12 mais 3. A derrota não entra na conta, porque vale zero.
+   Corre. O que deves ver no fim: `Pontos: 15`. São 4 vezes 3, mais 3 vezes 1. A derrota não entra na conta, porque vale zero. Com os empates escritos primeiro, o resultado era o mesmo.
 
-3. Provoca um erro de lógica. Na linha 10, acrescenta parênteses, para ficar `pontos = (vitorias + empates) * 3`. Antes de correres, prevê quantos pontos aparecem. Guarda e corre.
+3. Provoca um erro de lógica. Na linha 10, muda a conta para `pontos = (vitorias + empates) * 3`. Antes de correres, prevê quantos pontos aparecem.
 
-   O que deves ver na última linha: `Pontos: 21`. Não há mensagem nenhuma, mas o resultado está errado. Os parênteses fizeram a soma primeiro, e é como se os empates valessem tanto como as vitórias. Só o apanhas porque sabes que deviam ser 15. Volta a pôr a linha como estava, guarda e confirma que aparece `Pontos: 15`.
+   O que deves ver na última linha: `Pontos: 21`. Não há mensagem nenhuma, mas o resultado está errado. Os parênteses fizeram a soma primeiro, e é como se os empates valessem tanto como as vitórias. Só o apanhas porque sabes que deviam ser 15. Volta a pôr a linha como estava e confirma que aparece `Pontos: 15`.
 
 ### Paragem 2
 
 O programa mostra `Jogos: 9` e `Pontos: 15`.
-
-Pensa antes de continuares: se escrevesses `pontos = empates * 1 + vitorias * 3`, o resultado mudava? A resposta: não. As multiplicações fazem-se primeiro, seja qual for a ordem em que estão escritas, e 3 mais 12 dá os mesmos 15.
 
 ## Fase 3: As constantes têm o nome em maiúsculas
 
@@ -171,13 +165,13 @@ As regras do torneio passam a ter um nome. Uma constante é uma variável com o 
    pontos = vitorias * PONTOS_POR_VITORIA + empates * PONTOS_POR_EMPATE
    ```
 
-   Guarda e corre. O que deves ver: o mesmo resumo, com `Jogos: 9` e `Pontos: 15`. Isto quer dizer que trocar os números pelos nomes não muda nenhuma conta, e muda só a forma como o programa se lê.
+   Corre. O que deves ver: o mesmo resumo, com `Jogos: 9` e `Pontos: 15`. Trocar os números pelos nomes não muda nenhuma conta. Muda só a forma como o programa se lê.
+
+3. Experimenta outra regra: muda a linha 5 para `PONTOS_POR_EMPATE = 2` e corre. O que deves ver no fim: `Pontos: 18`. Bastou mudar um sítio, e não mexeste na linha da conta. Volta a pôr o 1.
 
 ### Paragem 3
 
-O programa mostra o mesmo resumo, e as regras do torneio estão no início, com nome.
-
-O ficheiro `resumo_equipa.py` completo, como deve estar agora:
+O programa mostra o mesmo resumo, e as regras do torneio estão no início, com nome. O ficheiro completo, nesta altura:
 
 ```python
 # resumo_equipa.py: o resumo de uma equipa no torneio de futebol da escola.
@@ -205,15 +199,11 @@ print("Pontos:", pontos)
 
 As constantes vêm primeiro, para quem lê conhecer as regras. Depois vêm os dados, as contas que os usam e, no fim, o que aparece no ecrã.
 
-Pensa antes de continuares: se o torneio passasse a dar 2 pontos por empate, que linha mudavas? A resposta: só a linha 5, para `PONTOS_POR_EMPATE = 2`, e a conta ficava igual.
-
 ## Fase 4: A divisão com `/` dá sempre um `float`
 
 Vês na consola como o Python divide e pões os pontos por jogo no programa. Uma média faz-se com `/`, porque tem parte decimal. Rever: [A divisão com `/` dá sempre um `float`](../02-dados-e-interacao.md#a-divisão-com--dá-sempre-um-float).
 
-1. Experimenta a conta na consola, onde cada linha mostra logo o resultado. No terminal, escreve o comando que tens usado, sem o nome do ficheiro, e carrega em Enter. O que deves ver: umas linhas com a versão do Python e, na última, `>>>`.
-
-2. Escreve só o que está a seguir a cada `>>>`. Antes de carregares em Enter em `18 / 9`, prevê o resultado.
+1. Experimenta a conta na consola do Python. Escreve só o que está a seguir a cada `>>>`. Antes de carregares em Enter em `18 / 9`, prevê o resultado.
 
    ```text
    >>> 15 / 9
@@ -226,11 +216,9 @@ Vês na consola como o Python divide e pões os pontos por jogo no programa. Uma
    <class 'float'>
    ```
 
-   O `/` dá um `float`, até em `18 / 9`, que é uma conta exata. O `//` é o `div` do pseudocódigo: diz quantas vezes o 9 cabe inteiro no 15. O `type` diz o tipo de um valor, o nome entre aspas.
+   O `/` dá um `float`, até em `18 / 9`, que é uma conta exata. O `//` é o `div` do pseudocódigo: diz quantas vezes o 9 cabe inteiro no 15. Para os pontos por jogo não serve, porque escondia a parte decimal. O `type` diz o tipo de um valor: é o nome que aparece entre aspas. Sai da consola com `exit()`.
 
-3. Sai da consola: escreve `exit()` e carrega em Enter. O que deves ver: a linha do terminal outra vez, com `fp-python` no fim, antes do `>` ou do `%`.
-
-4. Em `resumo_equipa.py`, a seguir à linha `pontos = vitorias * PONTOS_POR_VITORIA + empates * PONTOS_POR_EMPATE`, acrescenta a conta:
+2. Em `resumo_equipa.py`, a seguir à linha `pontos = vitorias * PONTOS_POR_VITORIA + empates * PONTOS_POR_EMPATE`, acrescenta a conta:
 
    ```python
    # O / dá sempre um float.
@@ -243,19 +231,17 @@ Vês na consola como o Python divide e pões os pontos por jogo no programa. Uma
    print("Pontos por jogo:", pontos_por_jogo)
    ```
 
-   Guarda e corre. O que deves ver no fim: `Pontos por jogo: 1.6666666666666667`. O valor está certo, mas tem casas decimais a mais para um resumo.
+   Corre. O que deves ver no fim: `Pontos por jogo: 1.6666666666666667`. O valor está certo, mas tem casas decimais a mais para um resumo.
 
 ### Paragem 4
 
 O programa mostra os pontos por jogo, com todas as casas decimais.
 
-Pensa antes de continuares: uma equipa com 12 pontos em 4 jogos mostra `3` ou `3.0`? A resposta: `3.0`, porque a conta se faz com `/`, mesmo sendo exata.
-
 ## Fase 5: O `round` arredonda um número
 
 Arredondas os pontos por jogo e acrescentas a percentagem de vitórias. O `round` recebe um número e devolve-o arredondado. Rever: [O `round` arredonda um número](../02-dados-e-interacao.md#o-round-arredonda-um-número).
 
-1. Experimenta primeiro na consola, que abres como na fase 4. Escreve só o que está a seguir a cada `>>>`:
+1. Experimenta primeiro na consola:
 
    ```text
    >>> round(15 / 9, 2)
@@ -285,7 +271,7 @@ Arredondas os pontos por jogo e acrescentas a percentagem de vitórias. O `round
    print("Percentagem de vitórias:", percentagem_vitorias)
    ```
 
-   Guarda e corre. O que deves ver no fim:
+   Corre. O que deves ver no fim:
 
    ```text
    Pontos: 15
@@ -293,13 +279,9 @@ Arredondas os pontos por jogo e acrescentas a percentagem de vitórias. O `round
    Percentagem de vitórias: 44
    ```
 
-   Isto quer dizer que o `round` deixou os dois valores prontos a ler.
-
 ### Paragem 5
 
-O programa mostra o resumo completo da equipa 10.º DS.
-
-O ficheiro `resumo_equipa.py` completo, como deve estar agora:
+O programa mostra o resumo completo da equipa 10.º DS. O ficheiro completo, ainda sem perguntas:
 
 ```python
 # resumo_equipa.py: o resumo de uma equipa no torneio de futebol da escola.
@@ -333,13 +315,11 @@ print("Percentagem de vitórias:", percentagem_vitorias)
 
 As contas que usam `jogos` e `pontos` vêm depois das linhas onde esses valores nascem. Os `print` ficam todos no fim, depois de tudo calculado.
 
-Pensa antes de continuares: porque é que os pontos por jogo não se calculam com `//`? A resposta: com `//`, 15 a dividir por 9 dava 1, e escondia que a equipa fez quase 1.7 pontos por jogo.
-
 ## Fase 6: O `input` lê sempre um texto
 
 O programa passa a perguntar o nome da equipa. O `input` escreve a pergunta, espera pela resposta e devolve-a como texto. Rever: [O `input` lê sempre um texto](../02-dados-e-interacao.md#o-input-lê-sempre-um-texto).
 
-1. Vê primeiro na consola o que o `input` devolve. Abre a consola e escreve só o que está a seguir a cada `>>>`. Quando aparecer a pergunta, escreve 4 e carrega em Enter. Antes de carregares em Enter na linha `resposta`, prevê se o valor aparece com aspas ou sem elas.
+1. Vê primeiro na consola o que o `input` devolve. Quando aparecer a pergunta, escreve 4 e carrega em Enter. Antes de carregares em Enter na linha `resposta`, prevê se o valor aparece com aspas ou sem elas.
 
    ```text
    >>> resposta = input("Vitórias? ")
@@ -363,11 +343,11 @@ O programa passa a perguntar o nome da equipa. O `input` escreve a pergunta, esp
 3. Antes da linha `print("Equipa:", nome_equipa)`, acrescenta:
 
    ```python
-   # Uma linha em branco separa a pergunta do resumo.
+   # Uma linha em branco separa as perguntas do resumo.
    print()
    ```
 
-   Guarda e corre. O programa escreve a pergunta e fica à espera. Clica no terminal, escreve `10.º DS` e carrega em Enter. O que deves ver no início:
+   Corre. O programa escreve a pergunta e fica à espera. Clica no terminal, escreve `10.º DS` e carrega em Enter. O que deves ver no início:
 
    ```text
    Nome da equipa? 10.º DS
@@ -376,19 +356,19 @@ O programa passa a perguntar o nome da equipa. O `input` escreve a pergunta, esp
    Jogos: 9
    ```
 
-   Isto quer dizer que o nome veio do teclado.
+   O nome veio do teclado.
+
+4. Corre outra vez e escreve outro nome. O que deves ver: só muda a linha da equipa. As contas usam os resultados, que ainda estão escritos no programa.
 
 ### Paragem 6
 
 O programa pergunta o nome da equipa e mostra o resumo.
 
-Pensa antes de continuares: o que muda no resumo se escreveres outro nome? A resposta: só a linha da equipa, porque as contas usam as vitórias, os empates e as derrotas, que ainda estão escritos no programa.
-
 ## Fase 7: Converter o texto lido num número
 
 O programa passa a perguntar os resultados e converte cada resposta num número. A função `int` converte um texto num inteiro. Rever: [Converter o texto lido num número](../02-dados-e-interacao.md#converter-o-texto-lido-num-número) e [Quando o texto não é um número](../02-dados-e-interacao.md#quando-o-texto-não-é-um-número).
 
-1. Vê primeiro na consola porque é preciso converter. Abre a consola e escreve só o que está a seguir a cada `>>>`:
+1. Vê primeiro na consola porque é preciso converter:
 
    ```text
    >>> "4" + "3"
@@ -408,7 +388,9 @@ O programa passa a perguntar os resultados e converte cada resposta num número.
    derrotas = int(input("Derrotas? "))
    ```
 
-3. Guarda e corre. Escreve `10.º DS`, 4, 3 e 2, com Enter depois de cada resposta. O que deves ver:
+   O nome da equipa fica sem `int`, porque é um texto.
+
+3. Corre. Escreve `10.º DS`, 4, 3 e 2, com Enter depois de cada resposta. O que deves ver:
 
    ```text
    Nome da equipa? 10.º DS
@@ -426,9 +408,9 @@ O programa passa a perguntar os resultados e converte cada resposta num número.
    Percentagem de vitórias: 44
    ```
 
-   O resumo é igual ao da fase 5, e isso quer dizer que a leitura e a conversão funcionam. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O resumo é igual ao da fase 5: a leitura e a conversão funcionam. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-4. Provoca um erro: tira a conversão das vitórias. Muda a linha 9 para `vitorias = input("Vitórias? ")`. Guarda, corre e escreve as mesmas respostas. O que deves ver no fim:
+4. Provoca um erro: tira a conversão das vitórias. Muda a linha 9 para `vitorias = input("Vitórias? ")`, corre e escreve as mesmas respostas. O que deves ver no fim:
 
    ```text
    Traceback (most recent call last):
@@ -438,7 +420,7 @@ O programa passa a perguntar os resultados e converte cada resposta num número.
    TypeError: can only concatenate str (not "int") to str
    ```
 
-   A mensagem aponta a linha 13, mas a causa está na linha 9, na leitura sem `int`. Volta a pôr a linha como estava, `vitorias = int(input("Vitórias? "))`, e guarda.
+   A mensagem aponta a linha 13, mas a causa está na linha 9, na leitura sem `int`. Volta a pôr a linha como estava, `vitorias = int(input("Vitórias? "))`.
 
 5. Provoca outro erro, agora com o programa certo. Corre-o e, à pergunta das vitórias, escreve `quatro`. O que deves ver no fim:
 
@@ -454,9 +436,7 @@ O programa passa a perguntar os resultados e converte cada resposta num número.
 
 ### Paragem 7
 
-O programa pergunta os resultados de qualquer equipa e mostra o resumo dela.
-
-O ficheiro `resumo_equipa.py` completo, como deve estar agora:
+O programa pergunta os resultados de qualquer equipa e mostra o resumo dela. O ficheiro completo, como fica no fim:
 
 ```python
 # resumo_equipa.py: o resumo de uma equipa no torneio de futebol da escola.
@@ -479,7 +459,7 @@ pontos_por_jogo = round(pontos / jogos, 2)
 # Da esquerda para a direita: primeiro a divisão, depois a multiplicação por 100.
 percentagem_vitorias = round(vitorias / jogos * 100)
 
-# Uma linha em branco separa a pergunta do resumo.
+# Uma linha em branco separa as perguntas do resumo.
 print()
 print("Equipa:", nome_equipa)
 print("Jogos:", jogos)
@@ -492,8 +472,6 @@ print("Percentagem de vitórias:", percentagem_vitorias)
 ```
 
 O programa lê, calcula e escreve, sempre por esta ordem. Desde a fase 5, mudaram as leituras e entrou a linha em branco, e as contas são as mesmas.
-
-Pensa antes de continuares: porque é que o nome da equipa não leva `int`? A resposta: o nome é um texto, e o `input` já devolve um texto. Com o `int`, o programa parava com um `ValueError` logo na primeira pergunta.
 
 ## Fase 8: Os casos de teste, calculados à mão
 
@@ -518,7 +496,7 @@ Confirmas o programa com cinco casos, calculados antes de o correres. Se copiass
    | 0, 0, 3 | 3 | 0 | `0.0` | 0 |
    | 0, 1, 0 | 1 | 1 | `1.0` | 0 |
 
-   Se algum caso não coincidir, confirma primeiro a tua conta à mão e depois se o programa está igual ao da paragem 7.
+   O `3.0` é o 3,00 que calculaste: o Python não mostra os zeros do fim. Se algum caso não coincidir, confirma primeiro a tua conta à mão e depois se o programa está igual ao da paragem 7.
 
 3. O último caso, a equipa sem nenhum jogo, dá isto no fim:
 
@@ -530,18 +508,16 @@ Confirmas o programa com cinco casos, calculados antes de o correres. Se copiass
    ZeroDivisionError: division by zero
    ```
 
-   Com 0 jogos, a conta é 0 a dividir por 0, que não tem resultado. Este programa faz sempre todas as linhas, de cima para baixo, e por isso só serve para equipas com pelo menos um jogo.
+   Com 0 jogos, a conta é 0 a dividir por 0, que não tem resultado. Este programa faz sempre todas as linhas, de cima para baixo, e por isso só serve para equipas com pelo menos um jogo. O caso 4, 3, 2 nunca mostrava este problema.
 
 ### Paragem 8
 
 Comparaste os cinco casos com o que calculaste antes. Os quatro primeiros coincidem, e o quinto mostra o limite do programa.
 
-Pensa antes de continuares: que caso mostrou um problema que o 4, 3, 2 nunca mostraria? A resposta: o 0, 0, 0, porque só aí há uma divisão por zero.
-
 ## Se alguma coisa falhar
 
 1. Guardaste o ficheiro? O Python corre o que está no disco, e não o que vês no ecrã. No VS Code, uma bola cheia no separador do ficheiro quer dizer que há alterações por guardar.
-2. Estás na pasta certa? No terminal, o texto antes do cursor tem de ter `fp-python` no fim, antes do `>` ou do `%`. Se não acabar, fecha o terminal e abre outro, no menu Terminal, com a opção New Terminal.
+2. Estás na pasta certa? No terminal, o texto antes do cursor tem de ter `fp-python` no fim, antes do `>` ou do `%`. Se não tiver, fecha o terminal e abre outro.
 3. Estás na consola do Python sem quereres? Se a linha começa por `>>>`, escreve `exit()` e carrega em Enter.
 4. O programa ficou parado? A partir da fase 6, ele espera pelas tuas respostas. Para o parares a meio, carrega em Ctrl+C no terminal, também no macOS. Aparece uma mensagem que acaba em `KeyboardInterrupt`, que só quer dizer que o paraste tu.
 
@@ -571,7 +547,7 @@ Num Python anterior ao 3.14, uma mensagem pode ter outras palavras ou não ter o
 
 ## Desafios
 
-Faz cada desafio num ficheiro novo, como `desafio_1.py`, com o código do programa copiado para lá. Calcula os casos à mão antes de correres.
+Faz cada desafio num ficheiro novo, como `resumo_desafio_1.py`, com o código do programa copiado para lá. Calcula os casos à mão antes de correres.
 
 1. O quadro do torneio mostra a percentagem com o sinal colado ao número, como `Percentagem de vitórias: 44%`. Muda a última linha do resumo para aparecer exatamente assim. Pista: o `str` converte um número em texto, e `str(44)` dá `'44'`. Rever: [Juntar textos com `+` e `str`](../02-dados-e-interacao.md#juntar-textos-com--e-str).
 2. Acrescenta ao programa duas perguntas, os golos marcados e os golos sofridos. No resumo, mostra a diferença de golos e a média de golos marcados por jogo, arredondada a uma casa decimal. Com os resultados 4, 3, 2, e com 14 golos marcados e 9 sofridos, a diferença é 5. Pensa no que a diferença deve mostrar numa equipa que sofreu mais golos do que marcou.
