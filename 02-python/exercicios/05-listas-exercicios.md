@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Listas
 
-Nesta ficha, percorres listas para somar, contar, mudar, procurar e saltar valores, e trabalhas com listas de listas. Os exercícios 1 a 14 são obrigatórios. Trabalha na pasta `fp-python`, e decide de cabeça o resultado de cada caso antes de o correres. Quando o enunciado diz "como, por exemplo", copia só a forma da linha, porque os números são inventados. Para rever: o [guia do tema](../05-listas.md) e o [laboratório](../laboratorios/05-listas-laboratorio.md).
+Nesta ficha, percorres listas para somar, contar, mudar, procurar e saltar valores, e trabalhas com listas de listas. Os exercícios 1 a 15 são obrigatórios. Trabalha na pasta `fp-python`, e decide de cabeça o resultado de cada caso antes de o correres. Quando o enunciado diz "como, por exemplo", copia só a forma da linha, porque os números são inventados. Para rever: o [guia do tema](../05-listas.md) e o [laboratório](../laboratorios/05-listas-laboratorio.md).
 
 ## Percorrer uma lista
 
@@ -179,30 +179,35 @@ a) Escreve a lista na consola, numa só linha. Faz como no exercício 1: decide 
 
 b) Escreve a linha que dá o tempo do piloto 3 na segunda tentativa, contando o primeiro piloto como piloto 1.
 
-Rever: [Listas de listas: uma tabela numa só variável](../05-listas.md#listas-de-listas-uma-tabela-numa-só-variável).
+c) Afinal, o piloto 1 fez 36 segundos na segunda tentativa. Escreve a linha que corrige esse tempo, e confirma como ficou a tabela.
+
+Rever: [Listas de listas: uma tabela numa só variável](../05-listas.md#listas-de-listas-uma-tabela-numa-só-variável) e [Mudar um elemento pelo índice](../05-listas.md#mudar-um-elemento-pelo-índice).
 
 ### Exercício 12: O total de cada piloto
 
-Escreve o script `pilotos.py`, com a tabela do exercício 11, que faz três coisas, por esta ordem:
+Escreve o script `pilotos.py`, que começa com a tabela do exercício 11, já corrigida:
 
-a) Corrige o tempo do piloto 1 na segunda tentativa, que afinal foi 36.
+```python
+tempos = [[42, 36, 45, 40], [39, 41, 37, 44], [46, 43, 40, 41]]
+```
 
-b) Mostra o tempo total de cada piloto, um por linha.
-
-c) Mostra quanto somam os três tempos da primeira tentativa.
-
-O ecrã fica assim:
+Mostra o tempo total de cada piloto, um por linha. O ecrã fica assim:
 
 ```text
 Piloto 1 com 163 segundos
 Piloto 2 com 161 segundos
 Piloto 3 com 170 segundos
-Primeira tentativa: 127 segundos
 ```
 
-Rever: [Percorrer uma lista de listas: um `for` dentro de outro](../05-listas.md#percorrer-uma-lista-de-listas-um-for-dentro-de-outro) e [Percorrer uma coluna: o segundo índice não muda](../05-listas.md#percorrer-uma-coluna-o-segundo-índice-não-muda).
+Rever: [Percorrer uma lista de listas: um `for` dentro de outro](../05-listas.md#percorrer-uma-lista-de-listas-um-for-dentro-de-outro).
 
-### Exercício 13: As estrelas de cada mundo
+### Exercício 13: A última tentativa
+
+Escreve o script `tentativas.py`, com a tabela do exercício 12, que soma os três tempos da última tentativa e mostra `Última tentativa: 125 segundos`. Muda-o depois para somar a segunda tentativa, e mostrar `Segunda tentativa: 120 segundos`.
+
+Rever: [Percorrer uma coluna: o segundo índice não muda](../05-listas.md#percorrer-uma-coluna-o-segundo-índice-não-muda).
+
+### Exercício 14: As estrelas de cada mundo
 
 No jogo de plataformas do exercício 3, os níveis estão arrumados em mundos, e cada nível dá de 0 a 3 estrelas. As estrelas que a Inês ganhou estão numa lista de listas, com uma linha por mundo e um valor por nível. Os mundos não têm todos o mesmo número de níveis.
 
@@ -227,7 +232,7 @@ Começa por escrever o programa só para o primeiro mundo, `estrelas[0]`, como n
 
 ## Tudo junto
 
-### Exercício 14: Encontrar o erro
+### Exercício 15: Encontrar o erro
 
 O script `inventario.py` devia dizer se algum item do inventário de um jogo acabou, isto é, se algum tem 0 unidades. Cada elemento da lista é o número de unidades de um item. O script tem dois erros, de propósito.
 
@@ -286,7 +291,7 @@ Os golos que uma equipa marcou em cada jogo estão na lista `golos = [2, 0, 1, 0
 ## Critérios de conclusão
 
 - Nos exercícios 1 e 11, confirmaste na consola o que decidiste de cabeça.
-- Os scripts dos exercícios 2 a 10, 12 e 13 dão os resultados pedidos, em todas as listas de teste.
+- Os scripts dos exercícios 2 a 10 e 12 a 14 dão os resultados pedidos, em todas as listas de teste.
 - O `inventario.py` dá os quatro resultados esperados e tem as três linhas sobre o erro da primeira lista.
 
 ![Rodapé](../../imagens/rodape.png)

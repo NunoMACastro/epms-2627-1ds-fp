@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Seleção
 
-Nesta ficha, prevês o resultado de comparações e escreves programas que decidem, com `if`, `elif`, `else` e `match`. Os exercícios 1 a 11 são obrigatórios. Trabalha na pasta `fp-python`, e calcula de cabeça o resultado de cada caso antes de o correres. Para rever: o [guia do tema](../03-selecao.md) e o [laboratório](../laboratorios/03-selecao-laboratorio.md).
+Nesta ficha, prevês o resultado de comparações e escreves programas que decidem, com `if`, `elif`, `else` e `match`. Os exercícios 1 a 12 são obrigatórios. Trabalha na pasta `fp-python`, e calcula de cabeça o resultado de cada caso antes de o correres. Para rever: o [guia do tema](../03-selecao.md) e o [laboratório](../laboratorios/03-selecao-laboratorio.md).
 
 ## Uma decisão
 
@@ -133,7 +133,13 @@ Pensa no tipo de valor de cada resposta e em qual das leituras precisa de conver
 
 </details>
 
-### Exercício 10: A média de golos
+### Exercício 10: As estrelas de um filme
+
+Escreve o script `estrelas_filme.py`, que pergunta quantas estrelas dás a um filme, de 1 a 5, incluindo o 1 e o 5. Se o número não servir, escreve só "Avaliação inválida.". Se servir, escreve quantas estrelas faltam para o máximo, numa linha como "Faltam 2 para o máximo". Experimenta-o com 0, 1, 2, 4, 5 e 6.
+
+Rever: [Validar os valores antes de os usar](../03-selecao.md#validar-os-valores-antes-de-os-usar).
+
+### Exercício 11: A média de golos
 
 Escreve o script `media_golos.py`, que pergunta quantos jogos fez a tua equipa e quantos golos marcou ao todo. Se houve jogos, mostra a média de golos por jogo. Se a média passar de 2, escreve também "Grande ataque!". Se não houve jogos, escreve só "Ainda não houve jogos.". Experimenta-o com estes casos:
 
@@ -147,7 +153,7 @@ Rever: [Uma conta que só se faz num dos ramos](../03-selecao.md#uma-conta-que-s
 
 ## Tudo junto
 
-### Exercício 11: Encontrar o erro
+### Exercício 12: Encontrar o erro
 
 O script `pocao.py` devia dizer se o jogador pode comprar uma poção na loja de um jogo. A loja só vende a quem está no nível 5 ou acima, e a poção custa 50 moedas. Se o jogador comprar, o script diz com quantas moedas fica. O script tem três erros, de propósito.
 
@@ -226,7 +232,7 @@ Experimenta-o com as nove combinações possíveis de jogadas. Podes supor que o
 ## Critérios de conclusão
 
 - No exercício 1, experimentaste as nove linhas na consola.
-- Os scripts dos exercícios 2 a 10 correm e dão o resultado certo em todos os casos de teste, também nos que acrescentaste ou escolheste.
+- Os scripts dos exercícios 2 a 11 correm e dão o resultado certo em todos os casos de teste, também nos que acrescentaste ou escolheste.
 - O `escalao.py` tem, junto de cada ramo, os casos que passam por ele.
 - O `pocao.py` dá os resultados certos nos quatro casos e tem as três linhas sobre o erro que não dá mensagem.
 

@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Funções
 
-Nesta ficha, escreves funções com números e com listas, e prevês o que uma chamada devolve. Os exercícios 1 a 11 são obrigatórios. Trabalha na pasta `fp-python`. Cada função que escreveres leva documentação. As que devolvem um valor levam também linhas de teste, com o esperado calculado antes de correres. Quando os testes baterem certo, desliga-os com `#`. Para rever: o [guia do tema](../06-funcoes.md) e o [laboratório](../laboratorios/06-funcoes-laboratorio.md).
+Nesta ficha, escreves funções com números, funções com listas e funções que perguntam, e prevês o que uma chamada devolve. Os exercícios 1 a 12 são obrigatórios. Trabalha na pasta `fp-python`. Cada função que escreveres leva documentação. As que calculam ou verificam levam também linhas de teste, com o esperado calculado antes de correres. Quando os testes baterem certo, desliga-os com `#`. Para rever: o [guia do tema](../06-funcoes.md) e o [laboratório](../laboratorios/06-funcoes-laboratorio.md).
 
 ## Funções com números
 
@@ -91,7 +91,7 @@ Desenha primeiro a reta das idades, com as regiões e as fronteiras.
 
 </details>
 
-## Funções com listas
+## Funções com listas e funções que perguntam
 
 ### Exercício 6: Os dias sem treino
 
@@ -125,7 +125,13 @@ Os do Rui:
 
 Rever: [Uma função também pode só mostrar, ou só perguntar](../06-funcoes.md#uma-função-também-pode-só-mostrar-ou-só-perguntar) e [Percorrer a lista pelo índice, com `range` e `len`](../05-listas.md#percorrer-a-lista-pelo-índice-com-range-e-len).
 
-### Exercício 9: Os lugares da sala
+### Exercício 9: O mês dos teus anos
+
+No script `mes_aniversario.py`, escreve a função `pedir_mes()`, que não recebe nada. Pergunta em que mês fazes anos, de 1 a 12, volta a perguntar enquanto o número não servir, e devolve o mês. Não leva linhas de teste, porque lê do teclado. A parte principal usa-a e escreve uma linha como "Fazes anos no mês 5". Testa o programa, numa só execução, com 0, 13 e 5.
+
+Rever: [Uma função também pode só mostrar, ou só perguntar](../06-funcoes.md#uma-função-também-pode-só-mostrar-ou-só-perguntar) e [A validação repetida pede o valor outra vez](../04-ciclos-while-e-for.md#a-validação-repetida-pede-o-valor-outra-vez).
+
+### Exercício 10: Os lugares da sala
 
 Queremos um programa para marcar lugares numa sala de cinema. Um lugar livre é `"."`, e um lugar ocupado é `"X"`. Cada linha da lista é uma fila:
 
@@ -167,7 +173,7 @@ Numa coluna, muda a fila e o índice do lugar é sempre o mesmo.
 
 ## Tudo junto
 
-### Exercício 10: Encontrar o erro
+### Exercício 11: Encontrar o erro
 
 O script `moedas_erros.py` trabalha com as moedas que um jogador apanhou em cada nível de um jogo de plataformas. Num nível com 50 moedas ou mais, o jogador ganha uma estrela. O script devia mostrar o total de moedas e em quantos níveis se ganhou a estrela. Tem três erros, de propósito.
 
@@ -236,7 +242,7 @@ Depois de cada correção, corre outra vez e compara o resultado com o esperado.
 
 </details>
 
-### Exercício 11: A função mistério
+### Exercício 12: A função mistério
 
 Esta função foi escrita por outra pessoa. Falta-lhe a documentação, e o nome não diz o que ela faz:
 
@@ -301,6 +307,7 @@ A parte principal lê os números e escreve as mensagens das rondas e do fim. Pa
 - O `combate.py` tem um `print` para cada uma das seis chamadas.
 - Nenhuma das funções que calculam tem um `print` ou um `input`.
 - O `preferidos.py` usa a mesma função para as duas listas.
+- O `mes_aniversario.py` só aceita um mês de 1 a 12. A função pergunta e devolve, e é a parte principal que escreve o mês.
 - O `sala.py` conta os lugares livres e marca o lugar pedido. Recusa um lugar ocupado e um que não existe, e a sala fica igual.
 - O `moedas_erros.py` dá os resultados certos com as três listas e tem as três linhas sobre o erro que não deu mensagem.
 - O `misterio.py` tem o pseudocódigo, a função com um nome novo e a documentação, e uma linha de teste para cada chamada.

@@ -497,7 +497,7 @@ Que amigo? 2
 Escolheste o amigo 2
 ```
 
-A `mostrar_moedas` chama-se sozinha numa linha, sem guardar nada. Também devolve `None`, mas aqui não é um erro, porque ninguém esperava um valor. A `pedir_amigo` pergunta e devolve a resposta já confirmada.
+A `mostrar_moedas` chama-se sozinha numa linha, sem guardar nada. Também devolve `None`, mas aqui não é um erro, porque ninguém esperava um valor. A `pedir_amigo` pergunta e devolve a resposta já confirmada. Uma função que não precisa de receber nada tem os parênteses vazios, no `def` e na chamada, como `def pedir_idade():` e `pedir_idade()`.
 
 O que não se mistura são os papéis. Uma função que calcula ou verifica devolve, e não escreve nem pergunta: só assim se testa com linhas de teste. Uma função que só mostra ou só pergunta diz isso na documentação, e experimenta-se a correr o programa.
 

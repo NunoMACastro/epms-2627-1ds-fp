@@ -64,7 +64,7 @@ O programa lê os pontos de cada partida com um `while`, o `Enquanto` do pseudoc
    | 15, -1 | 1 | `Partidas jogadas: 1` |
    | 12, 0, 9, -1 | 3 | `Partidas jogadas: 3` |
 
-   O programa escreve a pergunta e fica à espera. Clica no terminal, escreve cada valor e carrega em Enter. O que deves ver: em cada caso, o que está na última coluna da tabela. O -1 nunca é contado, e o 0 conta como partida. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   Responde a cada pergunta com um valor, pela ordem da tabela. O que deves ver: em cada caso, o que está na última coluna da tabela. O -1 nunca é contado, e o 0 conta como partida. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 3. Experimenta outra sentinela: muda a constante para `SENTINELA = 0`, corre e escreve 12 e 0. O que deves ver: o programa acaba logo, com `Partidas jogadas: 1`. O 0 é um dado verdadeiro, o de uma partida sem pontos, e por isso não serve para dizer "acabou". Volta a pôr o -1.
 
@@ -80,7 +80,7 @@ Tiras de propósito a atualização, para veres um ciclo infinito e aprenderes a
 
    O que deves ver: depois do 12, não aparece mais nada, e o terminal não fica pronto para outro comando. Está a dar voltas sem fim, muito depressa, porque `pontos` vale sempre 12 e a condição dá sempre `True`. Se escrevesses logo -1, o ciclo dava zero voltas, e não se notava o erro.
 
-2. Clica no terminal e carrega em Ctrl+C: segura a tecla Ctrl (no macOS, a Control, e não a Cmd) e carrega na tecla C. O que deves ver no fim do ecrã:
+2. Para o programa com Ctrl+C, no terminal. O que deves ver no fim do ecrã:
 
    ```text
    Traceback (most recent call last):
@@ -430,7 +430,7 @@ print("Jogadores que chegaram à meta:", na_meta)
 
 ### O programa não termina
 
-Olha para o cursor. À frente de uma pergunta, o programa está à espera da tua resposta. Numa linha vazia, ou com o ecrã a encher-se com a mesma linha, é um ciclo infinito. Clica no terminal, carrega em Ctrl+C e procura a atualização que falta.
+Olha para o cursor. À frente de uma pergunta, o programa está à espera da tua resposta. Numa linha vazia, ou com o ecrã a encher-se com a mesma linha, é um ciclo infinito. Para-o com Ctrl+C e procura a atualização que falta.
 
 ### `SyntaxError: expected ':'`
 

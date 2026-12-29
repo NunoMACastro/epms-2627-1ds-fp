@@ -519,7 +519,8 @@ Comparaste os cinco casos com o que calculaste antes. Os quatro primeiros coinci
 1. Guardaste o ficheiro? O Python corre o que está no disco, e não o que vês no ecrã. No VS Code, uma bola cheia no separador do ficheiro quer dizer que há alterações por guardar.
 2. Estás na pasta certa? No terminal, o texto antes do cursor tem de ter `fp-python` no fim, antes do `>` ou do `%`. Se não tiver, fecha o terminal e abre outro.
 3. Estás na consola do Python sem quereres? Se a linha começa por `>>>`, escreve `exit()` e carrega em Enter.
-4. O programa ficou parado? A partir da fase 6, ele espera pelas tuas respostas. Para o parares a meio, carrega em Ctrl+C no terminal, também no macOS. Aparece uma mensagem que acaba em `KeyboardInterrupt`, que só quer dizer que o paraste tu.
+4. O programa ficou parado? A partir da fase 6, ele espera pelas tuas respostas. Para o parares a meio, clica no terminal e carrega em Ctrl+C. No macOS também é Ctrl+C, com a tecla Control, e não com a Cmd. Aparece uma mensagem que acaba em `KeyboardInterrupt`, que só quer dizer que o paraste tu.
+5. Não tens a pasta `fp-python`, ou não te lembras de como se cria um ficheiro ou se abre o terminal ou a consola? Vê [Preparar o projeto](01-do-pseudocodigo-ao-python-laboratorio.md#preparar-o-projeto) e as fases 1 e 2 do laboratório 01.
 
 ### `NameError: name '...' is not defined`
 

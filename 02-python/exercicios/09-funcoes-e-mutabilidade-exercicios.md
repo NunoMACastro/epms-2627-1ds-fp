@@ -42,7 +42,7 @@ com_escudo = com_item(copia, "escudo")
 guardar(copia, "corda")
 ```
 
-Sem correres, decide o que guardam, no fim, as quatro variáveis: `mochila`, `reserva`, `copia` e `com_escudo`. Confirma no script `mochila.py`, com as duas funções, a parte principal e um `print` para cada variável. Se te enganaste numa, explica num comentário, junto do `print` dela, o que aconteceu à lista.
+Sem correres, decide o que guardam, no fim, as quatro variáveis: `mochila`, `reserva`, `copia` e `com_escudo`. Confirma no script `mochila.py`, com as duas funções, a parte principal e um `print` para cada variável. Se te enganaste numa, procura no guia a explicação.
 
 Rever: [Dois nomes para a mesma lista](../09-funcoes-e-mutabilidade.md#dois-nomes-para-a-mesma-lista) e [As funções que alteram e as funções que devolvem](../09-funcoes-e-mutabilidade.md#as-funções-que-alteram-e-as-funções-que-devolvem).
 
@@ -106,7 +106,7 @@ def passa_de_nivel(pontos):
     return pontos >= PONTOS_PARA_PASSAR
 ```
 
-Copia-a para o ficheiro `nivel_seguinte.py` e escreve três testes com `assert`, com 99, 100 e 101 pontos. Quando passarem todos, troca o `>=` por `>` e corre outra vez. Num comentário no fim, diz que teste falhou e porquê, e volta a pôr o `>=`.
+Copia-a para o ficheiro `nivel_seguinte.py` e escreve três testes com `assert`, com 99, 100 e 101 pontos. Quando passarem todos, troca o `>=` por `>` e corre outra vez: só um deles falha. Vê qual é, e volta a pôr o `>=`.
 
 Rever: [O `assert` confirma um teste sem escrever nada](../09-funcoes-e-mutabilidade.md#o-assert-confirma-um-teste-sem-escrever-nada).
 
@@ -403,9 +403,9 @@ No script `mapa.py`, escreve a função `com_tesouro(mapa, numero_linha, numero_
 
 ## Critérios de conclusão
 
-- O `mochila.py` tem um `print` para cada uma das quatro variáveis, com um comentário onde te enganaste.
+- O `mochila.py` tem um `print` para cada uma das quatro variáveis.
 - O `enganos.py` mostra as três linhas certas, e a `perder_vida` recebe e devolve as vidas.
-- O `nivel_seguinte.py` tem os três testes a passar, e o comentário do fim diz qual falhava com o `>`.
+- O `nivel_seguinte.py` tem os três testes a passar, com o `>=`.
 - O `fila_nova.py`, o `precos.py` e o `placar.py` dão o que o enunciado pede. As funções têm o contrato na documentação, e os testes passam.
 - O `frascos.py` e o `fotos.py` mostram as listas certas.
 - O `duracoes.py` tem três funções com listas em compreensão, um comentário a explicar a quarta, e os oito testes passam.

@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Textos e listas que mudam
 
-Praticas os textos, com os índices, as fatias e os métodos, e as listas que crescem e encolhem. Os exercícios 1 a 14 são obrigatórios. Trabalha na pasta `fp-python`, e escreve as respostas por palavras em comentários, no próprio script. Para rever: o [guia do tema](../07-textos-e-listas-que-mudam.md) e o [laboratório](../laboratorios/07-textos-e-listas-que-mudam-laboratorio.md).
+Praticas os textos, com os índices, as fatias e os métodos, e as listas que crescem e encolhem. Os exercícios 1 a 15 são obrigatórios. Trabalha na pasta `fp-python`, e escreve as respostas por palavras em comentários, no próprio script. Para rever: o [guia do tema](../07-textos-e-listas-que-mudam.md) e o [laboratório](../laboratorios/07-textos-e-listas-que-mudam-laboratorio.md).
 
 ## Os textos
 
@@ -67,13 +67,26 @@ Conta os índices de `"07:45"`, carácter a carácter, antes de escolheres as fa
 
 </details>
 
-### Exercício 6: O número da camisola
+### Exercício 6: O marcador
+
+Escreve o script `marcador.py`, que começa com estas quatro variáveis. Com uma f-string, mostra `Portugal 3-1 Espanha`, numa só linha. Muda depois os golos para 0 e 2, e confirma que aparece `Portugal 0-2 Espanha`.
+
+```python
+casa = "Portugal"
+golos_casa = 3
+visitante = "Espanha"
+golos_visitante = 1
+```
+
+Rever: [As f-strings juntam textos e valores](../07-textos-e-listas-que-mudam.md#as-f-strings-juntam-textos-e-valores).
+
+### Exercício 7: O número da camisola
 
 Escreve o script `camisola.py`, que pergunta o número da camisola até a pessoa escrever só algarismos, e depois mostra `Camisola número 10.`, com o número certo. Testa-o, numa só execução, com `dez`, `-3` e `10`.
 
-Rever: [O `isdigit` confirma que um texto só tem algarismos](../07-textos-e-listas-que-mudam.md#o-isdigit-confirma-que-um-texto-só-tem-algarismos).
+Rever: [O `isdigit` confirma que um texto só tem algarismos](../07-textos-e-listas-que-mudam.md#o-isdigit-confirma-que-um-texto-só-tem-algarismos) e [As f-strings juntam textos e valores](../07-textos-e-listas-que-mudam.md#as-f-strings-juntam-textos-e-valores).
 
-### Exercício 7: O PIN do telemóvel
+### Exercício 8: O PIN do telemóvel
 
 Um PIN de telemóvel tem exatamente quatro algarismos. Escreve o script `pin.py`, que lê um PIN e volta a pedi-lo até ser aceite. Em cada recusa, escreve `O PIN tem de ter 4 algarismos.`, e no fim `PIN aceite.`. Experimenta-o, numa só execução, com `12a4`, `123`, `12345` e `0121`: só o último é aceite.
 
@@ -81,7 +94,7 @@ Rever: [O `isdigit` confirma que um texto só tem algarismos](../07-textos-e-lis
 
 ## As listas que mudam
 
-### Exercício 8: O baralho
+### Exercício 9: O baralho
 
 Num jogo, a carta de cima do baralho é a última da lista. Escreve o script `baralho.py`, que começa com estas duas listas. Tira duas cartas do baralho, uma de cada vez, e junta-as à mão. No fim, mostra a mão e quantas cartas ficam no baralho.
 
@@ -99,7 +112,7 @@ No baralho: 2
 
 Rever: [O `pop` tira um elemento pela posição](../07-textos-e-listas-que-mudam.md#o-pop-tira-um-elemento-pela-posição) e [O `append` faz uma lista crescer](../07-textos-e-listas-que-mudam.md#o-append-faz-uma-lista-crescer).
 
-### Exercício 9: A lista de tarefas
+### Exercício 10: A lista de tarefas
 
 A lista de tarefas do teu telemóvel começa assim:
 
@@ -107,7 +120,7 @@ A lista de tarefas do teu telemóvel começa assim:
 tarefas = ["estudar Python", "arrumar o quarto", "treino"]
 ```
 
-Escreve o script `tarefas.py`, com esta lista, que faz, por esta ordem, o que cada pedido diz. Cada pedido de a) a d) é uma linha, ou duas. Em cada um, usa um método das listas que ainda não usaste.
+Escreve o script `tarefas.py`, que começa com esta lista e faz, por ordem, o que os pedidos dizem. Cada pedido de a) a d) faz-se com uma ou duas linhas de código. Usa neles quatro métodos diferentes das listas, um em cada.
 
 a) Chegou uma tarefa urgente, `"entregar a ficha"`, que passa para o primeiro lugar da lista.
 
@@ -117,11 +130,11 @@ c) Lembraste-te de `"ligar à avó"`, que fica para o fim.
 
 d) Fizeste a primeira tarefa da lista: sai da lista, e o programa escreve `Feita:` e o nome dela.
 
-e) O programa mostra quantas tarefas faltam e a lista, numerada a partir do 1, uma por linha. A primeira linha diz `Faltam` e o número de tarefas, como, por exemplo, `Faltam 5 tarefas:`. Cada tarefa vem numa linha, como, por exemplo, `1. fazer a mochila`.
+e) O programa mostra quantas tarefas faltam e a lista, numerada a partir do 1, uma por linha. A primeira dessas linhas diz `Faltam` e o número de tarefas, como, por exemplo, `Faltam 5 tarefas:`. Cada tarefa vem numa linha, como, por exemplo, `1. fazer a mochila`.
 
-Rever: [O `remove` e o `insert` também mudam a lista](../07-textos-e-listas-que-mudam.md#o-remove-e-o-insert-também-mudam-a-lista) e [Os textos não mudam, as listas mudam](../07-textos-e-listas-que-mudam.md#os-textos-não-mudam-as-listas-mudam).
+Rever: [O `remove` e o `insert` também mudam a lista](../07-textos-e-listas-que-mudam.md#o-remove-e-o-insert-também-mudam-a-lista), [Os textos não mudam, as listas mudam](../07-textos-e-listas-que-mudam.md#os-textos-não-mudam-as-listas-mudam) e [As f-strings juntam textos e valores](../07-textos-e-listas-que-mudam.md#as-f-strings-juntam-textos-e-valores).
 
-### Exercício 10: O jogo dos animais
+### Exercício 11: O jogo dos animais
 
 Cada jogador diz um animal, e o jogo acaba quando alguém repetir um. Escreve o script `animais.py`, que lê os animais, um de cada vez, e os guarda numa lista. Para o programa, `gato`, `GATO` e ` gato ` são o mesmo animal. O ecrã fica assim:
 
@@ -135,13 +148,13 @@ Animais diferentes: 2
 
 Rever: [O `in` procura um elemento numa lista](../07-textos-e-listas-que-mudam.md#o-in-procura-um-elemento-numa-lista).
 
-### Exercício 11: Os golos do torneio
+### Exercício 12: Os golos do torneio
 
 Escreve o script `golos.py`, que começa com os golos de uma equipa em cinco jogos, `golos = [2, 0, 3, 1, 4]`. Mostra o total, o número mais alto, o mais baixo e a lista por ordem, cada um numa linha.
 
 Rever: [O `sum`, o `max`, o `min` e o `sorted` trabalham com listas](../07-textos-e-listas-que-mudam.md#o-sum-o-max-o-min-e-o-sorted-trabalham-com-listas).
 
-### Exercício 12: Os lançamentos de dardos
+### Exercício 13: Os lançamentos de dardos
 
 Num jogo de dardos, cada lançamento vale de 0 a 60 pontos. Escreve o script `dardos.py`, que lê as pontuações dos lançamentos, uma de cada vez, até a pessoa carregar em Enter sem escrever nada. No fim, mostra quantos lançamentos houve, o total de pontos, o melhor lançamento, o pior e as pontuações por ordem. Se não houver nenhum lançamento, escreve só `Não houve lançamentos.`. Não precisas de validar as pontuações: quem usa o programa escreve sempre um número de 0 a 60. Com 20 e 5, o ecrã fica assim:
 
@@ -169,7 +182,7 @@ Faz primeiro a versão que funciona com pontuações, e só depois trata o caso 
 
 ## Tudo junto
 
-### Exercício 13: Prever na consola
+### Exercício 14: Prever na consola
 
 Na consola do Python, escreve as linhas abaixo, por esta ordem. Em cada linha com uma letra, decide primeiro o que vai aparecer, e só depois a escreves. As outras linhas não mostram nada, mas criam ou mudam os valores.
 
@@ -197,7 +210,7 @@ A letra e o parêntese não se escrevem: a linha `a)` é só `nome[0]`. Se te en
 
 Rever: [Uma fatia é um pedaço do texto](../07-textos-e-listas-que-mudam.md#uma-fatia-é-um-pedaço-do-texto), [Os métodos arrumam um texto](../07-textos-e-listas-que-mudam.md#os-métodos-arrumam-um-texto) e [Os textos não mudam, as listas mudam](../07-textos-e-listas-que-mudam.md#os-textos-não-mudam-as-listas-mudam).
 
-### Exercício 14: Encontrar o erro
+### Exercício 15: Encontrar o erro
 
 O script `palavra_do_dia.py` devia ler uma frase e contar quantas vezes aparece a palavra do dia, sem ligar às maiúsculas. Tem três erros, de propósito.
 
@@ -248,7 +261,7 @@ Depois de corrigires um erro, volta a correr e compara o ecrã com o esperado.
 
 ### Desafio 1: A frase vazia
 
-Corre o teu `palavra_do_dia.py` corrigido e carrega logo em Enter, sem escrever nenhuma frase. O que acontece, e porquê? Muda o script para que, com uma frase vazia, escreva só `Não escreveste nenhuma frase.`, e confirma que os três casos do exercício 14 continuam certos.
+Corre o teu `palavra_do_dia.py` corrigido e carrega logo em Enter, sem escrever nenhuma frase. Muda depois o script para que, com uma frase vazia, escreva só `Não escreveste nenhuma frase.`, e confirma que os três casos do exercício 15 continuam certos.
 
 ### Desafio 2: As iniciais
 
@@ -323,12 +336,12 @@ Compara o primeiro carácter com o último, o segundo com o penúltimo, e assim 
 
 ## Critérios de conclusão
 
-- Os scripts dos exercícios 1, 2, 3, 6, 8, 10 e 11 mostram o que o enunciado pede.
+- Os scripts dos exercícios 1, 2, 3, 6, 7, 9, 11 e 12 mostram o que o enunciado pede.
 - O `spoiler.py` e o `despertador.py` dão o resultado certo em todos os casos. Cada um tem a sua função, com documentação e linhas de teste.
 - O `pin.py` volta a pedir o PIN até ser aceite, e aceita o `0121`.
-- O `tarefas.py` usa um método diferente em cada pedido e mostra as tarefas que faltam, numeradas.
+- O `tarefas.py` usa um método diferente em cada pedido de a) a d), e mostra as tarefas que faltam, numeradas.
 - O `dardos.py` dá o resultado certo com quatro pontuações, com uma e sem nenhuma.
-- Confirmaste na consola as previsões do exercício 13.
+- Confirmaste na consola as previsões do exercício 14.
 - O `palavra_do_dia.py` dá os resultados certos com as três frases e tem no fim as três linhas sobre o erro que não dá mensagem.
 
 ![Rodapé](../../imagens/rodape.png)

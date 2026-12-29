@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Ciclos while e for
 
-Nesta ficha, prevês as voltas de um ciclo e escreves os teus, com `while` e com `for`. Os exercícios 1 a 10 são obrigatórios. Trabalha na pasta `fp-python`, e decide de cabeça o resultado de cada caso antes de o correres. Para rever: o [guia do tema](../04-ciclos-while-e-for.md) e o [laboratório](../laboratorios/04-ciclos-while-e-for-laboratorio.md).
+Nesta ficha, prevês as voltas de um ciclo e escreves os teus, com `while` e com `for`. Os exercícios 1 a 13 são obrigatórios. Trabalha na pasta `fp-python`, e decide de cabeça o resultado de cada caso antes de o correres. Para rever: o [guia do tema](../04-ciclos-while-e-for.md) e o [laboratório](../laboratorios/04-ciclos-while-e-for-laboratorio.md).
 
 ## Prever as voltas
 
@@ -63,7 +63,13 @@ O volume de um telemóvel vai de 0 a 100. Escreve o script `volume.py`, que perg
 
 Rever: [A validação repetida pede o valor outra vez](../04-ciclos-while-e-for.md#a-validação-repetida-pede-o-valor-outra-vez).
 
-### Exercício 4: O número de jogadores
+### Exercício 4: O vídeo viral
+
+Um vídeo começa com 100 visualizações, e o número duplica todos os dias. Escreve o script `viral.py`, que conta quantos dias passam até o vídeo ter 5000 visualizações ou mais, e mostra `Dias: 6`. Muda depois as 5000 para 100, e confirma que mostra `Dias: 0`.
+
+Rever: [As três peças de um ciclo](../04-ciclos-while-e-for.md#as-três-peças-de-um-ciclo) e [O contador e o acumulador](../04-ciclos-while-e-for.md#o-contador-e-o-acumulador).
+
+### Exercício 5: O número de jogadores
 
 Um jogo de tabuleiro joga-se com 2 a 6 jogadores, incluindo o 2 e o 6. Escreve o script `jogadores_ciclo.py`, que pergunta quantos jogadores há. Enquanto o número não der, escreve "Esse número não dá. Escreve de 2 a 6:" e pergunta outra vez. Quando o número for aceite, escreve uma linha como "Jogo para 4 jogadores". No fim, escreve também quantas respostas foram recusadas, como "Respostas recusadas: 2".
 
@@ -85,13 +91,13 @@ Para contar as respostas recusadas, pensa em que linha do programa sabes que uma
 
 </details>
 
-### Exercício 5: A pizza
+### Exercício 6: A pizza
 
 Vais dividir uma pizza com os amigos, e cada um diz quantos euros põe. Escreve o script `pizza.py`, que lê o valor de cada amigo, um número inteiro, até aparecer o 0. No fim, mostra quanto se juntou. Com 3, 5, 2 e 0, mostra `Juntaram 10 euros`. Experimenta-o também com o 0 logo à primeira.
 
 Rever: [Ler até à sentinela](../04-ciclos-while-e-for.md#ler-até-à-sentinela) e [O contador e o acumulador](../04-ciclos-while-e-for.md#o-contador-e-o-acumulador).
 
-### Exercício 6: O carrinho da loja do jogo
+### Exercício 7: O carrinho da loja do jogo
 
 Na loja de um jogo, compras itens com moedas, e tens 500 moedas. Todos os itens da loja custam pelo menos 1 moeda. Escreve o script `carrinho.py`, que pede o preço de cada item que queres comprar, até escreveres 0. No fim, mostra quantos itens tens no carrinho e o total. Depois diz se as tuas moedas chegam e quantas sobram, ou que não chegam e quantas faltam.
 
@@ -117,29 +123,42 @@ O que muda em relação à bilheteira do guia é o que fazes depois do ciclo.
 
 ## Repetir com `for`
 
-### Exercício 7: As flexões
+### Exercício 8: As flexões
 
 Escreve o script `flexoes.py`, que pergunta quantas flexões vais fazer e as conta, uma por linha, a partir da 1. Com 3, escreve `Flexão 1`, `Flexão 2` e `Flexão 3`. Experimenta-o também com 1 e com 0.
 
 Rever: [Contar voltas com `for` e `range`](../04-ciclos-while-e-for.md#contar-voltas-com-for-e-range) e [Um `for` com um número lido do teclado](../04-ciclos-while-e-for.md#um-for-com-um-número-lido-do-teclado).
 
-### Exercício 8: O mealheiro
+### Exercício 9: O mealheiro
 
 No primeiro dia, guardas 1 euro no mealheiro. No segundo dia, guardas 2 euros, no terceiro, 3, e assim por diante. Escreve o script `mealheiro.py`, que pergunta durante quantos dias o vais fazer e mostra quanto tens no fim. Com 4 dias, são 10 euros. Experimenta-o também com 1 e com 0.
 
 Rever: [Um `for` com um número lido do teclado](../04-ciclos-while-e-for.md#um-for-com-um-número-lido-do-teclado) e [O contador e o acumulador](../04-ciclos-while-e-for.md#o-contador-e-o-acumulador).
 
-### Exercício 9: O treino de lançamentos
+### Exercício 10: O quiz
 
-Num treino de basquetebol, fazes séries de 10 lançamentos ao cesto. Uma série é boa quando marcas 7 cestos ou mais. Escreve o script `lancamentos.py`, que pergunta quantas séries fizeste e depois quantos cestos marcaste em cada uma, como "Cestos da série 1?". Quem usa o programa escreve sempre um número de 0 a 10. No fim, o script mostra três coisas:
+Fizeste um quiz de 5 perguntas. Escreve o script `quiz_certas.py`, que pergunta, para cada uma delas, se acertaste. A pessoa responde `s` ou `n`. No fim, mostra quantas acertaste, numa linha como `Certas: 3`. Experimenta-o com s, n, s, s e n, e depois com cinco n.
+
+Rever: [Contar voltas com `for` e `range`](../04-ciclos-while-e-for.md#contar-voltas-com-for-e-range) e [Contar só algumas voltas](../04-ciclos-while-e-for.md#contar-só-algumas-voltas).
+
+### Exercício 11: Os cromos repetidos
+
+Escreve o script `pacotes.py`, que pergunta quantos pacotes de cromos abriste e quantos repetidos saíram em cada um. No fim, mostra a média de repetidos por pacote. Com 3 pacotes, de 2, 0 e 4 repetidos, mostra `Média: 2.0`. Com 0 pacotes, mostra `Sem pacotes, não há média.`.
+
+Rever: [Um `for` com um número lido do teclado](../04-ciclos-while-e-for.md#um-for-com-um-número-lido-do-teclado) e [A média, só quando há valores](../04-ciclos-while-e-for.md#a-média-só-quando-há-valores).
+
+### Exercício 12: O treino de lançamentos
+
+Num treino de basquetebol, fazes séries de 10 lançamentos ao cesto. Uma série é boa quando marcas 7 cestos ou mais. Escreve o script `lancamentos.py`, que pergunta quantas séries fizeste e depois quantos cestos marcaste em cada uma, como "Cestos da série 1?". Quem usa o programa escreve sempre um número de 0 a 10. No fim, o script mostra quatro coisas:
 
 - o total de cestos;
 - quantas séries foram boas;
-- quantos lançamentos falhaste, ao todo.
+- quantos lançamentos falhaste, ao todo;
+- a média de cestos por série. Se não fizeste nenhuma série, uma frase a dizer que não há média.
 
 Experimenta-o com 4 séries de 8, 5, 7 e 10 cestos, com 0 séries, e com 1 série de 6 cestos.
 
-Rever: [Um `for` com um número lido do teclado](../04-ciclos-while-e-for.md#um-for-com-um-número-lido-do-teclado) e [Contar só algumas voltas](../04-ciclos-while-e-for.md#contar-só-algumas-voltas).
+Rever: [Um `for` com um número lido do teclado](../04-ciclos-while-e-for.md#um-for-com-um-número-lido-do-teclado), [Contar só algumas voltas](../04-ciclos-while-e-for.md#contar-só-algumas-voltas) e [A média, só quando há valores](../04-ciclos-while-e-for.md#a-média-só-quando-há-valores).
 
 <details>
 <summary>Pista</summary>
@@ -150,7 +169,7 @@ Quantos lançamentos fizeste, ao todo?
 
 ## Tudo junto
 
-### Exercício 10: Encontrar o erro
+### Exercício 13: Encontrar o erro
 
 O script `recompensas.py` devia escrever a recompensa de cada dia de uma semana num jogo. Quem entra todos os dias ganha 10 moedas no dia 1, 20 no dia 2, e assim por diante, sempre mais 10. No fim, devia escrever o total da semana. Tem três erros, de propósito.
 
@@ -208,7 +227,7 @@ As mensagens do enunciado do projeto têm de aparecer palavra por palavra, como 
 
 ### Desafio 2: O mesmo ciclo com `while`
 
-Escreve o `lancamentos_while.py`, que faz o mesmo que o `lancamentos.py` do exercício 9, mas com um ciclo `while` no lugar do `for`. Nos três casos do exercício 9, os dois scripts têm de dar o mesmo. Num comentário no início do `lancamentos_while.py`, responde a duas perguntas.
+Escreve o `lancamentos_while.py`, que faz o mesmo que o `lancamentos.py` do exercício 12, mas com um ciclo `while` no lugar do `for`. Nos três casos do exercício 12, os dois scripts têm de dar o mesmo. Num comentário no início do `lancamentos_while.py`, responde a duas perguntas.
 
 a) Quais são as três peças do teu `while`: a inicialização, a condição e a atualização?
 
@@ -217,7 +236,7 @@ b) Qual dos dois ciclos preferes para este problema, e porquê? Responde numa ou
 ## Critérios de conclusão
 
 - Confirmaste no computador as tuas previsões do exercício 1, e o `contagem_vidas.py` tem as linhas de observação.
-- Os scripts dos exercícios 2 a 9 dão o resultado certo em todos os casos de teste. O `carrinho.py` tem o comentário sobre a sentinela.
+- Os scripts dos exercícios 2 a 12 dão o resultado certo em todos os casos de teste. O `carrinho.py` tem o comentário sobre a sentinela.
 - O `recompensas.py` dá o ecrã certo, também com `DIAS` a 3, e tem as três linhas sobre o erro do total.
 
 ![Rodapé](../../imagens/rodape.png)

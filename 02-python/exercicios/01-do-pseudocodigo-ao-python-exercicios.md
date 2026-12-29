@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Do pseudocódigo ao Python
 
-Nesta ficha, escreves no ecrã com o `print`, escolhes a ferramenta certa para cada tarefa e encontras erros. Os exercícios 1 a 7 são obrigatórios. Trabalha na pasta `fp-python`, e começa cada script por um comentário com o nome do ficheiro e o que ele faz. Para rever: o [guia do tema](../01-do-pseudocodigo-ao-python.md) e o [laboratório](../laboratorios/01-do-pseudocodigo-ao-python-laboratorio.md).
+Nesta ficha, escreves no ecrã com o `print`, escolhes a ferramenta certa para cada tarefa e encontras erros. Os exercícios 1 a 7 são obrigatórios. Trabalha na pasta `fp-python`, e começa cada script por um comentário com o nome do ficheiro e o que ele faz. As respostas do exercício 5 ficam no `respostas-01.md`. Para rever: o [guia do tema](../01-do-pseudocodigo-ao-python.md) e o [laboratório](../laboratorios/01-do-pseudocodigo-ao-python-laboratorio.md).
 
 ## Escrever no ecrã
 

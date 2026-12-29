@@ -267,6 +267,8 @@ print("Moedas dos níveis jogados:", total)
 
 Aparece `Moedas dos níveis jogados: 37`. O 0 do quarto nível entra na soma, porque é um nível jogado em que não apanhaste moedas. O -1 não é um número de moedas: é um sinal combinado, e por isso fica numa constante, a `NAO_JOGADO`.
 
+O erro típico é escrever `break` no lugar do `continue`. O ciclo acaba no primeiro -1, e o programa mostra `Moedas dos níveis jogados: 15`, sem nenhuma mensagem de erro.
+
 <details>
 <summary>Para ires mais longe: o <code>continue</code> num <code>while</code></summary>
 

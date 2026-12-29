@@ -112,7 +112,7 @@ A última linha mostra 4, e não 3: o ciclo só para quando `vezes` passa o limi
 
 Sem a linha `vezes = vezes + 1`, a variável vale sempre 1, e a condição dá sempre `True`. É um ciclo infinito: o ecrã enche-se de linhas iguais, e "Fim da tabuada" nunca aparece.
 
-Para parar o programa, clica no terminal e carrega em Ctrl+C. No macOS também é Ctrl+C, com a tecla Control, e não com a Cmd. O fim do ecrã fica parecido com isto:
+Para parar o programa, usa o Ctrl+C no terminal, como no laboratório 02. O fim do ecrã fica parecido com isto:
 
 ```text
 7 x 1 = 7
@@ -223,7 +223,7 @@ O contador e o acumulador começam em 0, antes do ciclo. Se `bilhetes = 0` passa
 
 ## Contar só algumas voltas
 
-O cinema quer saber quantas vendas foram de grupo, com 4 bilhetes ou mais. A linha que aumenta o contador vai para dentro de um `if`, com oito espaços. Só se executa nas voltas em que a condição dá `True`.
+O cinema quer saber quantas vendas foram de grupo, com 4 bilhetes ou mais. A linha que aumenta o contador vai para dentro de um `if`, com oito espaços. Só se executa nas voltas em que a condição dá `True`. Rever: [O contador](../01-algoritmos/04-repeticao-e-arrays.md#o-contador).
 
 ```python
 # bilheteira_grupos.py: conta as vendas, as vendas de grupo e os bilhetes, até à sentinela 0.
@@ -250,7 +250,7 @@ Com 2, 4, 1, 6 e o 0, aparecem `Vendas: 4`, `Vendas de grupo: 2` e `Bilhetes ven
 
 ## A média, só quando há valores
 
-Com um contador e um acumulador, calcula-se uma média. Num dia sem vendas, os dois ficam a 0, e a conta seria 0 a dividir por 0. Por isso, a conta fica dentro de um `if`, depois do ciclo.
+Com um contador e um acumulador, calcula-se uma média. Num dia sem vendas, os dois ficam a 0, e a conta seria 0 a dividir por 0. Por isso, a conta fica dentro de um `if`, depois do ciclo. Rever: [A média só se calcula quando há valores](../01-algoritmos/04-repeticao-e-arrays.md#a-média-só-se-calcula-quando-há-valores).
 
 ```python
 # bilheteira_media.py: conta as vendas e os bilhetes até à sentinela 0, e mostra a média.
