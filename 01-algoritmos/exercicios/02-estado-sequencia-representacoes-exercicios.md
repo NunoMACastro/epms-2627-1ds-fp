@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Estado, sequência e representações
 
-Nesta ficha, escolhes tipos, segues o estado numa tabela de trace, e escreves e corriges algoritmos sequenciais. Os exercícios 1 a 9 são obrigatórios. Trabalha em papel. Podes escrever os algoritmos em pseudocódigo ou em frases claras, numeradas: o que conta é a lógica. No trace, cada frase é um passo, e cada valor que guardas tem uma coluna. Para rever: o [guia do tema](../02-estado-sequencia-representacoes.md).
+Nesta ficha, escolhes tipos, segues o estado numa tabela de trace, e escreves e corriges algoritmos sequenciais. Os exercícios 1 a 10 são obrigatórios. Trabalha em papel. Podes escrever os algoritmos em pseudocódigo ou em frases claras, numeradas: o que conta é a lógica. No trace, cada frase é um passo, e cada valor que guardas tem uma coluna. Para rever: o [guia do tema](../02-estado-sequencia-representacoes.md).
 
 ## Valores e contas
 
@@ -94,26 +94,32 @@ Escreve um algoritmo que lê o preço de um bilhete, em euros, e quantos amigos 
 
 Rever: [Entrada e saída: `ler valor` e `Escreve:`](../02-estado-sequencia-representacoes.md#entrada-e-saída-ler-valor-e-escreve).
 
-### Exercício 5: O álbum de cartas
+### Exercício 5: As moedas do jogo
+
+Num jogo, cada moeda vale 5 pontos. Escreve um algoritmo, com esse número numa constante, que lê quantas moedas apanhaste e mostra quantos pontos ganhaste. Com 7 moedas, mostra "Pontos: 35".
+
+Rever: [Uma constante dá nome a uma regra do problema](../02-estado-sequencia-representacoes.md#uma-constante-dá-nome-a-uma-regra-do-problema).
+
+### Exercício 6: O álbum de cartas
 
 Cada página de um álbum leva 9 cartas. Escreve um algoritmo, com esse número numa constante, que lê quantas cartas tens. O algoritmo mostra quantas páginas ficam cheias e quantas cartas sobram. Com 23, são 2 páginas cheias e sobram 5 cartas. Diz também o que mostra com 18 e com 4.
 
 Rever: [Uma constante dá nome a uma regra do problema](../02-estado-sequencia-representacoes.md#uma-constante-dá-nome-a-uma-regra-do-problema) e [Operadores aritméticos](../02-estado-sequencia-representacoes.md#operadores-aritméticos).
 
-### Exercício 6: A maratona de séries
+### Exercício 7: A maratona de séries
 
-Cada episódio de uma série dura 45 minutos. Escreve um algoritmo que lê quantos episódios queres ver e mostra quanto tempo vais demorar, em horas e minutos. Com 3 episódios, mostra "2 h e 15 min". Diz também o que mostra com 1 e com 4.
+Cada episódio de uma série dura 45 minutos. Escreve um algoritmo que lê quantos episódios queres ver e mostra quanto tempo vais demorar, em horas e minutos. Há dois números que são sempre os mesmos, seja qual for o número de episódios. Guarda-os em constantes. Com 5 episódios, mostra "3 h e 45 min". Diz também o que mostra com 1 e com 4.
 
-Rever: [Exemplo guiado: converter minutos em horas e minutos](../02-estado-sequencia-representacoes.md#exemplo-guiado-converter-minutos-em-horas-e-minutos).
+Rever: [Uma constante dá nome a uma regra do problema](../02-estado-sequencia-representacoes.md#uma-constante-dá-nome-a-uma-regra-do-problema) e [Exemplo guiado: converter minutos em horas e minutos](../02-estado-sequencia-representacoes.md#exemplo-guiado-converter-minutos-em-horas-e-minutos).
 
 <details>
 <summary>Pista</summary>
 
-Faz primeiro à mão as contas para 3 episódios. Cada conta passa a uma linha do algoritmo.
+Faz primeiro à mão as contas para 5 episódios. Cada conta passa a uma linha do algoritmo.
 
 </details>
 
-### Exercício 7: A secretária
+### Exercício 8: A secretária
 
 > Queres decorar o tampo da tua secretária, que é retangular. Vais colar uma fita de luzes LED à volta do rebordo. Precisas de saber quantos metros de fita são, ou seja, o perímetro do tampo. Vais também cobrir o tampo com vinil autocolante, e precisas de saber a área. Medes o comprimento e a largura do tampo em metros, e podem ter parte decimal, como 1,2 metros.
 
@@ -134,7 +140,7 @@ Para o perímetro, pensa nos quatro lados do tampo. Para o ecrã, as unidades v�
 
 ## Corrigir e decidir
 
-### Exercício 8: Encontrar o erro
+### Exercício 9: Encontrar o erro
 
 Esta semana, a gelataria faz um desconto de 0,50 euros em cada gelado. Este algoritmo devia calcular quanto paga um grupo de amigos, já com o desconto:
 
@@ -162,7 +168,7 @@ Faz cada conta com os valores que estão na linha de cima, e não com os que ach
 
 </details>
 
-### Exercício 9: Andares do elevador
+### Exercício 10: Andares do elevador
 
 Num prédio, o rés-do-chão é o andar 0 e a garagem é o andar -1. Os andares de cima são 1, 2, 3 e assim por diante. O elevador está num andar, e alguém o chama de outro.
 
@@ -193,9 +199,9 @@ Escreve as linhas que trocam mesmo os valores de duas variáveis inteiras `a` e 
 - Nas tabelas de trace, mudaste em cada linha só a variável da esquerda do `=` e fizeste as contas que estavam escritas.
 - No exercício 2, as duas versões têm o estado final certo, e a tua explicação fala da ordem.
 - No exercício 3, calculaste os quatro pares e verificaste cada um, e explicaste o resultado da alínea b).
-- Os algoritmos dos exercícios 4 a 6 dão o que o enunciado pede, em todos os casos.
-- No exercício 7, o contrato tem unidades, limites e um tampo quadrado. O ecrã mostra as unidades, e o trace deu o que o contrato previa.
-- No exercício 8, encontraste o passo onde o algoritmo se engana e corrigiste-o, e a versão corrigida dá o que calculaste à mão.
-- No exercício 9, o ecrã mostra, nos três casos, os andares que o elevador percorre mesmo, e explicaste o que viste nos dois primeiros.
+- Os algoritmos dos exercícios 4 a 7 dão o que o enunciado pede, em todos os casos. Os do 5 ao 7 têm constantes.
+- No exercício 8, o contrato tem unidades, limites e um tampo quadrado. O ecrã mostra as unidades, e o trace deu o que o contrato previa.
+- No exercício 9, encontraste o passo onde o algoritmo se engana e corrigiste-o, e a versão corrigida dá o que calculaste à mão.
+- No exercício 10, o ecrã mostra, nos três casos, os andares que o elevador percorre mesmo, e explicaste o que viste nos dois primeiros.
 
 ![Rodapé](../../imagens/rodape.png)

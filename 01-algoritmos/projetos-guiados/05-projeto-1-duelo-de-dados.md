@@ -26,21 +26,16 @@ O contrato diz o que o algoritmo tem de fazer, antes de se pensar em como. É de
 | Condições | As situações diferentes que podem acontecer numa ronda e no fim do duelo |
 | Decisões | O que o enunciado não diz, cada coisa numa frase que começa por "Decisão:" |
 
-Pensa nestas perguntas antes de o professor avançar:
+Responde a estas perguntas antes de o professor avançar:
 
-1. Qual é o mínimo e o máximo de valores que cada jogador escreve ao longo de um duelo? E os dois juntos? Por que ordem chegam ao algoritmo?
-2. Que valores pode ter cada entrada? Pode aparecer um 0, um 7 ou um 2,5? Que palavras do enunciado te deixam responder a isto?
-3. Há algum número no enunciado que nunca muda de um duelo para outro? Como é que se escreve um valor destes no pseudocódigo?
-4. O que é que o algoritmo escreve durante o jogo, e quantas vezes? E o que escreve no fim?
-5. Que situações diferentes podem acontecer numa ronda? E no fim do duelo, quando se comparam as rondas que cada jogador ganhou?
+1. Que valores pode ter cada entrada? Pode aparecer um 0, um 7 ou um 2,5? Que palavras do enunciado te deixam responder a isto?
+2. Que números do enunciado nunca mudam de um duelo para outro? Como é que se escreve um valor destes no pseudocódigo?
 
 ### O que o enunciado não diz
 
-Pensa em todos os finais possíveis, contando as rondas ganhas de cada jogador. Há algum para o qual a última frase do enunciado não diga o que escrever? Quando falta informação, não se inventa em silêncio. Pergunta-se a quem escreveu o enunciado, ou toma-se uma decisão e escreve-se. Rever: [Um dado relevante muda a resposta](../01-do-enunciado-ao-problema.md#um-dado-relevante-muda-a-resposta).
+Pensa em todos os finais possíveis, contando as rondas ganhas de cada jogador. Para um deles, a última frase do enunciado não diz o que escrever. Quando falta informação, não se inventa em silêncio. Pergunta-se a quem escreveu o enunciado, ou toma-se uma decisão e escreve-se. Rever: [Um dado relevante muda a resposta](../01-do-enunciado-ao-problema.md#um-dado-relevante-muda-a-resposta).
 
-6. Que final é esse, e o que diz o enunciado sobre ele?
-7. Que decisões possíveis vês? Para cada uma, é justa para os dois jogadores? Obriga a mudar alguma coisa que o enunciado fixou, como o número de rondas?
-8. Porque é que esta decisão tem de ficar escrita já, no passo 1?
+3. Que final é esse, e o que decides que o algoritmo escreve? A decisão tem de ser justa para os dois jogadores, e não pode mudar o que o enunciado fixou, como o máximo de cinco rondas.
 
 ### A suposição que dispensa a validação
 
@@ -69,15 +64,11 @@ Cada caso diz de que tipo é:
 
 Nesta tabela não há casos inválidos, porque o contrato diz que essas entradas não estão cobertas. Este jogo tem fronteiras em três sítios: dentro de cada ronda, nas três vitórias e no fim do duelo. Rever: [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
 
-Antes de o professor avançar, pensa nisto:
+Responde antes de escreveres os casos:
 
-1. Numa ronda, onde é que a resposta muda de "Ronda para o jogador 1" para "Ronda para o jogador 2"? Que par fica exatamente em cima dessa fronteira, e que pares ficam de um lado e do outro?
+1. Numa ronda, que par fica exatamente em cima da fronteira entre "Ronda para o jogador 1" e "Ronda para o jogador 2"? E que pares ficam mesmo ao lado, um de cada lado?
 2. No fim do duelo, onde é que a resposta muda de um vencedor para o outro? Que duelo fica exatamente em cima dessa fronteira?
-3. Há algum duelo em que nenhum jogador chega a ganhar uma ronda? O que esperas que o algoritmo escreva nesse duelo?
-4. Consegues escrever o resultado esperado de um duelo em que os dois ganharam o mesmo número de rondas sem a decisão do passo 1? Porquê?
-5. A ordem dos pares preparados pode mudar o momento da paragem? Que caso escolherias para mostrar que o resultado depende da contagem, e não só da última ronda jogada?
-6. Em que situações o duelo termina antes da quinta ronda? Depois de cinco rondas, pode alguém ganhar com menos de três vitórias?
-7. Cada mensagem do enunciado aparece no resultado esperado de pelo menos um caso? E a mensagem que a decisão do passo 1 vier a criar?
+3. Que caso escolhes para mostrar que o resultado depende da contagem, e não só da última ronda jogada?
 
 Antes de passares ao passo seguinte: a tabela tem paragens à terceira e à quarta ronda, para os dois jogadores. Tem também casos que chegam à quinta ronda.
 
@@ -85,35 +76,24 @@ Antes de passares ao passo seguinte: a tabela tem paragens à terceira e à quar
 
 A tabela do passo 2 é o alvo. Antes da primeira linha, decompõe o problema em três partes: o que vem antes do ciclo, o que se repete e o que vem depois. As palavras que sublinhaste dizem o que vai para cada parte. O professor escreve o algoritmo em pseudocódigo, e tu copias. Se preferires, escreve ao lado o mesmo algoritmo em frases claras. Rever: [As três peças de um ciclo](../04-repeticao-e-arrays.md#as-três-peças-de-um-ciclo).
 
-Pensa nisto antes de o professor continuar:
+Responde antes de o professor continuar:
 
-1. `Enquanto` ou `Para`? Antes de o ciclo começar, já se sabe quantas vezes ele se vai repetir? Com um `Para` e um `Parar`, onde ficava escrita a regra do fim?
-2. O que acontece em cada ronda, e por que ordem? Escreve as ações por palavras, uma por linha.
-3. Para decidir, no fim, quem ganhou o duelo, o que é que o algoritmo tem de ir guardando ao longo das rondas? Que padrão do guia 04 é este?
-4. Quantas variáveis dessas são precisas? Decide e justifica.
-5. Onde nascem essas variáveis, antes do ciclo ou dentro dele? O que acontecia se nascessem dentro?
-6. Os números escolhidos aparecem pela primeira vez dentro do ciclo. Em que linha levam o tipo? O que acontece, em cada ronda, ao valor da ronda anterior? Porque é que, para estes números, a linha pode ficar dentro do ciclo?
-7. Dentro do ciclo, a ronda tem três resultados possíveis. Por que ordem fazes as perguntas, e qual dos três fica no `Senão`?
-8. Onde fica o `Se` que decide o vencedor: dentro do ciclo ou depois dele? O que aparecia no ecrã se ficasse no sítio errado?
-9. Que ramo do `Se` do fim existe só por causa da decisão do passo 1?
-10. O enunciado diz quando o duelo termina, e o `Enquanto` diz quando continua. Como passas de um para o outro? Que variável precisas para saber em que ronda vais?
+1. `Enquanto` ou `Para`? O enunciado diz quando o duelo termina: em que situações deve o ciclo continuar?
+2. O que é que o algoritmo tem de ir guardando ao longo das rondas, para decidir no fim quem ganhou o duelo? Em quantas variáveis, e nascem antes do ciclo ou dentro dele?
+3. Dentro do ciclo, a ronda tem três resultados possíveis. Por que ordem fazes as perguntas, e qual dos três fica no `Senão`?
 
 Antes de passares ao passo seguinte: confirma se há algum ramo de um `Se` por onde nenhum caso da tabela passa. Se houver, acrescenta um caso que passe por ele, com o esperado calculado pelo enunciado.
 
 ## Passo 4: a tabela de iterações
 
-O professor escolhe um dos casos e faz a tabela no quadro, com a turma a dizer cada valor. As colunas são a ronda, cada valor lido, cada contador, a condição e o que acontece durante a volta. Um valor lido durante uma volta só aparece na sua coluna na linha seguinte. Rever: [A tabela de iterações](../04-repeticao-e-arrays.md#a-tabela-de-iterações).
+O professor faz no quadro a tabela de um dos casos, com a turma a dizer cada valor. As colunas são a ronda, cada valor lido, cada contador, a condição e o que acontece durante a volta. Um valor lido durante uma volta só aparece na sua coluna na linha seguinte. Rever: [A tabela de iterações](../04-repeticao-e-arrays.md#a-tabela-de-iterações).
 
-O professor vai perguntar-te isto:
+Responde antes da primeira linha:
 
 1. Se só pudesses fazer a tabela de um dos casos, qual escolhias? Porquê?
-2. Antes de começar: quantas linhas vai ter a tabela? Porquê esse número, e não o número de rondas?
-3. Na primeira linha, que valores têm as colunas dos números escolhidos? Porquê?
-4. Depois de uma ronda empatada, que colunas mudam na linha seguinte, e quais ficam iguais?
-5. Quanto vale `ronda` na última linha? Que parte da condição fez o ciclo terminar? O que aconteceria se faltasse a atualização de `ronda`?
-6. Depois da última linha, que instruções são executadas, e que mensagem aparece no fim? Bate certo com o resultado esperado?
+2. Quantas linhas vai ter a tabela? Porquê esse número, e não o número de rondas?
 
-Antes de passares ao passo seguinte: a tabela tem a linha do último teste, o que dá falso e faz sair do ciclo.
+Antes de passares ao passo seguinte: a tabela tem a linha do último teste, o que dá falso e faz sair do ciclo. Compara a mensagem do fim com o resultado esperado do passo 2.
 
 ## Passo 5: executar os outros casos e comparar o obtido com o esperado
 
@@ -121,11 +101,10 @@ A tabela de iterações mostra um caso. Agora executam-se os outros, sem uma tab
 
 Quando um caso falha, o erro pode estar no algoritmo ou no resultado esperado. Nunca copies o obtido para a coluna do esperado.
 
-Tenta responder antes de o professor avançar:
+Responde antes de o professor avançar:
 
 1. Se um dos casos falhar, o que confirmas antes de mexer no algoritmo, e a partir de onde?
-2. Depois de executares todos os casos, todos os ramos do algoritmo foram percorridos?
-3. Todos os casos passarem prova que o algoritmo está certo? Qual dos teus casos apanharia mais erros, se o algoritmo os tivesse?
+2. Todos os casos passarem prova que o algoritmo está certo? Qual dos teus casos apanharia mais erros, se o algoritmo os tivesse?
 
 Antes de passares ao passo seguinte: todos os casos têm o resultado obtido e a coluna "Passou?" preenchida.
 
@@ -154,12 +133,10 @@ Cada depuração escreve-se num registo de depuração:
 
 Por baixo do registo, numa linha, escreve quantos casos da tabela passam depois da correção.
 
-Pensa nestas perguntas antes da correção:
+Responde antes da correção:
 
-1. Pensa nos erros frequentes dos guias 03 e 04. Qual deles te parece mais provável num algoritmo como este? Que caso da tabela o apanhava?
-2. Como podes simplificar os valores sem mudar a situação que revela o erro? Com o erro, o duelo ainda acaba às três vitórias?
-3. A correção que vais escrever explica porque é que o valor ficou errado, ou só acerta o resultado do caso que falhou?
-4. Que casos da tabela já passavam antes da correção? O que te garante que continuam a passar?
+1. Como podes simplificar os valores sem mudar a situação que revela o erro? Com o erro, o duelo ainda acaba às três vitórias?
+2. A correção que vais escrever explica porque é que o valor ficou errado, ou só acerta o resultado do caso que falhou?
 
 ## Antes de terminares
 

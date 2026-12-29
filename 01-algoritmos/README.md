@@ -2,11 +2,11 @@
 
 # Algoritmos
 
-Nesta área aprendes a pensar na solução de um problema antes de escrever código, com papel e lápis. Corresponde ao módulo UC00245, Desenvolver algoritmos. Cada tema tem estes documentos:
+Nesta área aprendes a pensar na solução de um problema antes de escrever código, com papel e lápis. Corresponde ao módulo UC00245, Desenvolver algoritmos. Cada tema tem o guia e a ficha, e o 05 tem também os projetos guiados:
 
 - o guia, com a matéria por escrito, para estudares;
 - a ficha de exercícios, para treinares sozinho;
-- o projeto guiado, para aplicares o processo num problema maior, com cada vez mais autonomia.
+- os projetos guiados, no tema 05, para aplicares o processo num problema maior, com cada vez mais autonomia.
 
 | Tema | Guia | Ficha |
 | --- | --- | --- |

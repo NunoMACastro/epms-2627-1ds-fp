@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Decisões e validação
 
-Nesta ficha, avalias condições, escreves seleções e validas uma entrada, com os casos de teste nas fronteiras. Os exercícios 1 a 11 são obrigatórios. Trabalha em papel. Podes escrever os algoritmos em frases claras, que digam o que acontece em cada caso, e os limites podem ir na condição ou numa constante. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
+Nesta ficha, avalias condições, escreves seleções e validas uma entrada, com os casos de teste nas fronteiras. Os exercícios 1 a 12 são obrigatórios. Trabalha em papel. Podes escrever os algoritmos em frases claras, que digam o que acontece em cada caso, e os limites podem ir na condição ou numa constante. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
 
 ## Condições
 
@@ -130,15 +130,21 @@ Para cada extremo, pergunta-te se ele ainda é uma temperatura boa.
 
 </details>
 
-### Exercício 9: O nível
+### Exercício 9: A idade mínima
 
-Os níveis de um jogo vão de 1 a 50. Escreve um algoritmo que lê um nível e escreve "Nível aceite" ou "Nível inválido". Segue-o com 0, 1, 2, 49, 50 e 51.
+Uma rede social só deixa criar conta a quem tem 13 anos ou mais. Um algoritmo lê a idade e escreve "Conta criada" ou "Ainda não tens idade". Não o escrevas: escolhe os três casos de teste da fronteira, e diz o que deve aparecer em cada um.
 
-Rever: [Validar é verificar uma entrada antes de a usar](../03-decisoes-e-validacao.md#validar-é-verificar-uma-entrada-antes-de-a-usar) e [Intervalos](../03-decisoes-e-validacao.md#intervalos).
+Rever: [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
+
+### Exercício 10: O nível
+
+Os níveis de um jogo vão de 1 a 50, incluindo o 1 e o 50. Queremos um algoritmo que lê um nível e escreve "Nível aceite" ou "Nível inválido". Escolhe primeiro os casos de teste, três em cada fronteira, com o que deve aparecer em cada um. Depois escreve o algoritmo e segue-o com eles.
+
+Rever: [Validar é verificar uma entrada antes de a usar](../03-decisoes-e-validacao.md#validar-é-verificar-uma-entrada-antes-de-a-usar), [Intervalos](../03-decisoes-e-validacao.md#intervalos) e [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
 
 ## Tudo junto
 
-### Exercício 10: Os créditos do salão de jogos
+### Exercício 11: Os créditos do salão de jogos
 
 > Num salão de jogos, as máquinas funcionam com créditos, e quem compra mais paga menos por cada um. De 1 a 10 créditos, cada crédito custa 0,50 euros. De 11 a 50, custa 0,40 euros. Com mais de 50, custa 0,30 euros. O preço aplica-se a todos os créditos do pedido: 20 créditos custam 20 vezes 0,40 euros. Um pedido com 0 créditos, ou com um número negativo, é inválido, e o algoritmo escreve "Pedido inválido" em vez de um preço.
 
@@ -181,7 +187,7 @@ Para encontrares a fronteira que falta, pergunta-te qual é o último número de
 
 </details>
 
-### Exercício 11: Encontrar o erro
+### Exercício 12: Encontrar o erro
 
 Cada um destes bocados de algoritmo tem um erro. Para cada um, escreve a entrada que mostra o erro, o que devia aparecer, tirado do enunciado, e o que aparece. Depois corrige o bocado, mudando o mínimo possível.
 
@@ -232,7 +238,7 @@ Rever: [Operadores aritméticos](../02-estado-sequencia-representacoes.md#operad
 
 ### Desafio 2: O trace dos créditos nas fronteiras
 
-Continua o exercício 10. Faz o trace do teu algoritmo com dois casos de fronteira da tua tabela. O primeiro é o 11, e os passos 0 a 2 já estão feitos. O segundo escolhes tu. Se a tua variável do preço tiver outro nome, usa-o na coluna `preco`.
+Continua o exercício 11. Faz o trace do teu algoritmo com dois casos de fronteira da tua tabela. O primeiro é o 11, e os passos 0 a 2 já estão feitos. O segundo escolhes tu. Se a tua variável do preço tiver outro nome, usa-o na coluna `preco`.
 
 | Passo | Instrução executada | creditos | preco | Condição e resultado | Ecrã |
 | ---: | --- | ---: | ---: | --- | --- |
@@ -249,10 +255,11 @@ Rever: [O trace](../03-decisoes-e-validacao.md#o-trace).
 - No exercício 1, avaliaste as seis condições e explicaste a diferença que o igual faz.
 - No exercício 2, avaliaste as quatro condições, e inventaste uma pessoa concreta para cada uma das que se enganam.
 - No exercício 3, paraste na primeira condição verdadeira, e explicaste a alínea b) com a regra da seleção encadeada.
-- Os algoritmos dos exercícios 4 a 7 e do 9 dão o que o enunciado pede, em todos os casos.
+- Os algoritmos dos exercícios 4 a 7 e do 10 dão o que o enunciado pede, em todos os casos.
 - No exercício 8, cada extremo ficou do lado que o enunciado diz. As duas condições, a segunda sem `não`, dão respostas contrárias nos cinco casos.
-- No exercício 10, completaste a reta e a tabela antes do algoritmo. O algoritmo começa pela validação e tem um ramo para cada preço.
-- No exercício 11, mostraste em cada alínea a entrada que revela o erro, o que devia aparecer e o que aparece, e corrigiste o bocado.
+- Nos exercícios 9 e 10, escolheste três casos em cada fronteira, com o que deve aparecer em cada um.
+- No exercício 11, completaste a reta e a tabela antes do algoritmo. O algoritmo começa pela validação e tem um ramo para cada preço.
+- No exercício 12, mostraste em cada alínea a entrada que revela o erro, o que devia aparecer e o que aparece, e corrigiste o bocado.
 - Usaste só as regras que os enunciados deram.
 
 ![Rodapé](../../imagens/rodape.png)

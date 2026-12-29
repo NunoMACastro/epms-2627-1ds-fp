@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Repetição e arrays
 
-Nesta ficha, segues ciclos à mão e escreves os teus, com `Enquanto`, com `Para` e com arrays. Os exercícios 1 a 15 são obrigatórios. Trabalha em papel, com as tabelas. Podes escrever os algoritmos em frases claras, que digam o que se repete e até quando, mesmo quando o enunciado pede um `Enquanto`. Para rever: o [guia do tema](../04-repeticao-e-arrays.md).
+Nesta ficha, segues ciclos à mão e escreves os teus, com `Enquanto`, com `Para` e com arrays. Os exercícios 1 a 18 são obrigatórios. Trabalha em papel, com as tabelas. Podes escrever os algoritmos em frases claras, que digam o que se repete e até quando, mesmo quando o enunciado pede um `Enquanto`. Para rever: o [guia do tema](../04-repeticao-e-arrays.md).
 
 ## Os ciclos
 
@@ -103,7 +103,32 @@ Cada um ganha 5 pontos de bónus. Escreve um algoritmo que muda os quatro elemen
 
 Rever: [Quando é preciso o índice](../04-repeticao-e-arrays.md#quando-é-preciso-o-índice).
 
-### Exercício 6: Contar num intervalo
+### Exercício 6: Uma vida a menos
+
+As vidas de quatro jogadores estão no array `vidas = [3, 1, 5, 2]`. Escreve um algoritmo que lê o número, de 1 a 4, do jogador que perdeu uma vida. Não precisas de o validar. O algoritmo muda o array e mostra as vidas com que esse jogador ficou. Com o jogador 3, mostra "Vidas: 4". Como fica o array?
+
+Rever: [O índice](../04-repeticao-e-arrays.md#o-índice) e [Quando é preciso o índice](../04-repeticao-e-arrays.md#quando-é-preciso-o-índice).
+
+<details>
+<summary>Pista</summary>
+
+Os jogadores contam-se a partir do 1. E os índices? Vais mudar um só elemento: precisas de um ciclo?
+
+</details>
+
+### Exercício 7: Os dias sem mensagens
+
+O array `mensagens = [12, 0, 5, 0, 0, 8]` tem o número de mensagens que recebeste em cada um de seis dias. Escreve um algoritmo que conta em quantos dias não recebeste nenhuma. Com este array, mostra "Dias sem mensagens: 3".
+
+Rever: [O contador](../04-repeticao-e-arrays.md#o-contador).
+
+### Exercício 8: Os minutos de vídeo
+
+O array `videos = [4, 10, 7, 3]` tem a duração, em minutos, dos vídeos que queres ver. Escreve um algoritmo que calcula quanto tempo demoras a vê-los todos. Com este array, mostra "Ao todo: 24 minutos".
+
+Rever: [O acumulador](../04-repeticao-e-arrays.md#o-acumulador).
+
+### Exercício 9: Contar num intervalo
 
 As alturas, em centímetros, dos jogadores de uma equipa de voleibol estão neste array:
 
@@ -129,7 +154,7 @@ Antes de escreveres a condição, marca no array as alturas que devem ser contad
 
 </details>
 
-### Exercício 7: A média de estudo
+### Exercício 10: A média de estudo
 
 Uma aluna registou num array os minutos que estudou em cada dia de aulas da semana. Nos dias em que não estudou, registou 0:
 
@@ -152,13 +177,13 @@ Que dias deve contar o contador? Qual das formas de percorrer funciona com um ar
 
 ## Ler sem saber quantos valores vão ser
 
-### Exercício 8: As estrelas
+### Exercício 11: As estrelas
 
 Em cada nível de um jogo, ganhas 1, 2 ou 3 estrelas. Escreve um algoritmo que lê as estrelas de cada nível, uma de cada vez, até aparecer o 0, e mostra o total. Com 3, 1, 2 e 0, mostra "Estrelas: 6". Segue-o também com o 0 logo de início.
 
 Rever: [A sentinela: ler até aparecer o valor que diz "acabou"](../04-repeticao-e-arrays.md#a-sentinela-ler-até-aparecer-o-valor-que-diz-acabou).
 
-### Exercício 9: A duração da playlist
+### Exercício 12: A duração da playlist
 
 O Rui quer saber quanto dura a sua playlist. O Rui escreve a duração de cada música em segundos, uma de cada vez, e escreve 0 quando acabar. Nenhuma música dura 0 segundos.
 
@@ -177,13 +202,13 @@ Que contas do guia 02 separam os minutos completos dos segundos que sobram? Em q
 
 </details>
 
-### Exercício 10: A dificuldade do jogo
+### Exercício 13: A dificuldade do jogo
 
 Um jogo tem três níveis de dificuldade, 1, 2 e 3. Escreve um algoritmo que pede a dificuldade e volta a pedi-la até ser uma das três. No fim, escreve uma linha como "Dificuldade: 2". Segue-o com 5, 0 e 2, e depois só com 3.
 
 Rever: [A validação repetida insiste até o valor servir](../04-repeticao-e-arrays.md#a-validação-repetida-insiste-até-o-valor-servir).
 
-### Exercício 11: A pirâmide de latas
+### Exercício 14: A pirâmide de latas
 
 Numa barraca da feira, as latas empilham-se em pirâmide: 1 lata na fila de cima, 2 na segunda, 3 na terceira, e assim por diante. Uma pirâmide tem de 1 a 10 filas.
 
@@ -202,7 +227,7 @@ São dois ciclos, um a seguir ao outro. Decide, para cada um, se sabes quantas v
 
 ## Procurar num array
 
-### Exercício 12: A primeira ronda boa
+### Exercício 15: A primeira ronda boa
 
 Estes são os pontos que fizeste em cinco rondas de um jogo:
 
@@ -214,7 +239,7 @@ Escreve um algoritmo que procura a primeira ronda com 20 pontos ou mais, escreve
 
 Rever: [`Parar`: sair do ciclo já](../04-repeticao-e-arrays.md#parar-sair-do-ciclo-já).
 
-### Exercício 13: Procurar um cacifo
+### Exercício 16: Procurar um cacifo
 
 Os números dos cinco cacifos ocupados no corredor estão neste array:
 
@@ -239,7 +264,7 @@ Com qual das duas formas de percorrer um array sabes a posição de cada element
 
 ## Uma tabela
 
-### Exercício 14: O bowling
+### Exercício 17: O bowling
 
 Três amigos jogaram duas partidas de bowling. Os pontos estão num array de arrays, com uma linha por jogador:
 
@@ -255,7 +280,7 @@ Rever: [Um array de arrays lê-se como uma tabela](../04-repeticao-e-arrays.md#u
 
 ## Tudo junto
 
-### Exercício 15: Encontrar o erro
+### Exercício 18: Encontrar o erro
 
 Este algoritmo tem um erro. Para o encontrares e corrigires, segue estes passos:
 
@@ -312,7 +337,7 @@ O corpo do `Para` de fora pode ter mais linhas, além do `Para` de dentro. O que
 
 ### Desafio 2: A contagem do lançamento
 
-Este algoritmo devia fazer a contagem decrescente de um lançamento, de 5 até 1. Logo a seguir ao 3, devia escrever "Meio caminho!", e no fim devia escrever "Partida!". Tem um erro. Segue os cinco passos do exercício 15 para o encontrar e corrigir.
+Este algoritmo devia fazer a contagem decrescente de um lançamento, de 5 até 1. Logo a seguir ao 3, devia escrever "Meio caminho!", e no fim devia escrever "Partida!". Tem um erro. Segue os cinco passos do exercício 18 para o encontrar e corrigir.
 
 ```text
 int contagem = 5
@@ -348,14 +373,14 @@ Rever: [`Continuar`: saltar para a volta seguinte](../04-repeticao-e-arrays.md#c
 ## Critérios de conclusão
 
 - No exercício 1, seguiste cada ciclo até ao teste que dá falso, e disseste as voltas, o ecrã e o valor da variável nesse teste.
-- Os algoritmos dos exercícios 2, 3, 5, 8, 10, 12 e 14 mostram o que o enunciado pede, em todos os casos.
+- Os algoritmos dos exercícios 2, 3, 5 a 8, 11, 13, 15 e 17 mostram o que o enunciado pede, em todos os casos.
 - No exercício 4, explicaste como se chega ao último índice válido, disseste o que acontece com `atrasos[5]` e passaste do índice para o dia.
-- No exercício 6, a tabela dá o resultado certo, e disseste quando o ciclo termina e o que ele mostra com `[]` e com `[170]`.
-- No exercício 7, o algoritmo dá o total e a média que calculaste à mão, só com os dias em que ela estudou. Os dois casos da alínea b) não fazem nenhuma conta impossível.
-- No exercício 9, a tabela e o ecrã dão o que calculaste à mão, sem tratar a sentinela como um dado. Disseste o que aparece com 0 logo de início.
-- No exercício 11, o algoritmo recusa o 0 e o 12, e dá o total certo com 4 filas.
-- No exercício 13, previste os três cacifos, e o algoritmo confirma o 18 e o 40, com `Parar` e uma bandeira.
-- No exercício 15, seguiste os cinco passos, e a versão corrigida mostra o que calculaste à mão.
+- No exercício 9, a tabela dá o resultado certo, e disseste quando o ciclo termina e o que ele mostra com `[]` e com `[170]`.
+- No exercício 10, o algoritmo dá o total e a média que calculaste à mão, só com os dias em que ela estudou. Os dois casos da alínea b) não fazem nenhuma conta impossível.
+- No exercício 12, a tabela e o ecrã dão o que calculaste à mão, sem tratar a sentinela como um dado. Disseste o que aparece com 0 logo de início.
+- No exercício 14, o algoritmo recusa o 0 e o 12, e dá o total certo com 4 filas.
+- No exercício 16, previste os três cacifos, e o algoritmo confirma o 18 e o 40, com `Parar` e uma bandeira.
+- No exercício 18, seguiste os cinco passos, e a versão corrigida mostra o que calculaste à mão.
 - Inicializaste os contadores e os acumuladores antes do ciclo.
 
 ![Rodapé](../../imagens/rodape.png)

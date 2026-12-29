@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Funções e modelo integrado
 
-Nesta ficha, lês e chamas funções, escreves as tuas e decides que funções um problema precisa. Os exercícios 1 a 13 são obrigatórios. Trabalha em papel, e guarda as respostas, porque há exercícios que continuam outros. Para rever: o [guia do tema](../05-funcoes-e-modelo-integrado.md).
+Nesta ficha, lês e chamas funções, escreves as tuas e decides que funções um problema precisa. Os exercícios 1 a 14 são obrigatórios. Trabalha em papel, e guarda as respostas, porque há exercícios que continuam outros. Para rever: o [guia do tema](../05-funcoes-e-modelo-integrado.md).
 
 ## Ler e chamar
 
@@ -166,28 +166,28 @@ Cada pergunta do enunciado pede uma resposta de um tipo: um número, ou então `
 
 ### Exercício 10: O dossiê da semana de passos
 
-> Uma aplicação do telemóvel guardou os passos dados em cada dia de uma semana: `passos = [8200, 0, 10300, 7500, 12000, 6000, 5000]`. O objetivo diário é passar dos 8000 passos. O algoritmo mostra a média de passos por dia e em quantos dias o objetivo foi cumprido. Se houver algum dia com 0 passos, escreve também "Houve pelo menos um dia sem passos".
+> Uma aplicação do telemóvel guardou os passos dados em cada dia de uma semana: `passos = [8200, 0, 10300, 7500, 12000, 6000, 5000]`. O objetivo diário é passar dos 8000 passos. O algoritmo mostra a média de passos por dia, a contar também os dias sem passos, e em quantos dias o objetivo foi cumprido. Se houver algum dia com 0 passos, escreve também "Houve pelo menos um dia sem passos".
 
-Faz as três primeiras partes do dossiê deste problema. O algoritmo fica para o exercício 11, e os testes para o desafio 4. Não precisas de escrever aqui nenhuma função. A `media` é a do guia, e a `contarAcima` é a do exercício 8. A `existe(valores, procurado)` devolve `true` se o valor procurado estiver no array, e `false` se não estiver.
+Faz as três primeiras partes do dossiê deste problema. O algoritmo fica para o exercício 11, e os testes para o desafio 3. Não precisas de escrever aqui nenhuma função.
 
 a) Análise. Escreve o contrato do problema, com as entradas, as saídas e as restrições. Calcula à mão o resultado esperado para a semana do enunciado.
 
-b) Decomposição. Completa a tabela das funções que vais usar, com o que cada uma recebe e o que devolve. Na última coluna, escreve a chamada que responde à pergunta do enunciado, com os argumentos. A primeira linha já está feita.
+b) Decomposição. O algoritmo precisa de três funções, e a primeira é a `media` do guia. Decide as outras duas. Uma já a escreveste num exercício anterior. A outra ainda não a escreveste, e tem de servir para procurar qualquer valor, e não só o 0. Completa a tabela, com o que cada uma recebe e o que devolve. Na última coluna, escreve a chamada que dá o que o algoritmo tem de saber, com os argumentos.
 
-| Função | Recebe | Devolve | A chamada neste problema |
+| Função, com os parâmetros | Recebe | Devolve | A chamada neste problema |
 | --- | --- | --- | --- |
 | `media(valores)` | um array de números, com pelo menos um elemento | a média desses números | `media(passos)` |
-| `contarAcima(valores, limiar)` | | | |
-| `existe(valores, procurado)` | | | |
+| | | | |
+| | | | |
 
-c) Contratos. Escreve o contrato da `existe`, com dois exemplos. Os outros dois já estão feitos: o da `media` está no guia, e o da `contarAcima` no exercício 8.
+c) Contratos. Escreve o contrato da função nova, com dois exemplos. O da `media` está no guia, e o da outra já o escreveste.
 
-Rever: [O dossiê do problema](../05-funcoes-e-modelo-integrado.md#o-dossiê-do-problema), [Funções que recebem arrays](../05-funcoes-e-modelo-integrado.md#funções-que-recebem-arrays) e [O contrato do problema](../05-funcoes-e-modelo-integrado.md#o-contrato-do-problema).
+Rever: [O dossiê do problema](../05-funcoes-e-modelo-integrado.md#o-dossiê-do-problema), [Decompor um problema em funções](../05-funcoes-e-modelo-integrado.md#decompor-um-problema-em-funções), [Funções que recebem arrays](../05-funcoes-e-modelo-integrado.md#funções-que-recebem-arrays) e [O contrato do problema](../05-funcoes-e-modelo-integrado.md#o-contrato-do-problema).
 
 <details>
 <summary>Pista</summary>
 
-Na tabela, pergunta-te que valor faz cada função responder à pergunta do enunciado. O array do enunciado cumpre a pré-condição de `media`?
+O algoritmo tem de saber três coisas, e cada função responde a uma. De que argumentos precisa cada uma? O array do enunciado cumpre a pré-condição de `media`?
 
 </details>
 
@@ -195,9 +195,9 @@ Na tabela, pergunta-te que valor faz cada função responder à pergunta do enun
 
 Continua o exercício 10.
 
-a) Escreve a função `existe(valores, procurado)`, com o contrato que escreveste.
+a) Escreve a função nova, com o contrato que escreveste.
 
-b) Escreve o algoritmo principal, que chama as três funções e mostra os resultados. Usa uma constante para o objetivo. Não precisas de copiar as funções `media` e `contarAcima`.
+b) Escreve o algoritmo principal, que chama as três funções e mostra os resultados. Usa uma constante para o objetivo. Não precisas de copiar as outras duas funções.
 
 Rever: [O algoritmo principal](../05-funcoes-e-modelo-integrado.md#o-algoritmo-principal) e [`devolver` dentro do ciclo, no sítio errado](../05-funcoes-e-modelo-integrado.md#devolver-dentro-do-ciclo-no-sítio-errado).
 
@@ -256,25 +256,25 @@ b) Escreve outra versão, com o mesmo resultado e menos voltas, e conta-as.
 
 Rever: [Duas soluções certas, uma mais eficiente](../05-funcoes-e-modelo-integrado.md#duas-soluções-certas-uma-mais-eficiente).
 
-## Desafios
+### Exercício 14: Uma chamada dentro de outra
 
-### Desafio 1: Uma chamada dentro de outra
+Volta à semana de passos do exercício 10. Compara agora cada dia com a média da semana, e não com o objetivo: quantos dias ficaram acima da média?
 
-Na semana de passos do exercício 10, queres saber também quantos dias ficaram acima da média da semana, e não do objetivo.
+a) Responde com uma só linha do algoritmo principal, sem escreveres nenhum ciclo. Usa duas das funções do exercício 10, uma chamada dentro da outra.
 
-a) Responde com uma só linha do algoritmo principal, que chama `contarAcima` e `media`, sem escreveres nenhum ciclo.
+b) Quantas voltas dão as duas funções, ao todo? Quantas seriam, ao todo, se a média se calculasse outra vez para cada dia?
 
-b) Quantas voltas dão as duas funções, ao todo? Quantas seriam, se a média se calculasse outra vez em cada comparação?
-
-c) Quantos dias ficaram acima da média?
+c) Quantos dias são?
 
 Rever: [Chamar uma função](../05-funcoes-e-modelo-integrado.md#chamar-uma-função) e [Duas soluções certas, uma mais eficiente](../05-funcoes-e-modelo-integrado.md#duas-soluções-certas-uma-mais-eficiente).
 
-### Desafio 2: A hora no algoritmo principal
+## Desafios
+
+### Desafio 1: A hora no algoritmo principal
 
 Continua o exercício 5. Escreve as linhas do algoritmo principal que leem uma hora e uns minutos. Escrevem "Hora válida" ou "Hora inválida", e usam a tua função `horaValida` num `Se`.
 
-### Desafio 3: Outra função para depurar
+### Desafio 2: Outra função para depurar
 
 Esta função devia devolver o total de golos marcados por uma equipa num torneio, com os golos de cada jogo guardados num array. Tem um erro. Escreve o registo de depuração, com as quatro partes do exercício 12. Depois volta a fazer as duas chamadas com a função corrigida.
 
@@ -288,7 +288,7 @@ Função totalGolos(golosPorJogo)
 
 Usa as chamadas `totalGolos([2, 0, 3])` e `totalGolos([4])` como exemplos.
 
-### Desafio 4: Os testes do dossiê
+### Desafio 3: Os testes do dossiê
 
 Continua o exercício 11. Com este desafio, o dossiê fica com as cinco partes. Começa por fazer à mão as chamadas dos exemplos dos contratos: são os testes de cada função.
 
@@ -305,10 +305,11 @@ b) Um segundo caso. Escolhe outro caso, com só 3 dias e nenhum dia a zero. Esco
 - No exercício 7, contaste à mão os três exemplos antes de escrever a função, e o trace confirma o primeiro.
 - No exercício 8, escreveste o contrato, contaste à mão os dias acima de cada limiar e chamaste a mesma função duas vezes. A explicação fala do argumento.
 - No exercício 9, a tabela responde às três perguntas, e disseste que função precisa de uma pré-condição.
-- No exercício 10, o dossiê tem a análise, com o resultado calculado à mão, a tabela da decomposição e o contrato da `existe`.
+- No exercício 10, o dossiê tem a análise, com o resultado calculado à mão. A tabela tem as duas funções que decidiste, e escreveste o contrato da função nova.
 - No exercício 11, o algoritmo principal chama as três funções e mostra o que a análise previu.
 - No exercício 12, o registo tem as quatro partes, e a função corrigida dá o esperado nas duas chamadas.
 - No exercício 13, as duas versões dão o mesmo resultado, e contaste as voltas de cada uma.
+- No exercício 14, respondeste com uma só linha, contaste as voltas das duas maneiras e disseste quantos dias são.
 - As tuas funções devolvem o resultado em todos os caminhos, e só usam os seus parâmetros, variáveis e constantes.
 
 ![Rodapé](../../imagens/rodape.png)

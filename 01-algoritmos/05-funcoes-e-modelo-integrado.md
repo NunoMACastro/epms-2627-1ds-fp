@@ -55,7 +55,7 @@ Escreve: "Área: ", area
 
 Aparece "Área: 6". As duas primeiras linhas só escrevem a função, e o algoritmo começa na linha do `float area`. Os valores escritos na chamada, o 3 e o 2, chamam-se **argumentos**. O parâmetro é o nome, como `comprimento`, e o argumento é o valor, como o 3.
 
-Um argumento também pode ser uma variável ou uma conta. Com `int lado = 3`, a chamada `areaRetangulo(lado, lado + 1)` passa o 3 e o 4. O que passa são os valores, e não os nomes. Por isso, a variável pode ter o mesmo nome do parâmetro, ou outro qualquer.
+Um argumento também pode ser uma variável ou uma conta. Com `int lado = 3`, a chamada `areaRetangulo(lado, lado + 1)` passa o 3 e o 4. Pode ser também outra chamada, como em `areaRetangulo(areaRetangulo(1, 2), 3)`. Resolve-se primeiro a de dentro, que dá 2. A de fora recebe depois o 2 e o 3. O que passa são os valores, e não os nomes. Por isso, a variável pode ter o mesmo nome do parâmetro, ou outro qualquer.
 
 ### O que acontece numa chamada
 
